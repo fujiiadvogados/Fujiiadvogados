@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as EticaRouteImport } from './routes/etica'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ApiChatRouteImport } from './routes/api.chat'
 import { Route as ApiContatoRouteImport } from './routes/api.contato'
 import { Route as AreasIndexRouteImport } from './routes/areas.index'
 import { Route as AreasSlugRouteImport } from './routes/areas.$slug'
@@ -49,6 +50,11 @@ const QuemSomosRoute = QuemSomosRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiContatoRoute = ApiContatoRouteImport.update({
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/quem-somos': typeof QuemSomosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog': typeof BlogAuthenticatedRouteRouteWithChildren
+  '/api/chat': typeof ApiChatRoute
   '/api/contato': typeof ApiContatoRoute
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/biblioteca': typeof BlogBibliotecaRoute
@@ -168,6 +175,7 @@ export interface FileRoutesByTo {
   '/quem-somos': typeof QuemSomosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog': typeof BlogIndexRoute
+  '/api/chat': typeof ApiChatRoute
   '/api/contato': typeof ApiContatoRoute
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/biblioteca': typeof BlogBibliotecaRoute
@@ -191,6 +199,7 @@ export interface FileRoutesById {
   '/quem-somos': typeof QuemSomosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/_authenticated': typeof BlogAuthenticatedRouteRouteWithChildren
+  '/api/chat': typeof ApiChatRoute
   '/api/contato': typeof ApiContatoRoute
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/biblioteca': typeof BlogBibliotecaRoute
@@ -216,6 +225,7 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/sitemap.xml'
     | '/blog'
+    | '/api/chat'
     | '/api/contato'
     | '/areas/$slug'
     | '/blog/biblioteca'
@@ -239,6 +249,7 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/sitemap.xml'
     | '/blog'
+    | '/api/chat'
     | '/api/contato'
     | '/areas/$slug'
     | '/blog/biblioteca'
@@ -261,6 +272,7 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/sitemap.xml'
     | '/blog/_authenticated'
+    | '/api/chat'
     | '/api/contato'
     | '/areas/$slug'
     | '/blog/biblioteca'
@@ -285,6 +297,7 @@ export interface RootRouteChildren {
   QuemSomosRoute: typeof QuemSomosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogAuthenticatedRouteRoute: typeof BlogAuthenticatedRouteRouteWithChildren
+  ApiChatRoute: typeof ApiChatRoute
   ApiContatoRoute: typeof ApiContatoRoute
   AreasSlugRoute: typeof AreasSlugRoute
   BlogBibliotecaRoute: typeof BlogBibliotecaRoute
@@ -329,6 +342,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/contato': {
@@ -475,6 +495,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuemSomosRoute: QuemSomosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogAuthenticatedRouteRoute: BlogAuthenticatedRouteRouteWithChildren,
+  ApiChatRoute: ApiChatRoute,
   ApiContatoRoute: ApiContatoRoute,
   AreasSlugRoute: AreasSlugRoute,
   BlogBibliotecaRoute: BlogBibliotecaRoute,

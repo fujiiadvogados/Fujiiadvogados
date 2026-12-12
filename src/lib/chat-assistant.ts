@@ -2,14 +2,14 @@
  * Textos e links do chat de atendimento do site: atendimento pelo WhatsApp, agendamento
  * (mensagem pronta para WhatsApp ou e-mail) e conversa com a equipe pela central do CRM.
  *
- * O chat não responde dúvidas jurídicas nem dá informações automáticas: encaminha o visitante
- * para a equipe. Ética da OAB (Provimento 205/2021): sem promessa de resultado nem captação ativa.
+ * Perguntas digitadas recebem respostas automáticas institucionais (src/lib/chat-autoreply.ts);
+ * dúvidas sobre o caso concreto são encaminhadas para a equipe. Ética da OAB (Provimento 205/2021): sem promessa de resultado nem captação ativa.
  */
 import { EMAIL, FIRM_NAME, whatsappLink } from "@/lib/site";
 
 /** Respostas fixas do assistente (texto revisável pelo escritório). */
 export const REPLIES = {
-  welcome: `Olá! Bem-vindo(a) à ${FIRM_NAME}. Como podemos ajudar?`,
+  welcome: `Olá! Bem-vindo(a) à ${FIRM_NAME}. Digite sua dúvida ou escolha uma opção abaixo.`,
   askName: "Vamos agendar. Como você gostaria de ser chamado(a)?",
   askArea: "Obrigado! Sobre qual assunto você precisa de atendimento?",
   askSummary:
