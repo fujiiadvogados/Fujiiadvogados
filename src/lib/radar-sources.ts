@@ -7,12 +7,15 @@
  * INSS/INCRA (404), CNJ, TST e TRT23 (não entregam RSS à Vercel) e as pastas RSS do gov.br
  * (listam páginas internas em vez de notícias). Agência Brasil é a agência pública (EBC).
  */
-export type RadarSource = { name: string; url: string };
+import type { RadarKind } from "./radar";
+
+export type RadarSource = { name: string; url: string; kind?: RadarKind };
 
 export const RADAR_SOURCES: RadarSource[] = [
   {
     name: "STJ · Informativo de Jurisprudência",
     url: "https://processo.stj.jus.br/jurisprudencia/externo/InformativoFeed",
+    kind: "Jurisprudência",
   },
   {
     name: "Câmara · Direito e Justiça",
@@ -34,11 +37,6 @@ export const RADAR_SOURCES: RadarSource[] = [
     url: "https://www.camara.leg.br/noticias/rss/dinamico/PREVIDENCIA",
   },
   { name: "Câmara · Trabalho", url: "https://www.camara.leg.br/noticias/rss/dinamico/TRABALHO" },
-  {
-    name: "Câmara · Direitos Humanos",
-    url: "https://www.camara.leg.br/noticias/rss/dinamico/DIREITOS-HUMANOS",
-  },
-  { name: "Câmara · Últimas", url: "https://www.camara.leg.br/noticias/rss/ultimas-noticias" },
   {
     name: "Agência Brasil · Justiça",
     url: "https://agenciabrasil.ebc.com.br/rss/justica/feed.xml",
