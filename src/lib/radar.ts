@@ -32,7 +32,8 @@ export type RadarResult = {
 /**
  * Palavras-chave por área. Termos com até 4 letras (ex.: "ans", "sus", "clt")
  * exigem palavra inteira; os demais valem como início de palavra ("tribut" casa
- * com "tributário", "tributação"…). Tudo é comparado sem acentos.
+ * com "tributário", "tributação"…). Um "$" no fim também exige palavra inteira
+ * ("milho$" não casa com "milhões"). Tudo é comparado sem acentos.
  */
 export const AREA_KEYWORDS: Record<string, string[]> = {
   tributario: [
@@ -178,7 +179,7 @@ export const AREA_KEYWORDS: Record<string, string[]> = {
     "barter",
     "pecuari",
     "soja",
-    "milho",
+    "milho$",
     "graos",
     "rurais",
     "agricultor",
@@ -206,8 +207,12 @@ export const AREA_KEYWORDS: Record<string, string[]> = {
 };
 
 function termPattern(term: string): RegExp {
-  const t = normalizeSearch(term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const end = t.length <= 4 ? "(?![a-z0-9])" : "";
+  const whole = term.endsWith("$");
+  const t = normalizeSearch(whole ? term.slice(0, -1) : term).replace(
+    /[.*+?^${}()|[\]\\]/g,
+    "\\$&",
+  );
+  const end = whole || t.length <= 4 ? "(?![a-z0-9])" : "";
   return new RegExp(`(?<![a-z0-9])${t}${end}`);
 }
 
