@@ -1,8 +1,8 @@
 import { AREAS } from "@/lib/areas";
 import { API_URL } from "@/lib/site";
 
-/** Endpoint PHP publicado junto com o site estático (public/api/contato.php). */
-export const CONTACT_ENDPOINT = `${API_URL}/api/contato.php`;
+/** Rota do servidor do site (src/routes/api.contato.ts), executada na Vercel. */
+export const CONTACT_ENDPOINT = `${API_URL}/api/contato`;
 
 const REQUEST_TIMEOUT_MS = 20000;
 
@@ -30,7 +30,7 @@ export type FieldErrors = Partial<Record<ContactField, string>>;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_CHARS_RE = /^[0-9+()\-. ]*$/;
 
-/** Mesmas regras aplicadas pelo servidor (public/api/contato.php). */
+/** Mesmas regras aplicadas pelo servidor (src/lib/contact.server.ts). */
 export function validateContact(v: ContactValues): FieldErrors {
   const errors: FieldErrors = {};
   const name = v.name.trim();

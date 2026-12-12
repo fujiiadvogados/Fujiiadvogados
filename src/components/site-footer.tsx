@@ -101,7 +101,7 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href={`mailto:${EMAIL}`} className={`${linkClass} break-all`}>
+                <a href={`mailto:${EMAIL}`} className={`${linkClass} whitespace-nowrap`}>
                   <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                   {EMAIL}
                 </a>

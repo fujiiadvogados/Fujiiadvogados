@@ -229,7 +229,7 @@ function Index() {
                 enviada ao e-mail{" "}
                 <a
                   href={`mailto:${EMAIL}`}
-                  className="break-all text-gold-ink underline underline-offset-4"
+                  className="whitespace-nowrap text-gold-ink underline underline-offset-4"
                 >
                   {EMAIL}
                 </a>
