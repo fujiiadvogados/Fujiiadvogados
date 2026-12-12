@@ -1,8 +1,13 @@
 import { AREAS } from "@/lib/areas";
 import { API_URL } from "@/lib/site";
 
-/** Endpoint PHP publicado junto com o site estático (public/api/contato.php). */
-export const CONTACT_ENDPOINT = `${API_URL}/api/contato.php`;
+/**
+ * Endpoints, em ordem: a rota de servidor (site na Vercel) e o PHP publicado junto
+ * com o site estático (Hostinger, public/api/contato.php). Se o primeiro não
+ * responder com o JSON do formulário (ex.: página HTML na hospedagem estática),
+ * tenta o segundo.
+ */
+export const CONTACT_ENDPOINTS = [`${API_URL}/api/contato`, `${API_URL}/api/contato.php`] as const;
 
 const REQUEST_TIMEOUT_MS = 20000;
 
@@ -114,23 +119,31 @@ export async function submitContact(
     controller.abort();
   }, REQUEST_TIMEOUT_MS);
   try {
-    const response = await fetch(CONTACT_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        ...values,
-        request_id: meta.requestId,
-        elapsed_ms: Math.round(meta.elapsedMs),
-        website: meta.website,
-      }),
-      signal: controller.signal,
+    const payload = JSON.stringify({
+      ...values,
+      request_id: meta.requestId,
+      elapsed_ms: Math.round(meta.elapsedMs),
+      website: meta.website,
     });
 
+    let response: Response | null = null;
     let data: ServerResponse | null = null;
-    if ((response.headers.get("content-type") ?? "").includes("application/json")) {
-      data = (await response.json().catch(() => null)) as ServerResponse | null;
+    for (const endpoint of CONTACT_ENDPOINTS) {
+      response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: payload,
+        signal: controller.signal,
+      });
+      data = null;
+      if ((response.headers.get("content-type") ?? "").includes("application/json")) {
+        data = (await response.json().catch(() => null)) as ServerResponse | null;
+      }
+      // Resposta do formulário (qualquer código): não tenta o próximo, evitando envio em dobro.
+      if (data && typeof data.code === "string") break;
     }
-    if (!data || typeof data.code !== "string") {
+
+    if (!response || !data || typeof data.code !== "string") {
       return { kind: "error", reason: "unavailable", message: FAILURE_MESSAGES.unavailable };
     }
     if (response.ok && data.ok && (data.code === "sent" || data.code === "duplicate")) {

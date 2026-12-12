@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as EticaRouteImport } from './routes/etica'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ApiContatoRouteImport } from './routes/api.contato'
 import { Route as AreasIndexRouteImport } from './routes/areas.index'
 import { Route as AreasSlugRouteImport } from './routes/areas.$slug'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
@@ -46,6 +47,11 @@ const QuemSomosRoute = QuemSomosRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiContatoRoute = ApiContatoRouteImport.update({
+  id: '/api/contato',
+  path: '/api/contato',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AreasIndexRoute = AreasIndexRouteImport.update({
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/quem-somos': typeof QuemSomosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog': typeof BlogAuthenticatedRouteRouteWithChildren
+  '/api/contato': typeof ApiContatoRoute
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/biblioteca': typeof BlogBibliotecaRoute
   '/blog/reset-password': typeof BlogResetPasswordRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/quem-somos': typeof QuemSomosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog': typeof BlogIndexRoute
+  '/api/contato': typeof ApiContatoRoute
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/biblioteca': typeof BlogBibliotecaRoute
   '/blog/reset-password': typeof BlogResetPasswordRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/quem-somos': typeof QuemSomosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/_authenticated': typeof BlogAuthenticatedRouteRouteWithChildren
+  '/api/contato': typeof ApiContatoRoute
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/biblioteca': typeof BlogBibliotecaRoute
   '/blog/reset-password': typeof BlogResetPasswordRoute
@@ -188,6 +197,7 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/sitemap.xml'
     | '/blog'
+    | '/api/contato'
     | '/areas/$slug'
     | '/blog/biblioteca'
     | '/blog/reset-password'
@@ -208,6 +218,7 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/sitemap.xml'
     | '/blog'
+    | '/api/contato'
     | '/areas/$slug'
     | '/blog/biblioteca'
     | '/blog/reset-password'
@@ -227,6 +238,7 @@ export interface FileRouteTypes {
     | '/quem-somos'
     | '/sitemap.xml'
     | '/blog/_authenticated'
+    | '/api/contato'
     | '/areas/$slug'
     | '/blog/biblioteca'
     | '/blog/reset-password'
@@ -248,6 +260,7 @@ export interface RootRouteChildren {
   QuemSomosRoute: typeof QuemSomosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogAuthenticatedRouteRoute: typeof BlogAuthenticatedRouteRouteWithChildren
+  ApiContatoRoute: typeof ApiContatoRoute
   AreasSlugRoute: typeof AreasSlugRoute
   BlogBibliotecaRoute: typeof BlogBibliotecaRoute
   BlogResetPasswordRoute: typeof BlogResetPasswordRoute
@@ -289,6 +302,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/contato': {
+      id: '/api/contato'
+      path: '/api/contato'
+      fullPath: '/api/contato'
+      preLoaderRoute: typeof ApiContatoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/areas/': {
@@ -414,6 +434,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuemSomosRoute: QuemSomosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogAuthenticatedRouteRoute: BlogAuthenticatedRouteRouteWithChildren,
+  ApiContatoRoute: ApiContatoRoute,
   AreasSlugRoute: AreasSlugRoute,
   BlogBibliotecaRoute: BlogBibliotecaRoute,
   BlogResetPasswordRoute: BlogResetPasswordRoute,
