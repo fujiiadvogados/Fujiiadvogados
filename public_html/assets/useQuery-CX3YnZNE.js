@@ -1,1 +1,0 @@
-import{r as e,t}from"./useBaseQuery-DSGqSmTA.js";function n(n,r){return t(n,e,r)}export{n as t};
