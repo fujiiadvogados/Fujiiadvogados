@@ -4,7 +4,8 @@ import { Check, MessageSquareText, Phone, ScrollText, ShieldCheck } from "lucide
 import { SiteHeader } from "@/components/site-header";
 import { BrandMark } from "@/components/brand-mark";
 import { Tilt } from "@/components/tilt";
-import { SiteFooter, WhatsappFab } from "@/components/site-footer";
+import { SiteFooter } from "@/components/site-footer";
+import { ChatAssistant } from "@/components/chat-assistant";
 import { ContactForm } from "@/components/contact-form";
 import { AreaCard } from "@/components/area-card";
 import { HeroCarousel } from "@/components/hero-carousel";
@@ -273,7 +274,7 @@ function Index() {
       </main>
 
       <SiteFooter />
-      <WhatsappFab />
+      <ChatAssistant />
     </div>
   );
 }

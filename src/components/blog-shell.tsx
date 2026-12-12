@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import { SiteHeader } from "@/components/site-header";
-import { SiteFooter, WhatsappFab } from "@/components/site-footer";
+import { SiteFooter } from "@/components/site-footer";
+import { ChatAssistant } from "@/components/chat-assistant";
 import { areas, formatDate, getArea, type Article } from "@/lib/content";
 
 /** Navegação própria do blog, exibida logo abaixo do cabeçalho do site. */
@@ -68,7 +69,7 @@ export function Page({ children }: { children: ReactNode }) {
         <BlogNotice />
       </main>
       <SiteFooter />
-      <WhatsappFab />
+      <ChatAssistant />
     </div>
   );
 }

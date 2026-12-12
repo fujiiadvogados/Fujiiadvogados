@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { SiteHeader } from "@/components/site-header";
-import { SiteFooter, WhatsappFab } from "@/components/site-footer";
+import { SiteFooter } from "@/components/site-footer";
+import { ChatAssistant } from "@/components/chat-assistant";
 import { AreaCard } from "@/components/area-card";
 import { AREAS } from "@/lib/areas";
 import { SITE_URL } from "@/lib/site";
@@ -63,7 +64,7 @@ function AreasIndex() {
       </main>
 
       <SiteFooter />
-      <WhatsappFab />
+      <ChatAssistant />
     </div>
   );
 }
