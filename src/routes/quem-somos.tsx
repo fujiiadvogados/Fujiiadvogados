@@ -3,7 +3,8 @@ import { Link } from "@tanstack/react-router";
 
 import { SiteHeader } from "@/components/site-header";
 import { BrandMark } from "@/components/brand-mark";
-import { SiteFooter, WhatsappFab } from "@/components/site-footer";
+import { SiteFooter } from "@/components/site-footer";
+import { ChatAssistant } from "@/components/chat-assistant";
 import { WhatsappIcon } from "@/components/brand-icons";
 import { SITE_URL, WHATSAPP_LINK } from "@/lib/site";
 import { AREAS } from "@/lib/areas";
@@ -183,7 +184,7 @@ function QuemSomos() {
       </main>
 
       <SiteFooter />
-      <WhatsappFab />
+      <ChatAssistant />
     </div>
   );
 }

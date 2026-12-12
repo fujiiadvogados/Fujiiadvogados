@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Scale, MessageSquare } from "lucide-react";
 
 import { SiteHeader } from "@/components/site-header";
-import { SiteFooter, WhatsappFab } from "@/components/site-footer";
+import { SiteFooter } from "@/components/site-footer";
+import { ChatAssistant } from "@/components/chat-assistant";
 import { SITE_URL } from "@/lib/site";
 
 const TITLE = "Ética, Moral e Valores — Fujii Advocacia & Consultoria Jurídica";
@@ -134,7 +135,7 @@ function Etica() {
       </main>
 
       <SiteFooter />
-      <WhatsappFab />
+      <ChatAssistant />
     </div>
   );
 }

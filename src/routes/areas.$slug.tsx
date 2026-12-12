@@ -2,7 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 
 import { SiteHeader } from "@/components/site-header";
-import { SiteFooter, WhatsappFab } from "@/components/site-footer";
+import { SiteFooter } from "@/components/site-footer";
+import { ChatAssistant } from "@/components/chat-assistant";
 import { WhatsappIcon } from "@/components/brand-icons";
 import { AREAS, getArea } from "@/lib/areas";
 import { SITE_URL, areaLink } from "@/lib/site";
@@ -212,7 +213,7 @@ function AreaDetail() {
       </main>
 
       <SiteFooter />
-      <WhatsappFab />
+      <ChatAssistant />
     </div>
   );
 }

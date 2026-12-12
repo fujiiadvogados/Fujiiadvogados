@@ -147,23 +147,3 @@ export function SiteFooter() {
     </footer>
   );
 }
-
-/**
- * Botão flutuante do WhatsApp — exibido apenas a partir de 1366 px, onde fica na margem
- * lateral livre (conteúdo limitado a 80rem): por geometria, nunca cobre textos, links,
- * campos ou avisos. Abaixo disso, o WhatsApp fica no cabeçalho, no menu e no contato.
- */
-export function WhatsappFab() {
-  return (
-    <aside aria-label="Atalho de contato" className="hidden min-[1366px]:block">
-      <a
-        href={WHATSAPP_LINK}
-        {...EXTERNAL_LINK}
-        aria-label="Conversar no WhatsApp (abre em nova aba)"
-        className="wa-react wa-pulse fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp-strong text-white shadow-[var(--shadow-lift)] transition-colors hover:bg-whatsapp-strong/90"
-      >
-        <WhatsappIcon className="h-7 w-7" />
-      </a>
-    </aside>
-  );
-}
