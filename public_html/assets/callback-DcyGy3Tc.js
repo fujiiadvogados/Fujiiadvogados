@@ -1,0 +1,1 @@
+import{dt as e,et as t,gt as n,ht as r,st as i}from"./index-Dn6YTu71.js";var a=n(r()),o=e();function s(){let e=i();return(0,a.useEffect)(()=>{let n=!0;return t.auth.getUser().then(({data:t})=>{n&&e({to:t.user?`/blog/admin`:`/blog/auth`,replace:!0})}),()=>{n=!1}},[e]),(0,o.jsx)(`p`,{className:`p-8`,children:`Confirmando acesso…`})}export{s as component};
