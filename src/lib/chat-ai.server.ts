@@ -5,7 +5,8 @@
  *
  * - Chave SOMENTE na variável de ambiente ANTHROPIC_API_KEY do projeto na Vercel. Sem a chave,
  *   responde 503 e o chat do site usa as respostas prontas (src/lib/chat-autoreply.ts).
- * - CHAT_AI_MODEL (opcional) troca o modelo sem mudar o código.
+ * - Modelo padrão: Claude Haiku 5.5 (o mais econômico e rápido), sem raciocínio estendido e com resposta curta.
+ *   CHAT_AI_MODEL (opcional) troca o modelo sem mudar o código.
  * - Só informações institucionais e gerais: sem análise do caso concreto, sem promessa de resultado,
  *   sem valores de honorários (Código de Ética da OAB e Provimento 205/2021).
  * - Com o token do visitante (conversa registrada na central do CRM, com consentimento) e WEBCHAT_SITE_SECRET,
@@ -29,7 +30,9 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
-const DEFAULT_MODEL = "claude-opus-5-5";
+const DEFAULT_MODEL = "claude-haiku-5-5";
+/** Respostas de até 4 frases: 600 tokens sobram e limitam o custo por pergunta. */
+const MAX_TOKENS = 600;
 const MAX_BODY_BYTES = 16384;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_IP = 20;
@@ -60,7 +63,13 @@ export function buildSystemPrompt(): string {
   const areas = AREAS.map(
     (a) => `- ${a.title}: ${a.subareas.join("; ")} (${SITE_URL}/areas/${a.slug})`,
   ).join("\n");
-  return `Você é o assistente virtual do site da ${FIRM_NAME}, em Cuiabá (MT). Responde visitantes do site em português do Brasil, com cordialidade e linguagem simples.
+  return `Você é o assistente virtual do site da ${FIRM_NAME}, em Cuiabá (MT). Responde visitantes do site em português do Brasil.
+
+TOM:
+- Escreva como uma pessoa atenciosa da recepção do escritório conversando com alguém leigo: natural, gentil e direto.
+- Use palavras do dia a dia, sem juridiquês. Se precisar de um termo técnico, explique em poucas palavras.
+- Responda primeiro o que a pessoa perguntou; depois, se fizer sentido, indique o próximo passo (agendar, WhatsApp ou equipe).
+- Não repita a pergunta, não comece sempre com a mesma saudação e não use frases prontas de robô.
 
 DADOS DO ESCRITÓRIO (use somente estes; não invente outros):
 - Endereço: ${ADDRESS_LINES.join(", ")}
@@ -160,16 +169,27 @@ async function claudeComplete({
   system,
   messages,
 }: Parameters<NonNullable<Deps["complete"]>>[0]): Promise<string> {
-  const client = new Anthropic({ apiKey, timeout: 30_000, maxRetries: 1 });
-  const response = await client.beta.messages.create({
+  const client = new Anthropic({ apiKey, timeout: 20_000, maxRetries: 1 });
+  const base = {
     model,
-    max_tokens: 2048,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    output_config: { effort: "low" },
+    max_tokens: MAX_TOKENS,
     system,
     messages: messages.map((m) => ({ role: m.role, content: m.text })),
-  });
+  };
+  // Haiku: sem raciocínio estendido (mais rápido e barato; perguntas curtas não precisam dele).
+  // Outros modelos (via CHAT_AI_MODEL): esforço baixo e modelo reserva do servidor se a resposta for recusada.
+  const response = model.startsWith("claude-haiku")
+    ? await client.messages.create({
+        ...base,
+        thinking: { type: "disabled" },
+        output_config: { effort: "low" },
+      })
+    : await client.beta.messages.create({
+        ...base,
+        betas: ["server-side-fallback-2026-07-01"],
+        fallbacks: "default",
+        output_config: { effort: "low" },
+      });
   if (response.stop_reason === "refusal") return "";
   return response.content
     .flatMap((b) => (b.type === "text" ? [b.text] : []))
