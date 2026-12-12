@@ -13,6 +13,7 @@ import {
   type ScheduleRequest,
 } from "@/lib/chat-assistant";
 import { AUTO_DISCLAIMER, autoReply } from "@/lib/chat-autoreply";
+import { CONTRACT_LIST, isContractIntent } from "@/lib/contract-intent";
 import {
   EXTERNAL_LINK,
   MAPS_DIRECTIONS_LINK,
@@ -514,6 +515,12 @@ export function ChatAssistant() {
           text: text.slice(0, 1000),
         })),
       ].slice(-11);
+      return;
+    }
+    if (isContractIntent(question)) {
+      // O CRM não respondeu (fora do ar ou limite): mostra a mesma lista em vez de mandar o pedido para a IA.
+      setThinking(false);
+      bot(CONTRACT_LIST, { ai: true, whatsapp: true });
       return;
     }
     const crmToken = recorded.token;
