@@ -1,1 +1,0 @@
-import{mt as e}from"./index-DLhu6wH4.js";var t=e;export{t as component};
