@@ -226,8 +226,12 @@ function Index() {
               <p className="text-xs tracking-[0.28em] text-muted-foreground uppercase">Contato</p>
               <h2 className="mt-3 text-3xl leading-tight text-primary">Envie uma mensagem</h2>
               <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
-                Preencha o formulário para que o escritório possa retornar o contato. A mensagem é
-                enviada ao e-mail{" "}
+                Preencha o formulário para que o escritório possa retornar o contato.
+              </p>
+              {/* Frase curta própria: o e-mail fica junto dela (mesma linha quando cabe, logo abaixo
+                  quando não cabe), sem deixar um vão no meio do parágrafo anterior. */}
+              <p className="mt-2 max-w-md text-base leading-relaxed text-muted-foreground">
+                A mensagem é enviada ao e-mail{" "}
                 <a
                   href={`mailto:${EMAIL}`}
                   className="whitespace-nowrap text-gold-ink underline underline-offset-4"
