@@ -668,7 +668,7 @@ export function ChatAssistant() {
                   )}
                   {m.ai && (
                     <p className="text-xs tracking-wide text-muted-foreground">
-                      Assistente virtual (IA)
+                      Fujii Advocacia &amp; Consultoria Jurídica
                     </p>
                   )}
                   <p
