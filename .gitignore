@@ -37,3 +37,8 @@ tsconfig.tsbuildinfo
 # Configuração real do formulário (contém senha SMTP) — nunca versionar
 fujii-contato.config.php
 fujii-contato-data/
+
+# Credenciais locais
+.env
+.env.*
+!.env.example

@@ -339,3 +339,60 @@
     box-shadow: 0 0 0 10px color-mix(in oklab, var(--whatsapp) 0%, transparent);
   }
 }
+
+/* ===== Blog jurídico (/blog) ===== */
+@theme inline {
+  --color-gold-deep: var(--gold-ink);
+  --color-ink: var(--primary);
+  --font-sans: var(--font-body);
+}
+
+@utility text-gold-gradient {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility gold-rule {
+  height: 1px;
+  background: var(--gradient-gold);
+}
+
+@utility eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+@utility prose-legal {
+  font-size: 1.075rem;
+  line-height: 1.8;
+  & h2 {
+    font-size: 1.9rem;
+    margin: 2.5rem 0 0.75rem;
+    color: var(--primary);
+  }
+  & p {
+    margin: 0 0 1.1rem;
+  }
+  & blockquote {
+    border-left: 2px solid var(--gold);
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    margin: 1.5rem 0;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--gold-ink);
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.4rem;
+    margin-bottom: 1.1rem;
+  }
+  & li {
+    margin-bottom: 0.4rem;
+  }
+}
