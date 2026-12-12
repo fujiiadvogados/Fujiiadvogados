@@ -27,7 +27,7 @@ describe("chat-ai", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ reply: "Usucapião é uma forma de adquirir a propriedade." });
     const args = complete.mock.calls[0]![0];
-    expect(args.model).toBe("claude-opus-5-5");
+    expect(args.model).toBe("claude-haiku-5-5");
     expect(args.system).toContain("Nunca prometa");
     expect(args.messages).toEqual(ask.messages);
   });
