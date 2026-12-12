@@ -1,15 +1,18 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Landmark, Newspaper } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowDown, ArrowRight, ArrowUpRight, Landmark, Newspaper } from "lucide-react";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter, WhatsappFab } from "@/components/site-footer";
-import { SITE_URL, SOCIAL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
+import { formatBlogDate, getBlogArea } from "@/lib/blog";
+import { listBlogArticles } from "@/lib/blog.functions";
 
 const TITLE = "Blog Jurídico — Fujii Advocacia & Consultoria Jurídica";
 const DESCRIPTION =
   "Conteúdo informativo sobre direito tributário, agrário e do agronegócio, previdenciário, civil, do consumidor e do trabalho, em linguagem clara e conforme a OAB.";
 
-export const Route = createFileRoute("/blog")({
+export const Route = createFileRoute("/blog/")({
+  loader: () => listBlogArticles(),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -93,6 +96,7 @@ const NEWS_SOURCES = [
 ];
 
 function Blog() {
+  const { articles, drafts } = Route.useLoaderData();
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader />
@@ -112,18 +116,58 @@ function Blog() {
               individual.
             </p>
             <a
-              href={SOCIAL.blog}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#artigos"
               className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 text-sm tracking-wide text-primary-foreground"
             >
-              Acessar o blog completo
-              <ArrowUpRight className="h-4 w-4" />
+              Ler os artigos
+              <ArrowDown className="h-4 w-4" />
             </a>
           </div>
         </section>
 
-        <section className="mx-auto w-full max-w-[80rem] px-[5vw] py-16 sm:px-8 sm:py-20 xl:px-12">
+        <section
+          id="artigos"
+          className="mx-auto w-full max-w-[80rem] scroll-mt-24 px-[5vw] py-16 sm:px-8 sm:py-20 xl:px-12"
+        >
+          <h2 className="text-3xl text-primary">Artigos</h2>
+          {drafts && (
+            <p className="mt-4 max-w-2xl border-l-2 border-gold bg-secondary p-4 text-sm text-secondary-foreground">
+              Prévia: os artigos marcados como rascunho aparecem só aqui, para revisão. Em produção,
+              só entram os publicados.
+            </p>
+          )}
+          {articles.length === 0 ? (
+            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              Os primeiros artigos estão em revisão e serão publicados em breve.
+            </p>
+          ) : (
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {articles.map((a) => (
+                <Link
+                  key={a.slug}
+                  to="/blog/$slug"
+                  params={{ slug: a.slug }}
+                  className="group flex flex-col rounded-xl border border-border bg-card p-6 transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                >
+                  <p className="text-xs tracking-[0.16em] text-gold-ink uppercase">
+                    {getBlogArea(a.area)?.name ?? a.area} · {a.type}
+                    {a.status === "rascunho" && " · Rascunho"}
+                  </p>
+                  <h3 className="mt-3 text-xl leading-snug text-primary">{a.title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {a.excerpt}
+                  </p>
+                  <p className="mt-5 flex items-center justify-between text-xs text-muted-foreground">
+                    {formatBlogDate(a.date)} · {a.readMinutes} min
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </p>
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="mx-auto w-full max-w-[80rem] px-[5vw] pb-16 sm:px-8 sm:pb-20 xl:px-12">
           <h2 className="text-3xl text-primary">Temas que acompanhamos</h2>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {TEMAS.map((t) => (
