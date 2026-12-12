@@ -1,9 +1,9 @@
-import { XMLParser, XMLValidator } from "fast-xml-parser";
+import { XMLParser } from "fast-xml-parser";
 
 import { classifyAreas, type RadarItem, type RadarResult, type RadarSourceStatus } from "./radar";
 import { isOfficialHost, RADAR_SOURCES, type RadarSource } from "./radar-sources";
 
-const PER_SOURCE = 15;
+const PER_SOURCE = 20;
 const TIMEOUT_MS = 8000;
 const CACHE_MS = 30 * 60 * 1000;
 
@@ -44,7 +44,8 @@ function clean(s: string): string {
 
 /** Lê um feed RSS/Atom e devolve os itens válidos (link https em domínio oficial). */
 export function parseFeed(xml: string, source: string): RadarItem[] {
-  if (XMLValidator.validate(xml) !== true) throw new Error("XML inválido");
+  // Alguns feeds oficiais (ex.: WordPress) trazem pequenos erros de XML; tenta ler assim mesmo.
+  if (!/<(rss|feed|rdf:RDF)[\s>]/i.test(xml)) throw new Error("não é um feed");
   const data = new XMLParser({ ignoreAttributes: false, removeNSPrefix: true }).parse(xml);
   const raw = data.feed?.entry ?? data.rss?.channel?.item ?? data.RDF?.item;
   if (!raw) throw new Error("sem itens");
