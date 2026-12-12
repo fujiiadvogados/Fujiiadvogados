@@ -61,7 +61,7 @@ export function SiteHeader() {
             className="-m-1 inline-flex shrink-0 items-center rounded-md p-1"
           >
             <Tilt maxDeg={3}>
-              <BrandMark priority className="h-[3.25rem] w-auto min-[380px]:h-14 sm:h-16" />
+              <BrandMark priority className="h-11 w-auto min-[360px]:h-[3.25rem] min-[380px]:h-14 sm:h-16" />
             </Tilt>
           </Link>
 
