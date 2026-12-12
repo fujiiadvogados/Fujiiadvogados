@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant";
 import { ContactForm } from "@/components/contact-form";
 import { AreaCard } from "@/components/area-card";
+import { HomeLibrary } from "@/components/home-library";
 import { HeroCarousel } from "@/components/hero-carousel";
 import { SocialLinks } from "@/components/social-links";
 import { LocationMap } from "@/components/location-map";
@@ -216,6 +217,8 @@ function Index() {
             </ul>
           </div>
         </section>
+
+        <HomeLibrary />
 
         <LocationMap />
 
