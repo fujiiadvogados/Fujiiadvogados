@@ -15,7 +15,14 @@ import {
   scheduleWhatsappLink,
   type ScheduleRequest,
 } from "@/lib/chat-assistant";
-import { EXTERNAL_LINK, WHATSAPP_LINK } from "@/lib/site";
+import { EXTERNAL_LINK, OFFICE_HOURS, WHATSAPP_LINK } from "@/lib/site";
+import {
+  WebchatError,
+  createWebchatClient,
+  loadToken,
+  saveToken,
+  type LiveMessage,
+} from "@/lib/webchat-client";
 import { WhatsappIcon } from "@/components/brand-icons";
 
 type Action =
@@ -24,7 +31,8 @@ type Action =
   | { kind: "area"; area: Area }
   | { kind: "schedule"; subject?: string | undefined }
   | { kind: "address" }
-  | { kind: "contact" };
+  | { kind: "contact" }
+  | { kind: "live" };
 
 type Message =
   | { id: number; from: "user"; text: string }
@@ -35,13 +43,33 @@ type Message =
       area?: Area;
       handoff?: ScheduleRequest;
       whatsapp?: boolean;
+      /** Resposta da equipe pela central de atendimento (CRM). */
+      team?: boolean;
     };
 
 type Step =
   | { kind: "idle" }
   | { kind: "name"; subject?: string | undefined }
   | { kind: "subject"; name: string }
-  | { kind: "summary"; name: string; subject: string };
+  | { kind: "summary"; name: string; subject: string }
+  // Conversa com a equipe pela central (CRM): consentimento, nome opcional e conversa.
+  | { kind: "live-consent" }
+  | { kind: "live-name" }
+  | { kind: "live"; name?: string | undefined };
+
+const LIVE_LABEL = "Conversar com a equipe aqui";
+const LIVE = {
+  consent:
+    "Você vai conversar com a equipe do escritório por aqui. Para isso, sua mensagem e o nome que você informar ficam registrados no nosso sistema de atendimento, usados só para responder você (LGPD). Não envie documentos nem dados sensíveis. Você concorda?",
+  askName: "Como você gostaria de ser chamado(a)? (opcional)",
+  ready: "Pode escrever sua mensagem. A equipe responde por aqui mesmo.",
+  received: `Mensagem recebida! A equipe responde por aqui em horário de atendimento (${OFFICE_HOURS.replace(/\.$/, "")}). Pode fechar o chat: a conversa fica salva neste navegador.`,
+  resumed: "Retomando sua conversa com a equipe.",
+  failed:
+    "Não consegui enviar sua mensagem para a equipe agora. Tente de novo em instantes ou fale pelo WhatsApp.",
+};
+const POLL_OPEN_MS = 5000;
+const POLL_CLOSED_MS = 30000;
 
 const MENU: { label: string; action: Action }[] = [
   { label: "Agendar atendimento", action: { kind: "schedule" } },
@@ -68,6 +96,13 @@ export function ChatAssistant() {
   const launcherRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
+  const client = useRef(createWebchatClient()).current;
+  // null = ainda não perguntou ao CRM; false = desligado ou fora do ar (o chat segue só com o assistente).
+  const [liveEnabled, setLiveEnabled] = useState<boolean | null>(null);
+  const [token, setToken] = useState<string | null>(null);
+  const [unread, setUnread] = useState(false);
+  const [sending, setSending] = useState(false);
+  const lastSeq = useRef(0);
   const titleId = useId();
   const inputId = useId();
 
@@ -88,6 +123,7 @@ export function ChatAssistant() {
     setMessages([]);
     setStep({ kind: "idle" });
     bot(REPLIES.welcome);
+    if (loadToken()) return; // a conversa com a equipe é retomada quando o CRM confirmar que está ligado
     if (currentArea)
       bot(`Vi que você está lendo sobre ${currentArea.title}. Posso ajudar com isso?`, {
         area: currentArea,
@@ -118,6 +154,85 @@ export function ChatAssistant() {
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
+  }, [open]);
+
+  // Pergunta ao CRM se a conversa com a equipe está ligada (uma vez, quando o chat abre ou há conversa salva).
+  useEffect(() => {
+    if (liveEnabled !== null) return;
+    const saved = loadToken();
+    if (!open && !saved) return;
+    let cancelled = false;
+    void client.isEnabled().then((enabled) => {
+      if (cancelled) return;
+      setLiveEnabled(enabled);
+      if (enabled && saved) setToken(saved);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, liveEnabled, client]);
+
+  const appendLive = useCallback(
+    (items: LiveMessage[], { includeVisitor }: { includeVisitor: boolean }) => {
+      let gotReply = false;
+      for (const m of items) {
+        lastSeq.current = Math.max(lastSeq.current, m.seq);
+        if (m.from === "visitor") {
+          if (includeVisitor) user(m.text);
+        } else {
+          gotReply = true;
+          bot(m.text, { team: true });
+        }
+      }
+      return gotReply;
+    },
+    [bot, user],
+  );
+
+  // Conversa salva: ao abrir, carrega o histórico e volta para o modo de conversa com a equipe.
+  const resumed = useRef(false);
+  useEffect(() => {
+    if (!open || !token || resumed.current) return;
+    resumed.current = true;
+    lastSeq.current = 0;
+    void client
+      .list(token, 0)
+      .then((r) => {
+        bot(LIVE.resumed);
+        appendLive(r.messages, { includeVisitor: true });
+        setStep({ kind: "live" });
+        setUnread(false);
+      })
+      .catch((err: unknown) => {
+        if (err instanceof WebchatError && err.status === 401) {
+          saveToken(null);
+          setToken(null);
+        }
+      });
+  }, [open, token, client, bot, appendLive]);
+
+  // Busca respostas da equipe: a cada 5 s com o chat aberto, a cada 30 s fechado (com aviso no botão).
+  useEffect(() => {
+    if (!token || !resumed.current) return;
+    const timer = window.setInterval(
+      () => {
+        void client
+          .list(token, lastSeq.current)
+          .then((r) => {
+            const got = appendLive(r.messages, { includeVisitor: false });
+            if (got && !open) setUnread(true);
+          })
+          .catch(() => {
+            /* tenta de novo no próximo ciclo */
+          });
+      },
+      open ? POLL_OPEN_MS : POLL_CLOSED_MS,
+    );
+    return () => window.clearInterval(timer);
+  }, [token, open, client, appendLive]);
+
+  useEffect(() => {
+    if (open) setUnread(false);
   }, [open]);
 
   useEffect(() => {
@@ -151,6 +266,52 @@ export function ChatAssistant() {
         setStep({ kind: "name", subject: action.subject });
         bot(REPLIES.askName);
         break;
+      case "live":
+        if (token) {
+          setStep({ kind: "live" });
+          bot(LIVE.ready);
+        } else {
+          setStep({ kind: "live-consent" });
+          bot(LIVE.consent);
+        }
+        break;
+    }
+  };
+
+  const acceptConsent = () => {
+    user("Concordo");
+    setStep({ kind: "live-name" });
+    bot(LIVE.askName);
+  };
+
+  const skipLiveName = () => {
+    user("Prefiro não dizer");
+    setStep({ kind: "live" });
+    bot(LIVE.ready);
+  };
+
+  const sendLive = async (text: string, name?: string) => {
+    setSending(true);
+    try {
+      const r = await client.send(
+        token ? { text, token } : { text, consent: true, ...(name ? { name } : {}) },
+      );
+      for (const m of r.messages) lastSeq.current = Math.max(lastSeq.current, m.seq);
+      if (r.token) {
+        saveToken(r.token);
+        resumed.current = true;
+        setToken(r.token);
+        bot(LIVE.received);
+      }
+    } catch (err) {
+      const msg = err instanceof WebchatError && err.status === 429 ? err.message : LIVE.failed;
+      if (err instanceof WebchatError && err.status === 401) {
+        saveToken(null);
+        setToken(null);
+      }
+      bot(msg, { whatsapp: true });
+    } finally {
+      setSending(false);
     }
   };
 
@@ -183,6 +344,20 @@ export function ChatAssistant() {
     if (!text) return;
     setInput("");
     user(text);
+
+    if (step.kind === "live-name") {
+      setStep({ kind: "live", name: text.slice(0, MAX_NAME) });
+      bot(LIVE.ready);
+      return;
+    }
+    if (step.kind === "live") {
+      void sendLive(text.slice(0, 2000), step.name);
+      return;
+    }
+    if (step.kind === "live-consent") {
+      bot("Para conversar com a equipe por aqui, toque em “Concordo”. Ou volte ao menu.");
+      return;
+    }
 
     if (step.kind === "name") {
       const name = text.slice(0, MAX_NAME);
@@ -241,14 +416,21 @@ export function ChatAssistant() {
   };
 
   const last = messages.at(-1);
+  const menu = liveEnabled
+    ? [{ label: LIVE_LABEL, action: { kind: "live" } as Action }, ...MENU]
+    : MENU;
   const placeholder =
-    step.kind === "name"
-      ? "Seu nome"
-      : step.kind === "subject"
-        ? "Ou digite o assunto"
-        : step.kind === "summary"
-          ? "Resumo do assunto (opcional)"
-          : "Escreva sua pergunta";
+    step.kind === "live"
+      ? "Mensagem para a equipe"
+      : step.kind === "live-name"
+        ? "Seu nome (opcional)"
+        : step.kind === "name"
+          ? "Seu nome"
+          : step.kind === "subject"
+            ? "Ou digite o assunto"
+            : step.kind === "summary"
+              ? "Resumo do assunto (opcional)"
+              : "Escreva sua pergunta";
 
   return (
     <>
@@ -258,13 +440,24 @@ export function ChatAssistant() {
         onClick={() => (open ? closePanel() : openPanel())}
         aria-expanded={open}
         aria-controls={open ? `${titleId}-panel` : undefined}
-        aria-label={open ? "Fechar chat de atendimento" : "Abrir chat de atendimento"}
+        aria-label={
+          open
+            ? "Fechar chat de atendimento"
+            : unread
+              ? "Abrir chat de atendimento: nova resposta da equipe"
+              : "Abrir chat de atendimento"
+        }
         className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-lift)] ring-2 ring-gold/70 transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:hover:scale-100 max-sm:h-12 max-sm:w-12"
       >
         {open ? (
           <X className="h-6 w-6" aria-hidden />
         ) : (
           <MessageCircle className="h-6 w-6" aria-hidden />
+        )}
+        {unread && !open && (
+          <span className="absolute top-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-background bg-gold">
+            <span className="sr-only">Nova resposta da equipe</span>
+          </span>
         )}
       </button>
 
@@ -284,7 +477,9 @@ export function ChatAssistant() {
                 Atendimento Fujii
               </h2>
               <p className="text-xs text-primary-foreground/75">
-                Assistente virtual · respostas informativas
+                {step.kind === "live"
+                  ? "Conversa com a equipe do escritório"
+                  : "Assistente virtual · respostas informativas"}
               </p>
             </div>
             <button
@@ -318,7 +513,12 @@ export function ChatAssistant() {
                 </p>
               ) : (
                 <div key={m.id} className="max-w-[90%] space-y-2">
-                  <p className="w-fit rounded-2xl rounded-bl-sm border border-border bg-card px-3 py-2 text-card-foreground">
+                  {m.team && (
+                    <p className="text-xs font-medium tracking-wide text-gold-ink">Equipe Fujii</p>
+                  )}
+                  <p
+                    className={`w-fit rounded-2xl rounded-bl-sm border px-3 py-2 whitespace-pre-line text-card-foreground ${m.team ? "border-gold/50 bg-gold-soft/60" : "border-border bg-card"}`}
+                  >
                     {m.text}
                   </p>
                   {m.area && (
@@ -396,6 +596,38 @@ export function ChatAssistant() {
                 </button>
               </div>
             )}
+            {step.kind === "live-consent" && (
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className={chipClass} onClick={acceptConsent}>
+                  Concordo
+                </button>
+                <button
+                  type="button"
+                  className={chipClass}
+                  onClick={() => choose("Voltar ao menu", { kind: "menu" })}
+                >
+                  Voltar ao menu
+                </button>
+              </div>
+            )}
+            {step.kind === "live-name" && (
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className={chipClass} onClick={skipLiveName}>
+                  Prefiro não dizer
+                </button>
+              </div>
+            )}
+            {step.kind === "live" && last?.from === "bot" && (
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className={chipClass}
+                  onClick={() => choose("Voltar ao menu", { kind: "menu" })}
+                >
+                  Voltar ao menu
+                </button>
+              </div>
+            )}
             {step.kind === "summary" && (
               <div className="flex flex-wrap gap-2">
                 <button type="button" className={chipClass} onClick={skipSummary}>
@@ -419,7 +651,7 @@ export function ChatAssistant() {
             )}
             {step.kind === "idle" && last?.from === "bot" && last.text !== REPLIES.areas && (
               <div className="flex flex-wrap gap-2" role="group" aria-label="Opções">
-                {MENU.map((o) => (
+                {menu.map((o) => (
                   <button
                     key={o.label}
                     type="button"
@@ -446,16 +678,22 @@ export function ChatAssistant() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               maxLength={
-                step.kind === "summary" ? MAX_SUMMARY : step.kind === "name" ? MAX_NAME : 300
+                step.kind === "live"
+                  ? 2000
+                  : step.kind === "summary"
+                    ? MAX_SUMMARY
+                    : step.kind === "name" || step.kind === "live-name"
+                      ? MAX_NAME
+                      : 300
               }
               placeholder={placeholder}
-              autoComplete={step.kind === "name" ? "name" : "off"}
+              autoComplete={step.kind === "name" || step.kind === "live-name" ? "name" : "off"}
               className="min-h-11 flex-1 rounded-xl border border-input bg-background px-3 text-sm placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
             />
             <button
               type="submit"
               aria-label="Enviar mensagem"
-              disabled={!input.trim()}
+              disabled={!input.trim() || sending}
               className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-opacity disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <Send className="h-4 w-4" aria-hidden />

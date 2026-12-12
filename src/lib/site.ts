@@ -84,3 +84,11 @@ export const NAV: NavItem[] = [
 
 /** Base da API do backend Express (contato por e-mail). */
 export const API_URL = (import.meta.env["VITE_API_URL"] as string | undefined) ?? "";
+
+/**
+ * Chat do site ligado à central de atendimento do CRM (rotas públicas /api/webchat do CRM).
+ * Endereço público, não é segredo. O chat só oferece a conversa com a equipe quando o CRM responde que está ligado.
+ */
+export const CRM_WEBCHAT_URL =
+  (import.meta.env["VITE_CRM_WEBCHAT_URL"] as string | undefined) ??
+  "https://fujii-legal-intelligence-crm.vercel.app/api/webchat";
