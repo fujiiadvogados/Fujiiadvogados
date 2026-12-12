@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import type { Area } from "@/lib/areas";
+import { areaIcon } from "@/lib/area-icons";
 
 type AreaCardProps = {
   area: Area;
@@ -15,6 +16,7 @@ type AreaCardProps = {
 export function AreaCard({ area, variant = "full" }: AreaCardProps) {
   const titleId = `area-card-${area.slug}`;
   const isCompact = variant === "compact";
+  const Icon = areaIcon(area.slug);
 
   return (
     <article
@@ -34,9 +36,17 @@ export function AreaCard({ area, variant = "full" }: AreaCardProps) {
       )}
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <h3 id={titleId} className="text-2xl leading-tight text-primary">
-          {area.title}
-        </h3>
+        <div className="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="grid size-11 shrink-0 place-items-center rounded-xl border border-gold/40 bg-background text-gold-ink transition-colors group-hover:bg-gold-soft"
+          >
+            <Icon className="size-5" />
+          </span>
+          <h3 id={titleId} className="text-2xl leading-tight text-primary">
+            {area.title}
+          </h3>
+        </div>
         <div aria-hidden="true" className="mt-3 h-px w-10 bg-gold/80" />
         <p className="mt-3 text-sm leading-relaxed text-pretty text-muted-foreground">
           {area.promise}
