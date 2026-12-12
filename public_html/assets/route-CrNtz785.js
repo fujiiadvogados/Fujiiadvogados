@@ -1,0 +1,1 @@
+import{pt as e}from"./index-DQPyZ4_9.js";var t=e;export{t as component};
