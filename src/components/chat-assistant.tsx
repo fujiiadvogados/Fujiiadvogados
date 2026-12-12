@@ -64,7 +64,32 @@ type Step =
   // Conversa com a equipe pela central (CRM): consentimento, nome opcional e conversa.
   | { kind: "live-consent" }
   | { kind: "live-name" }
-  | { kind: "live"; name?: string | undefined };
+  | { kind: "live"; name?: string | undefined }
+  // Pergunta livre: aviso de privacidade antes da primeira (a conversa fica registrada na central).
+  | { kind: "ask-consent"; question: string };
+
+/** Consentimento para perguntas livres (vale também quando o CRM está fora e só a IA responde). */
+const CONSENT_KEY = "fujii-chat-consent";
+const hasConsent = () => {
+  try {
+    return window.localStorage.getItem(CONSENT_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+const saveConsent = () => {
+  try {
+    window.localStorage.setItem(CONSENT_KEY, "1");
+  } catch {
+    /* navegador sem armazenamento: pergunta de novo na próxima visita */
+  }
+};
+
+const ASK = {
+  consent:
+    "Antes de responder: sua pergunta é respondida por um assistente de IA e fica registrada no sistema de atendimento do escritório, para que a equipe possa acompanhar e dar continuidade (LGPD). Não envie documentos nem dados sensíveis. Você concorda?",
+  declined: `Tudo bem, nada foi registrado. Você pode falar com a equipe pelo WhatsApp ${PHONE_LABEL} ou escolher uma das opções abaixo.`,
+};
 
 const LIVE = {
   consent:
@@ -72,7 +97,7 @@ const LIVE = {
   askName: "Como você gostaria de ser chamado(a)? (opcional)",
   ready: "Pode escrever sua mensagem. A equipe responde por aqui mesmo.",
   received: `Mensagem recebida! A equipe responde por aqui em horário de atendimento (${OFFICE_HOURS.replace(/\.$/, "")}). Pode fechar o chat: a conversa fica salva neste navegador.`,
-  resumed: "Retomando sua conversa com a equipe.",
+  resumed: "Retomando sua conversa. A equipe também acompanha e pode responder por aqui.",
   // CRM desligado ou fora do ar: a conversa com a equipe segue pelo WhatsApp.
   unavailable: `No momento, a equipe conversa com você pelo WhatsApp ${PHONE_LABEL}.`,
   failed:
@@ -191,6 +216,9 @@ export function ChatAssistant() {
         lastSeq.current = Math.max(lastSeq.current, m.seq);
         if (m.from === "visitor") {
           if (includeVisitor) user(m.text);
+        } else if (m.from === "assistant") {
+          // Respostas da IA já aparecem na hora; só voltam ao retomar a conversa.
+          if (includeVisitor) bot(m.text, { ai: true });
         } else {
           gotReply = true;
           bot(m.text, { team: true });
@@ -212,7 +240,13 @@ export function ChatAssistant() {
       .then((r) => {
         bot(LIVE.resumed);
         appendLive(r.messages, { includeVisitor: true });
-        setStep({ kind: "live" });
+        // Contexto da IA: últimas perguntas do visitante e respostas do assistente.
+        aiHistory.current = r.messages
+          .filter((m) => m.from !== "team")
+          .slice(-10)
+          .map((m) => ({ role: m.from === "visitor" ? "user" : "assistant", text: m.text }));
+        // Volta ao início: perguntas seguem com a IA (registradas) e a equipe pode responder a qualquer momento.
+        setStep({ kind: "idle" });
         setUnread(false);
       })
       .catch((err: unknown) => {
@@ -398,7 +432,29 @@ export function ChatAssistant() {
   };
 
   /** Pergunta à IA do site. Devolve null se ela estiver desligada ou falhar (usa as respostas prontas). */
-  const askAi = async (question: string): Promise<string | null> => {
+  /** Registra a pergunta na central do CRM (com consentimento). Devolve o token do visitante, se houver. */
+  const recordQuestion = async (text: string): Promise<string | null> => {
+    if (liveEnabled !== true) return null;
+    try {
+      const r = await client.send(token ? { text, token } : { text, consent: true });
+      for (const m of r.messages) lastSeq.current = Math.max(lastSeq.current, m.seq);
+      if (r.token) {
+        saveToken(r.token);
+        resumed.current = true;
+        setToken(r.token);
+        return r.token;
+      }
+      return token;
+    } catch (err) {
+      if (err instanceof WebchatError && err.status === 401) {
+        saveToken(null);
+        setToken(null);
+      }
+      return null;
+    }
+  };
+
+  const askAi = async (question: string, crmToken: string | null): Promise<string | null> => {
     if (aiOff.current) return null;
     const history = [...aiHistory.current, { role: "user" as const, text: question }].slice(-11);
     while (history[0]?.role === "assistant") history.shift();
@@ -406,12 +462,13 @@ export function ChatAssistant() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
+        body: JSON.stringify({ messages: history, ...(crmToken ? { token: crmToken } : {}) }),
       });
       if (res.status === 503 || res.status === 404) aiOff.current = true;
       if (!res.ok) return null;
-      const data = (await res.json()) as { reply?: unknown };
+      const data = (await res.json()) as { reply?: unknown; seq?: unknown };
       if (typeof data.reply !== "string" || !data.reply.trim()) return null;
+      if (typeof data.seq === "number") lastSeq.current = Math.max(lastSeq.current, data.seq);
       aiHistory.current = [...history, { role: "assistant", text: data.reply }];
       return data.reply;
     } catch {
@@ -426,9 +483,15 @@ export function ChatAssistant() {
       bot(r.text);
       return;
     }
+    if (!hasConsent() && !token) {
+      setStep({ kind: "ask-consent", question });
+      bot(ASK.consent);
+      return;
+    }
     setStep({ kind: "idle" });
     setThinking(true);
-    const reply = await askAi(question);
+    const crmToken = await recordQuestion(question);
+    const reply = await askAi(question, crmToken);
     setThinking(false);
     if (reply) {
       bot(reply, { ai: true });
@@ -446,6 +509,19 @@ export function ChatAssistant() {
     });
   };
 
+  const acceptAsk = () => {
+    if (step.kind !== "ask-consent") return;
+    saveConsent();
+    user("Concordo");
+    void answer(step.question);
+  };
+
+  const declineAsk = () => {
+    user("Não concordo");
+    setStep({ kind: "idle" });
+    bot(ASK.declined, { whatsapp: true });
+  };
+
   const last = messages.at(-1);
   const placeholder =
     step.kind === "live"
@@ -460,7 +536,7 @@ export function ChatAssistant() {
               ? "Resumo do assunto (opcional)"
               : "Digite sua pergunta";
   // A caixa de texto fica sempre visível, menos enquanto o visitante decide o consentimento (LGPD).
-  const acceptsText = step.kind !== "live-consent";
+  const acceptsText = step.kind !== "live-consent" && step.kind !== "ask-consent";
 
   return (
     <>
@@ -684,6 +760,16 @@ export function ChatAssistant() {
                   onClick={() => choose("Voltar ao menu", { kind: "menu" })}
                 >
                   Voltar ao menu
+                </button>
+              </div>
+            )}
+            {step.kind === "ask-consent" && (
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className={chipClass} onClick={acceptAsk}>
+                  Concordo
+                </button>
+                <button type="button" className={chipClass} onClick={declineAsk}>
+                  Não concordo
                 </button>
               </div>
             )}

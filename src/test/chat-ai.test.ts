@@ -74,6 +74,51 @@ describe("chat-ai", () => {
     spy.mockRestore();
   });
 
+  it("com token e segredo, grava a resposta da IA na central do CRM", async () => {
+    const token = "A".repeat(43);
+    const complete = vi.fn().mockResolvedValue("Resposta da IA.");
+    const crm = vi.fn().mockResolvedValue(Response.json({ seq: 7 }, { status: 201 }));
+    const res = await handleChat(req({ ...ask, token }), {
+      env: {
+        ...env,
+        WEBCHAT_SITE_SECRET: "s".repeat(40),
+        CRM_WEBCHAT_URL: "https://crm.test/api/webchat/",
+      },
+      complete,
+      fetch: crm as unknown as typeof fetch,
+    });
+    expect(await res.json()).toEqual({ reply: "Resposta da IA.", seq: 7 });
+    const [url, init] = crm.mock.calls[0]!;
+    expect(url).toBe("https://crm.test/api/webchat/assistant-reply");
+    expect(init.headers).toMatchObject({
+      Authorization: `Bearer ${token}`,
+      "X-Webchat-Site-Secret": "s".repeat(40),
+    });
+    expect(JSON.parse(init.body)).toEqual({ text: "Resposta da IA." });
+  });
+
+  it("sem segredo ou com o CRM fora do ar, responde mesmo assim", async () => {
+    const token = "B".repeat(43);
+    const complete = vi.fn().mockResolvedValue("ok");
+    const crm = vi.fn().mockRejectedValue(new Error("fora"));
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const semSegredo = await handleChat(req({ ...ask, token }), {
+      env,
+      complete,
+      fetch: crm as unknown as typeof fetch,
+    });
+    expect(await semSegredo.json()).toEqual({ reply: "ok" });
+    expect(crm).not.toHaveBeenCalled();
+    const fora = await handleChat(req({ ...ask, token }), {
+      env: { ...env, WEBCHAT_SITE_SECRET: "s".repeat(40) },
+      complete,
+      fetch: crm as unknown as typeof fetch,
+    });
+    expect(await fora.json()).toEqual({ reply: "ok" });
+    expect((await handleChat(req({ ...ask, token: "curto" }), { env, complete })).status).toBe(400);
+    spy.mockRestore();
+  });
+
   it("texto-base traz os dados do escritório e as áreas", () => {
     const p = buildSystemPrompt();
     expect(p).toContain("+55 (65) 99234-8575");

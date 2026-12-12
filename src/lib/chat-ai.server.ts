@@ -8,6 +8,9 @@
  * - CHAT_AI_MODEL (opcional) troca o modelo sem mudar o código.
  * - Só informações institucionais e gerais: sem análise do caso concreto, sem promessa de resultado,
  *   sem valores de honorários (Código de Ética da OAB e Provimento 205/2021).
+ * - Com o token do visitante (conversa registrada na central do CRM, com consentimento) e WEBCHAT_SITE_SECRET,
+ *   a resposta da IA também é gravada no CRM (POST /api/webchat/assistant-reply). Falha nesse registro não
+ *   impede a resposta ao visitante.
  * - Nada do conteúdo das mensagens é gravado em log. Limite por IP e global em memória da instância
  *   (melhor esforço: a Vercel pode ter várias instâncias).
  */
@@ -16,7 +19,15 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 
 import { AREAS } from "@/lib/areas";
-import { ADDRESS_LINES, EMAIL, FIRM_NAME, OFFICE_HOURS, PHONE_LABEL, SITE_URL } from "@/lib/site";
+import {
+  ADDRESS_LINES,
+  CRM_WEBCHAT_URL,
+  EMAIL,
+  FIRM_NAME,
+  OFFICE_HOURS,
+  PHONE_LABEL,
+  SITE_URL,
+} from "@/lib/site";
 
 const DEFAULT_MODEL = "claude-opus-5-5";
 const MAX_BODY_BYTES = 16384;
@@ -25,6 +36,11 @@ const MAX_PER_IP = 20;
 const MAX_GLOBAL = 300;
 
 export const chatRequestSchema = z.object({
+  /** Token do visitante no chat do CRM (só quando a conversa é registrada na central). */
+  token: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{43}$/)
+    .optional(),
   messages: z
     .array(
       z.object({
@@ -80,7 +96,42 @@ type Deps = {
     system: string;
     messages: ChatRequest["messages"];
   }) => Promise<string>;
+  /** Chamadas ao CRM (substituídas nos testes). */
+  fetch?: typeof fetch;
 };
+
+/** Grava a resposta da IA na conversa do visitante na central do CRM. Devolve o seq da mensagem ou null. */
+async function recordInCrm(
+  env: Record<string, string | undefined>,
+  doFetch: typeof fetch,
+  token: string,
+  text: string,
+): Promise<number | null> {
+  const secret = (env["WEBCHAT_SITE_SECRET"] ?? "").trim();
+  if (!secret) return null;
+  const base = ((env["CRM_WEBCHAT_URL"] ?? "").trim() || CRM_WEBCHAT_URL).replace(/\/+$/, "");
+  try {
+    const res = await doFetch(`${base}/assistant-reply`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+        "X-Webchat-Site-Secret": secret,
+      },
+      body: JSON.stringify({ text }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) {
+      console.error("chat-ai: CRM recusou o registro", res.status);
+      return null;
+    }
+    const data = (await res.json()) as { seq?: unknown };
+    return typeof data.seq === "number" ? data.seq : null;
+  } catch {
+    console.error("chat-ai: CRM indisponível para registro");
+    return null;
+  }
+}
 
 const buckets = new Map<string, number[]>();
 
@@ -179,7 +230,11 @@ export async function handleChat(request: Request, deps: Deps = {}): Promise<Res
       messages: parsed.data.messages,
     });
     if (!reply) return json(502, { error: "Sem resposta." });
-    return json(200, { reply: reply.slice(0, 2000) });
+    const text = reply.slice(0, 2000);
+    const seq = parsed.data.token
+      ? await recordInCrm(env, deps.fetch ?? fetch, parsed.data.token, text)
+      : null;
+    return json(200, seq === null ? { reply: text } : { reply: text, seq });
   } catch (e) {
     // Sem conteúdo de mensagem no log.
     const status = e instanceof Anthropic.APIError ? e.status : undefined;
