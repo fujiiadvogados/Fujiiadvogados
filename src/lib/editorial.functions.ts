@@ -1,20 +1,16 @@
 import { createServerFn } from '@tanstack/react-start';
-import { createClient } from '@supabase/supabase-js';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
-import { areas, type Article } from './content';
+import { areas, showDrafts, visibleArticles, type Article } from './content';
 import type { Database } from '@/integrations/supabase/types';
 export function asArticle(row: Database['public']['Tables']['editorial_articles']['Row']): Article {
  return { slug: row.slug, title: row.title, area: row.area, excerpt: row.excerpt, date: (row.published_at ?? row.updated_at).slice(0,10), readMinutes: 5, unreviewed: row.published_without_review, type: row.kind as Article['type'], references: [], sections: row.sections as unknown as Article['sections'], ...(row.sources ? {officialSources: row.sources as unknown as NonNullable<Article['officialSources']>} : {}) };
 }
-export const publicArticles = createServerFn({method:'GET'}).handler(async () => {
- const url=process.env['SUPABASE_URL']; const key=process.env['SUPABASE_PUBLISHABLE_KEY'];
- // Sem as chaves do Supabase (ex.: build estático), o blog abre vazio em vez de quebrar a página.
- if(!url || !key) { console.warn('[blog] SUPABASE_URL/SUPABASE_PUBLISHABLE_KEY ausentes: acervo vazio.'); return []; }
- const client=createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>{const h=new Headers(init?.headers);h.delete('Authorization');h.set('apikey',key);return fetch(input,{...init,headers:h});}}});
- const {data,error}=await client.from('editorial_articles').select('*').eq('status','published').order('published_at',{ascending:false});
- if(error) throw new Error('Acervo indisponível'); return (data ?? []).map(asArticle);
-});
+/*
+ * Artigos públicos vêm do código (src/lib/content.ts), com publicação automática pela data.
+ * O blog não depende mais do banco do Lovable para exibir os artigos.
+ */
+export const publicArticles = createServerFn({method:'GET'}).handler(async () => visibleArticles(showDrafts()));
 export const editorialList=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async ({context})=>{
  const {data:roles}=await context.supabase.from('user_roles').select('role').eq('user_id',context.userId);
  if(!roles?.length) return {roles:[],rows:[]};

@@ -1,17 +1,60 @@
 export type Area = { slug: string; name: string; short: string; description: string };
 
 export const areas: Area[] = [
-  { slug: "civil", name: "Direito Civil", short: "Civil", description: "Contratos, responsabilidade civil, obrigações, posse e propriedade." },
-  { slug: "trabalhista", name: "Direito do Trabalho", short: "Trabalho", description: "Relações de emprego, verbas rescisórias, terceirização e reforma trabalhista." },
-  { slug: "previdenciario", name: "Direito Previdenciário", short: "Previdência", description: "Aposentadorias, benefícios por incapacidade, BPC/LOAS e revisões." },
-  { slug: "consumidor", name: "Direito do Consumidor", short: "Consumidor", description: "Relações de consumo, contratos bancários, planos de saúde e vícios de produto." },
-  { slug: "tributario", name: "Direito Tributário", short: "Tributário", description: "Tributos, execução fiscal, recuperação de créditos e planejamento." },
-  { slug: "agrario", name: "Direito Agrário", short: "Agrário", description: "Propriedade rural, função social, regularização fundiária, arrendamento e parceria." },
-  { slug: "agronegocio", name: "Direito do Agronegócio", short: "Agronegócio", description: "CPR, crédito rural, contratos do agro, recuperação judicial do produtor e cadeias produtivas." },
+  {
+    slug: "civil",
+    name: "Direito Civil",
+    short: "Civil",
+    description: "Contratos, responsabilidade civil, obrigações, posse e propriedade.",
+  },
+  {
+    slug: "trabalhista",
+    name: "Direito do Trabalho",
+    short: "Trabalho",
+    description: "Relações de emprego, verbas rescisórias, terceirização e reforma trabalhista.",
+  },
+  {
+    slug: "previdenciario",
+    name: "Direito Previdenciário",
+    short: "Previdência",
+    description: "Aposentadorias, benefícios por incapacidade, BPC/LOAS e revisões.",
+  },
+  {
+    slug: "consumidor",
+    name: "Direito do Consumidor",
+    short: "Consumidor",
+    description: "Relações de consumo, contratos bancários, planos de saúde e vícios de produto.",
+  },
+  {
+    slug: "tributario",
+    name: "Direito Tributário",
+    short: "Tributário",
+    description: "Tributos, execução fiscal, recuperação de créditos e planejamento.",
+  },
+  {
+    slug: "agrario",
+    name: "Direito Agrário",
+    short: "Agrário",
+    description:
+      "Propriedade rural, função social, regularização fundiária, arrendamento e parceria.",
+  },
+  {
+    slug: "agronegocio",
+    name: "Direito do Agronegócio",
+    short: "Agronegócio",
+    description:
+      "CPR, crédito rural, contratos do agro, recuperação judicial do produtor e cadeias produtivas.",
+  },
 ];
 
 export type Section = { heading: string; paragraphs: string[]; quote?: string; bullets?: string[] };
 export type Article = {
+  /**
+   * Publicação automática: "publicado" entra no ar sozinho na data de "date"
+   * (fuso de Cuiabá); data futura = agendado. "rascunho" só aparece nas prévias da Vercel.
+   * Os 7 artigos abaixo foram publicados por decisão do Dr. Domingos em 2026-12-12.
+   */
+  status?: "rascunho" | "publicado";
   slug: string;
   area: string;
   title: string;
@@ -27,15 +70,31 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    status: "publicado",
     slug: "recuperacao-judicial-produtor-rural-tema-1145",
-    officialSources: [{"label": "STJ · Tema 1.145", "url": "https://www.stj.jus.br/websecstj/cgi/revista/REJ.cgi/ITA?CodOrgaoJgdr=&SeqCgrmaSessao=&dt=20220803&formato=PDF&nreg=202003017730&salvar=false&seq=2186846&tipo=0"}, {"label": "Lei 11.101/2005 consolidada", "url": "https://www2.camara.leg.br/legin/fed/lei/2005/lei-11101-9-fevereiro-2005-535663-normaatualizada-pl.html"}],
+    officialSources: [
+      {
+        label: "STJ · Tema 1.145",
+        url: "https://www.stj.jus.br/websecstj/cgi/revista/REJ.cgi/ITA?CodOrgaoJgdr=&SeqCgrmaSessao=&dt=20220803&formato=PDF&nreg=202003017730&salvar=false&seq=2186846&tipo=0",
+      },
+      {
+        label: "Lei 11.101/2005 consolidada",
+        url: "https://www2.camara.leg.br/legin/fed/lei/2005/lei-11101-9-fevereiro-2005-535663-normaatualizada-pl.html",
+      },
+    ],
     area: "agronegocio",
     title: "Recuperação judicial do produtor rural: o Tema 1.145 do STJ e a Lei 14.112/2020",
-    excerpt: "O produtor pessoa física pode pedir recuperação judicial? O que o STJ decidiu e quais dívidas entram no processo.",
+    excerpt:
+      "O produtor pessoa física pode pedir recuperação judicial? O que o STJ decidiu e quais dívidas entram no processo.",
     date: "2026-11-03",
     readMinutes: 10,
     type: "Tese",
-    references: ["Lei 11.101/2005, art. 48, §§2º a 5º", "Lei 14.112/2020", "Código Civil, arts. 971 e 984", "STJ, Tema 1.145 (REsp 1.905.573/MT e REsp 1.947.011/PR)"],
+    references: [
+      "Lei 11.101/2005, art. 48, §§2º a 5º",
+      "Lei 14.112/2020",
+      "Código Civil, arts. 971 e 984",
+      "STJ, Tema 1.145 (REsp 1.905.573/MT e REsp 1.947.011/PR)",
+    ],
     sections: [
       {
         heading: "Fundamentação legal",
@@ -50,7 +109,8 @@ export const articles: Article[] = [
           "No Tema 1.145, julgado sob o rito dos repetitivos, o STJ firmou que o produtor rural pode requerer recuperação judicial ao comprovar mais de dois anos de atividade, ainda que o registro na Junta Comercial seja recente, independentemente do tempo de registro. A sujeição de cada crédito é examinada separadamente pelo art. 49 da Lei 11.101/2005.",
           "Trata-se de precedente repetitivo, e não de súmula. A possibilidade de pedir recuperação não significa que todas as dívidas e garantias ficarão sujeitas ao plano; os requisitos de ingresso e a classificação dos créditos são questões distintas.",
         ],
-        quote: "Ao produtor rural que exerça sua atividade de forma empresarial há mais de dois anos é facultado requerer a recuperação judicial, desde que esteja inscrito na Junta Comercial no momento em que formalizar o pedido.",
+        quote:
+          "Ao produtor rural que exerça sua atividade de forma empresarial há mais de dois anos é facultado requerer a recuperação judicial, desde que esteja inscrito na Junta Comercial no momento em que formalizar o pedido.",
       },
       {
         heading: "Controvérsias",
@@ -60,7 +120,9 @@ export const articles: Article[] = [
       },
       {
         heading: "Consequências práticas",
-        paragraphs: ["A recuperação do produtor exige preparo documental antes da crise se agravar."],
+        paragraphs: [
+          "A recuperação do produtor exige preparo documental antes da crise se agravar.",
+        ],
         bullets: [
           "Manter o LCDPR e a escrituração fiscal organizados e consistentes.",
           "Mapear quais dívidas são concursais e quais ficam fora do processo.",
@@ -70,15 +132,29 @@ export const articles: Article[] = [
     ],
   },
   {
+    status: "publicado",
     slug: "funcao-social-propriedade-rural-desapropriacao",
-    officialSources: [{"label": "STF · ADI 3.865", "url": "https://noticias.stf.jus.br/postsnoticias/funcao-social-e-requisito-para-impedir-desapropriacao-de-terras-produtivas-decide-stf/"}],
+    officialSources: [
+      {
+        label: "STF · ADI 3.865",
+        url: "https://noticias.stf.jus.br/postsnoticias/funcao-social-e-requisito-para-impedir-desapropriacao-de-terras-produtivas-decide-stf/",
+      },
+    ],
     area: "agrario",
-    title: "Função social da propriedade rural: critérios constitucionais e risco de desapropriação",
-    excerpt: "Produtividade não basta. Os quatro requisitos do art. 186 da Constituição e como eles são aferidos na prática.",
+    title:
+      "Função social da propriedade rural: critérios constitucionais e risco de desapropriação",
+    excerpt:
+      "Produtividade não basta. Os quatro requisitos do art. 186 da Constituição e como eles são aferidos na prática.",
     date: "2026-10-21",
     readMinutes: 8,
     type: "Análise",
-    references: ["CF/88, arts. 184 a 186", "Lei 8.629/1993", "Lei 4.504/1964 (Estatuto da Terra)", "LC 76/1993", "STF, ADI 3.865 (2023)"],
+    references: [
+      "CF/88, arts. 184 a 186",
+      "Lei 8.629/1993",
+      "Lei 4.504/1964 (Estatuto da Terra)",
+      "LC 76/1993",
+      "STF, ADI 3.865 (2023)",
+    ],
     sections: [
       {
         heading: "Fundamentação legal",
@@ -103,7 +179,9 @@ export const articles: Article[] = [
       },
       {
         heading: "Consequências práticas",
-        paragraphs: ["O cumprimento da função social é também uma estratégia de proteção patrimonial."],
+        paragraphs: [
+          "O cumprimento da função social é também uma estratégia de proteção patrimonial.",
+        ],
         bullets: [
           "Manter CAR, licenças ambientais e reserva legal regularizados.",
           "Documentar a produtividade com notas fiscais e laudos agronômicos.",
@@ -113,15 +191,27 @@ export const articles: Article[] = [
     ],
   },
   {
+    status: "publicado",
     slug: "prescricao-responsabilidade-contratual-extracontratual",
-    officialSources: [{"label": "STJ · Prazo na responsabilidade contratual", "url": "https://scon.stj.jus.br/SCON/GetInteiroTeorDoAcordao?dt_publicacao=27%2F01%2F2023&num_registro=202200342084"}],
+    officialSources: [
+      {
+        label: "STJ · Prazo na responsabilidade contratual",
+        url: "https://scon.stj.jus.br/SCON/GetInteiroTeorDoAcordao?dt_publicacao=27%2F01%2F2023&num_registro=202200342084",
+      },
+    ],
     area: "civil",
     title: "Prescrição na responsabilidade civil: três ou dez anos? O entendimento do STJ",
-    excerpt: "A distinção entre dano contratual e extracontratual que muda o prazo para cobrar uma indenização.",
+    excerpt:
+      "A distinção entre dano contratual e extracontratual que muda o prazo para cobrar uma indenização.",
     date: "2026-10-07",
     readMinutes: 7,
     type: "Jurisprudência",
-    references: ["Código Civil, art. 205", "Código Civil, art. 206, §3º, V", "STJ, EREsp 1.280.825 (2018)", "STJ, EREsp 1.281.594 (2019)"],
+    references: [
+      "Código Civil, art. 205",
+      "Código Civil, art. 206, §3º, V",
+      "STJ, EREsp 1.280.825 (2018)",
+      "STJ, EREsp 1.281.594 (2019)",
+    ],
     sections: [
       {
         heading: "Fundamentação legal",
@@ -135,7 +225,8 @@ export const articles: Article[] = [
           "A Segunda Seção (EREsp 1.280.825) e a Corte Especial do STJ (EREsp 1.281.594) consolidaram que o prazo trienal se aplica à responsabilidade extracontratual, enquanto o inadimplemento contratual se sujeita em regra ao prazo decenal, quando não houver prazo específico aplicável.",
           "Esses julgados não são súmulas e a regra decenal não afasta prazos especiais previstos em lei. O art. 27 do CDC, por exemplo, trata da reparação por fato do produto ou serviço, não de toda cobrança decorrente de relação de consumo.",
         ],
-        quote: "Nas controvérsias relacionadas à responsabilidade contratual, aplica-se a regra geral (art. 205 do CC/2002) que prevê dez anos de prazo prescricional.",
+        quote:
+          "Nas controvérsias relacionadas à responsabilidade contratual, aplica-se a regra geral (art. 205 do CC/2002) que prevê dez anos de prazo prescricional.",
       },
       {
         heading: "Controvérsias",
@@ -145,7 +236,9 @@ export const articles: Article[] = [
       },
       {
         heading: "Consequências práticas",
-        paragraphs: ["Classificar corretamente a origem do dano é o primeiro passo de qualquer ação indenizatória."],
+        paragraphs: [
+          "Classificar corretamente a origem do dano é o primeiro passo de qualquer ação indenizatória.",
+        ],
         bullets: [
           "Identificar se há vínculo contratual entre as partes.",
           "Verificar se incide regra especial (CDC, seguros, transporte).",
@@ -155,15 +248,28 @@ export const articles: Article[] = [
     ],
   },
   {
+    status: "publicado",
     slug: "revisao-vida-toda-tema-1102-adis-2110-2111",
-    officialSources: [{"label": "Previdência · Nova tese do Tema 1.102 e modulação", "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/julgamentos/re-1276977-tema-1102-revisao-de-beneficios-no-rgps-revisao-da-vida-toda"}],
+    officialSources: [
+      {
+        label: "Previdência · Nova tese do Tema 1.102 e modulação",
+        url: "https://www.gov.br/previdencia/pt-br/assuntos/rpps/julgamentos/re-1276977-tema-1102-revisao-de-beneficios-no-rgps-revisao-da-vida-toda",
+      },
+    ],
     area: "previdenciario",
     title: "Revisão da vida toda: do Tema 1.102 ao julgamento das ADIs 2.110 e 2.111",
-    excerpt: "Como o STF reverteu, na prática, a tese favorável aos aposentados e o que ainda pode ser discutido.",
+    excerpt:
+      "Como o STF reverteu, na prática, a tese favorável aos aposentados e o que ainda pode ser discutido.",
     date: "2026-09-16",
     readMinutes: 9,
     type: "Jurisprudência",
-    references: ["Lei 9.876/1999, art. 3º", "Lei 8.213/1991, art. 29", "STF, RE 1.276.977 (Tema 1.102)", "STF, ADIs 2.110 e 2.111 (2024/2025)", "STF, Tema 1.102, embargos (2025)"],
+    references: [
+      "Lei 9.876/1999, art. 3º",
+      "Lei 8.213/1991, art. 29",
+      "STF, RE 1.276.977 (Tema 1.102)",
+      "STF, ADIs 2.110 e 2.111 (2024/2025)",
+      "STF, Tema 1.102, embargos (2025)",
+    ],
     sections: [
       {
         heading: "Fundamentação legal",
@@ -185,7 +291,9 @@ export const articles: Article[] = [
       },
       {
         heading: "Consequências práticas",
-        paragraphs: ["O segurado deve avaliar outras revisões possíveis antes de desistir de melhorar o benefício."],
+        paragraphs: [
+          "O segurado deve avaliar outras revisões possíveis antes de desistir de melhorar o benefício.",
+        ],
         bullets: [
           "Conferir o CNIS em busca de vínculos e salários não computados.",
           "Verificar tempo especial ou rural não reconhecido.",
@@ -195,15 +303,31 @@ export const articles: Article[] = [
     ],
   },
   {
+    status: "publicado",
     slug: "exclusao-icms-base-pis-cofins-tema-69",
-    officialSources: [{"label": "STF · Modulação do Tema 69", "url": "https://redir.stf.jus.br/paginadorpub/paginador.jsp?docID=769302023&docTP=TP"}, {"label": "STF · Tema 1.279 — alcance temporal da modulação", "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=1279"}],
+    officialSources: [
+      {
+        label: "STF · Modulação do Tema 69",
+        url: "https://redir.stf.jus.br/paginadorpub/paginador.jsp?docID=769302023&docTP=TP",
+      },
+      {
+        label: "STF · Tema 1.279 — alcance temporal da modulação",
+        url: "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=1279",
+      },
+    ],
     area: "tributario",
     title: "A exclusão do ICMS da base do PIS/Cofins: o Tema 69 e seus efeitos práticos",
-    excerpt: "A “tese do século” firmada pelo STF, a modulação de efeitos e o que o contribuinte ainda pode recuperar.",
+    excerpt:
+      "A “tese do século” firmada pelo STF, a modulação de efeitos e o que o contribuinte ainda pode recuperar.",
     date: "2026-10-28",
     readMinutes: 9,
     type: "Tese",
-    references: ["CF/88, art. 195, I, “b”", "Lei 9.718/1998", "STF, RE 574.706 (Tema 69)", "STF, ED no RE 574.706 (2021)"],
+    references: [
+      "CF/88, art. 195, I, “b”",
+      "Lei 9.718/1998",
+      "STF, RE 574.706 (Tema 69)",
+      "STF, ED no RE 574.706 (2021)",
+    ],
     sections: [
       {
         heading: "Fundamentação legal",
@@ -227,7 +351,9 @@ export const articles: Article[] = [
       },
       {
         heading: "Consequências práticas",
-        paragraphs: ["Para o empresário, a tese não é apenas histórica: ela orienta a apuração corrente e pode gerar créditos a recuperar."],
+        paragraphs: [
+          "Para o empresário, a tese não é apenas histórica: ela orienta a apuração corrente e pode gerar créditos a recuperar.",
+        ],
         bullets: [
           "Revisar a apuração atual para garantir a exclusão do ICMS destacado.",
           "Verificar a existência de créditos dentro do prazo prescricional de cinco anos.",
@@ -237,15 +363,28 @@ export const articles: Article[] = [
     ],
   },
   {
+    status: "publicado",
     slug: "terceirizacao-sumula-331-tst",
-    officialSources: [{"label": "STF · Tema 1.118", "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=1118"}],
+    officialSources: [
+      {
+        label: "STF · Tema 1.118",
+        url: "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=1118",
+      },
+    ],
     area: "trabalhista",
     title: "Terceirização e responsabilidade subsidiária: a Súmula 331 do TST após a Reforma",
-    excerpt: "Como a Lei 13.429/2017 e o entendimento do STF redesenharam a responsabilidade do tomador de serviços.",
+    excerpt:
+      "Como a Lei 13.429/2017 e o entendimento do STF redesenharam a responsabilidade do tomador de serviços.",
     date: "2026-10-14",
     readMinutes: 8,
     type: "Súmula",
-    references: ["Lei 6.019/1974, art. 5º-A, §5º", "Lei 13.429/2017", "TST, Súmula 331", "STF, ADPF 324 e RE 958.252 (Tema 725)", "STF, RE 1.298.647 (Tema 1.118, 2025)"],
+    references: [
+      "Lei 6.019/1974, art. 5º-A, §5º",
+      "Lei 13.429/2017",
+      "TST, Súmula 331",
+      "STF, ADPF 324 e RE 958.252 (Tema 725)",
+      "STF, RE 1.298.647 (Tema 1.118, 2025)",
+    ],
     sections: [
       {
         heading: "Fundamentação legal",
@@ -259,7 +398,8 @@ export const articles: Article[] = [
           "O STF, no Tema 725, declarou lícita a terceirização de toda e qualquer atividade, mantida a responsabilidade subsidiária da contratante. A Súmula 331 do TST permanece como referência para a responsabilização do tomador que se beneficiou da mão de obra.",
           "É necessário separar os regimes: a contratante privada responde subsidiariamente nos termos do art. 5º-A, §5º, da Lei 6.019/1974; para a Administração Pública, o mero inadimplemento da prestadora não transfere automaticamente a dívida, conforme os Temas 246 e 1.118 do STF. A Súmula 331 deve ser interpretada em conformidade com esses precedentes, e não como proibição geral de terceirizar atividade-fim.",
         ],
-        quote: "É lícita a terceirização ou qualquer outra forma de divisão do trabalho entre pessoas jurídicas distintas.",
+        quote:
+          "É lícita a terceirização ou qualquer outra forma de divisão do trabalho entre pessoas jurídicas distintas.",
       },
       {
         heading: "Controvérsias",
@@ -269,7 +409,9 @@ export const articles: Article[] = [
       },
       {
         heading: "Consequências práticas",
-        paragraphs: ["Empresas contratantes devem tratar a fiscalização do terceirizado como gestão de risco."],
+        paragraphs: [
+          "Empresas contratantes devem tratar a fiscalização do terceirizado como gestão de risco.",
+        ],
         bullets: [
           "Exigir comprovação mensal de recolhimentos de FGTS e INSS.",
           "Manter registros documentais da fiscalização contratual.",
@@ -279,15 +421,27 @@ export const articles: Article[] = [
     ],
   },
   {
+    status: "publicado",
     slug: "cdc-instituicoes-financeiras-sumula-297",
-    officialSources: [{"label": "STJ · REsp 2.015.514/PR", "url": "https://www.stj.jus.br/websecstj/cgi/revista/REJ.cgi/ITA?CodOrgaoJgdr=&SeqCgrmaSessao=&dt=20230209&formato=HTML&nreg=202202262325&salvar=false&seq=2254813&tipo=0"}],
+    officialSources: [
+      {
+        label: "STJ · REsp 2.015.514/PR",
+        url: "https://www.stj.jus.br/websecstj/cgi/revista/REJ.cgi/ITA?CodOrgaoJgdr=&SeqCgrmaSessao=&dt=20230209&formato=HTML&nreg=202202262325&salvar=false&seq=2254813&tipo=0",
+      },
+    ],
     area: "consumidor",
     title: "O CDC nos contratos bancários: alcance e limites da Súmula 297 do STJ",
-    excerpt: "Bancos estão sujeitos ao Código de Defesa do Consumidor — mas isso não significa revisão automática de juros.",
+    excerpt:
+      "Bancos estão sujeitos ao Código de Defesa do Consumidor — mas isso não significa revisão automática de juros.",
     date: "2026-09-30",
     readMinutes: 7,
     type: "Súmula",
-    references: ["CDC, arts. 3º, §2º, e 6º, V", "STJ, Súmula 297", "STF, ADI 2.591", "STJ, Súmula 382"],
+    references: [
+      "CDC, arts. 3º, §2º, e 6º, V",
+      "STJ, Súmula 297",
+      "STF, ADI 2.591",
+      "STJ, Súmula 382",
+    ],
     sections: [
       {
         heading: "Fundamentação legal",
@@ -297,7 +451,9 @@ export const articles: Article[] = [
       },
       {
         heading: "Jurisprudência",
-        paragraphs: ["O STJ consolidou na Súmula 297 a aplicação do CDC às instituições financeiras, e o STF confirmou a constitucionalidade dessa incidência na ADI 2.591."],
+        paragraphs: [
+          "O STJ consolidou na Súmula 297 a aplicação do CDC às instituições financeiras, e o STF confirmou a constitucionalidade dessa incidência na ADI 2.591.",
+        ],
         quote: "O Código de Defesa do Consumidor é aplicável às instituições financeiras.",
       },
       {
@@ -308,7 +464,9 @@ export const articles: Article[] = [
       },
       {
         heading: "Consequências práticas",
-        paragraphs: ["Ações revisionais bem-sucedidas dependem de prova técnica, não de alegações genéricas."],
+        paragraphs: [
+          "Ações revisionais bem-sucedidas dependem de prova técnica, não de alegações genéricas.",
+        ],
         bullets: [
           "Obter o contrato e o histórico completo da operação.",
           "Comparar a taxa contratada com a média do Bacen.",
@@ -326,4 +484,35 @@ export const lastUpdate = sortedArticles[0]?.date ?? "2026-11-06";
 export const getArea = (slug: string) => areas.find((a) => a.slug === slug);
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
 export const formatDate = (d: string) =>
-  new Date(d + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
+  new Date(d + "T12:00:00").toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+
+/** Data de hoje no fuso de Cuiabá, no formato AAAA-MM-DD. */
+export function todayInCuiaba(now: Date = new Date()): string {
+  return now.toLocaleDateString("en-CA", { timeZone: "America/Cuiaba" });
+}
+
+/** Publicado e com data de hoje ou anterior: está no ar. */
+export function isLive(article: Article, today: string = todayInCuiaba()): boolean {
+  return article.status === "publicado" && article.date <= today;
+}
+
+/** Em produção só os que estão no ar; nas prévias da Vercel e no dev, também rascunhos e agendados. */
+export function showDrafts(): boolean {
+  if (typeof process === "undefined") return false;
+  const env = process.env["VERCEL_ENV"];
+  if (env) return env !== "production";
+  return process.env["NODE_ENV"] !== "production";
+}
+
+export function visibleArticles(
+  includeDrafts: boolean,
+  today: string = todayInCuiaba(),
+): Article[] {
+  return articles
+    .filter((a) => includeDrafts || isLive(a, today))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}

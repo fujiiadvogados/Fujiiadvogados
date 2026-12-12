@@ -4,6 +4,9 @@ import { ArrowUpRight, LoaderCircle, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Article } from '@/lib/content';
 import type { LegalAnswer } from '@/lib/legal-query';
+// Consulta com IA desligada por decisão de 2026-12-12: dependia do gateway do Lovable.
+const CONSULTA_IA_LIGADA = false;
+
 export function LegalConsultation({ articles }: { articles: Article[] }) {
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState<LegalAnswer>();
@@ -30,6 +33,7 @@ export function LegalConsultation({ articles }: { articles: Article[] }) {
     } catch (e) { setError(e instanceof Error ? e.message : 'Consulta indisponível.'); }
     finally { setLoading(false); }
   }
+  if (!CONSULTA_IA_LIGADA) return null;
   return <section className="mx-auto max-w-6xl px-5 py-12 border-y border-border">
     <div className="grid md:grid-cols-[1fr_1.4fr] gap-8">
       <div><p className="eyebrow">Pesquisa jurídica · IA</p><h2 className="text-3xl mt-3">Qual é a sua dúvida?</h2><p className="mt-3 text-sm text-muted-foreground">Informação geral, não aconselhamento jurídico. Não envie nomes, documentos ou dados pessoais.</p></div>
