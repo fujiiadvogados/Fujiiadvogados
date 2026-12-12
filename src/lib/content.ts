@@ -23,7 +23,8 @@ export const areas: Area[] = [
     slug: "consumidor",
     name: "Direito do Consumidor",
     short: "Consumidor",
-    description: "Relações de consumo, contratos bancários, planos de saúde e vícios de produto.",
+    description:
+      "Relações de consumo, contratos bancários, cobranças indevidas e vícios de produto.",
   },
   {
     slug: "tributario",
@@ -45,6 +46,13 @@ export const areas: Area[] = [
     description:
       "CPR, crédito rural, contratos do agro, recuperação judicial do produtor e cadeias produtivas.",
   },
+  {
+    slug: "saude",
+    name: "Direito Médico e da Saúde",
+    short: "Saúde",
+    description:
+      "Planos de saúde, rol da ANS, acesso a tratamentos, responsabilidade civil e ética profissional.",
+  },
 ];
 
 export type Section = { heading: string; paragraphs: string[]; quote?: string; bullets?: string[] };
@@ -52,7 +60,8 @@ export type Article = {
   /**
    * Publicação automática: "publicado" entra no ar sozinho na data de "date"
    * (fuso de Cuiabá); data futura = agendado. "rascunho" só aparece nas prévias da Vercel.
-   * Os 7 artigos abaixo foram publicados por decisão do Dr. Domingos em 2026-12-12.
+   * Os 7 primeiros artigos foram publicados por decisão do Dr. Domingos em 2026-12-12;
+   * o de Direito Médico e da Saúde entrou como rascunho, aguardando revisão.
    */
   status?: "rascunho" | "publicado";
   slug: string;
@@ -471,6 +480,61 @@ export const articles: Article[] = [
           "Obter o contrato e o histórico completo da operação.",
           "Comparar a taxa contratada com a média do Bacen.",
           "Avaliar a inversão do ônus da prova (CDC, art. 6º, VIII).",
+        ],
+      },
+    ],
+  },
+  {
+    // Rascunho: aparece só nas prévias da Vercel até a revisão do Dr. Domingos.
+    status: "rascunho",
+    slug: "rol-ans-cobertura-fora-do-rol-adi-7265",
+    officialSources: [
+      {
+        label: "STF · ADI 7.265 — critérios para cobertura fora do rol",
+        url: "https://noticias.stf.jus.br/postsnoticias/stf-fixa-criterios-para-que-planos-de-saude-cubram-tratamentos-fora-da-lista-da-ans/",
+      },
+      {
+        label: "Lei 14.454/2022",
+        url: "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/Lei/L14454.htm",
+      },
+    ],
+    area: "saude",
+    title: "Rol da ANS e cobertura fora da lista: os critérios fixados pelo STF na ADI 7.265",
+    excerpt:
+      "Quando o plano de saúde deve custear tratamento que não está no rol da ANS, e o que o paciente precisa demonstrar.",
+    date: "2026-12-12",
+    readMinutes: 8,
+    type: "Jurisprudência",
+    references: ["Lei 9.656/1998, art. 10, §§12 e 13", "Lei 14.454/2022", "STF, ADI 7.265 (2025)"],
+    sections: [
+      {
+        heading: "Fundamentação legal",
+        paragraphs: [
+          "A Lei 14.454/2022 alterou a Lei 9.656/1998 para dispor que o rol de procedimentos e eventos em saúde da ANS constitui a referência básica de cobertura dos planos contratados a partir de 1999 e dos adaptados. O §13 do art. 10 passou a prever a cobertura de tratamento não incluído no rol, desde que observados requisitos de comprovação técnica.",
+        ],
+      },
+      {
+        heading: "Jurisprudência",
+        paragraphs: [
+          "Em setembro de 2025, no julgamento da ADI 7.265, o STF validou a lei e deu interpretação conforme ao art. 10, §13, da Lei 9.656/1998. O rol permanece como referência, com exceções condicionadas a cinco requisitos cumulativos: prescrição por médico ou odontólogo assistente habilitado; inexistência de negativa expressa da ANS ou de proposta de atualização do rol pendente de análise; ausência de alternativa terapêutica adequada já prevista no rol; comprovação de eficácia e segurança segundo a medicina baseada em evidências; e registro na Anvisa.",
+          "A decisão também trata do processo judicial: o paciente deve comprovar os requisitos e demonstrar que pediu a cobertura à operadora, com negativa, demora irrazoável ou omissão; o juiz deve consultar o NatJus ou outro órgão técnico, não bastando a prescrição do médico assistente; e, concedida a cobertura, a ANS deve ser comunicada para avaliar a inclusão no rol.",
+        ],
+      },
+      {
+        heading: "Controvérsias",
+        paragraphs: [
+          "A aplicação concreta dos critérios ainda gera debate, sobretudo quanto ao nível de evidência científica exigido, à definição de alternativa terapêutica adequada e à situação de processos em andamento. Os efeitos e o alcance temporal devem ser conferidos no acórdão publicado e na orientação dos tribunais.",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: [
+          "Antes de qualquer medida, a documentação médica e o histórico do pedido à operadora são decisivos.",
+        ],
+        bullets: [
+          "Solicitar à operadora a negativa por escrito, com o fundamento.",
+          "Reunir prescrição e relatório médico que expliquem por que as alternativas do rol não são adequadas ao caso.",
+          "Verificar o registro do medicamento ou produto na Anvisa e a existência de estudos que sustentem a indicação.",
         ],
       },
     ],

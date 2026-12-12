@@ -24,6 +24,8 @@ describe("chat-assistant", () => {
     expect(detectArea("dúvida sobre ICMS da empresa")?.slug).toBe("tributario");
     expect(detectArea("arrendamento da fazenda")?.slug).toBe("agronegocio");
     expect(detectArea("meu voo foi cancelado")?.slug).toBe("consumidor");
+    expect(detectArea("o plano de saude negou minha cirurgia")?.slug).toBe("saude");
+    expect(detectArea("preciso de um remedio pelo SUS")?.slug).toBe("saude");
     expect(detectArea("quero fazer o inventário da herança")?.slug).toBe("civil");
     expect(detectArea("receita de bolo de cenoura")).toBeUndefined();
   });

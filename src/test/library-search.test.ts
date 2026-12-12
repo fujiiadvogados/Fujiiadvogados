@@ -6,5 +6,5 @@ describe('Published library search',()=>{
   it('combines area and publication filters',()=>expect(searchLibrary(articles,{area:'tributario',kind:'Tese'}).map(a=>a.slug)).toEqual(['exclusao-icms-base-pis-cofins-tema-69']));
   it('selects the rural recovery subarea only within agribusiness',()=>expect(searchLibrary(articles,{topic:'recuperacao-produtor-rural'}).map(a=>a.area)).toEqual(['agronegocio']));
   it('does not substitute suggestions for an empty approved library',()=>expect(searchLibrary([],{query:'ICMS'})).toEqual([]));
-  it('covers all seven areas with subareas',()=>expect([...new Set(topics.map(t=>t.area))].sort()).toEqual(['agrario','agronegocio','civil','consumidor','previdenciario','trabalhista','tributario']));
+  it('covers all eight areas with subareas',()=>expect([...new Set(topics.map(t=>t.area))].sort()).toEqual(['agrario','agronegocio','civil','consumidor','previdenciario','saude','trabalhista','tributario']));
 });
