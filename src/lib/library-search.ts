@@ -15,7 +15,9 @@ export const topics: Topic[] = [
   {slug:'contratos-e-responsabilidade',area:'civil',name:'Contratos e responsabilidade civil',terms:['contratual','responsabilidade civil','indenização']},
   {slug:'posse-e-propriedade',area:'civil',name:'Posse e propriedade',terms:['posse','usucapião','propriedade']},
   {slug:'contratos-bancarios',area:'consumidor',name:'Contratos bancários',terms:['bancário','banco','instituições financeiras','juros']},
-  {slug:'produtos-e-servicos',area:'consumidor',name:'Produtos, serviços e planos de saúde',terms:['produto','serviço','plano de saúde']},
+  {slug:'produtos-e-servicos',area:'consumidor',name:'Produtos e serviços',terms:['produto','serviço','vício']},
+  {slug:'planos-de-saude',area:'saude',name:'Planos de saúde e rol da ANS',terms:['plano de saúde','operadora','rol da ans','cobertura']},
+  {slug:'responsabilidade-na-saude',area:'saude',name:'Responsabilidade civil e ética na saúde',terms:['erro médico','responsabilidade médica','prontuário','conselho de medicina']},
 ];
 export function normalizeSearch(value: string) { return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
 function articleText(a: Article) {

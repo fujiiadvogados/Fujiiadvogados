@@ -18,7 +18,7 @@ if (existsSync(publicDir)) {
 
 const routes = ['/', '/areas', '/quem-somos', '/etica', '/blog',
   '/areas/tributario','/areas/agronegocio','/areas/civil',
-  '/areas/consumidor','/areas/previdenciario','/areas/trabalhista','/sitemap.xml'];
+  '/areas/consumidor','/areas/previdenciario','/areas/trabalhista','/areas/saude','/sitemap.xml'];
 let fail = 0;
 for (const r of routes) {
   try {

@@ -160,5 +160,32 @@
       "Assédio e discriminação no trabalho",
       "Acidentes de trabalho e doenças ocupacionais"
     ]
+  },
+  {
+    "slug": "saude",
+    "title": "Direito Médico e da Saúde",
+    "commercial": "Planos de saúde, acesso a tratamentos e assessoria a profissionais",
+    "promise": "Orientação jurídica em questões de saúde, para pacientes, profissionais e instituições.",
+    "description": "Atuação consultiva e contenciosa em Direito Médico e da Saúde: negativas e reajustes de planos de saúde, acesso a medicamentos e tratamentos pelo SUS, responsabilidade civil na área da saúde, defesa de profissionais em processos ético-profissionais e assessoria a clínicas e consultórios, observadas as regras de conflito de interesses.",
+    "problem": "Negativas de cobertura, reajustes sem justificativa clara, demora no fornecimento de medicamentos e conflitos entre pacientes, profissionais e instituições envolvem prazos curtos e exigem leitura técnica da documentação médica.",
+    "solution": "Análise do contrato, da prescrição e dos relatórios médicos, pedido formal à operadora ou ao poder público, medidas de urgência quando cabíveis e, para profissionais e clínicas, revisão de contratos, termos de consentimento e prontuários.",
+    "faq": [
+      {
+        "q": "O plano de saúde negou um tratamento. O que fazer primeiro?",
+        "a": "Solicite a negativa por escrito, com o motivo, e reúna a prescrição e o relatório médico. A possibilidade de cobertura depende do contrato, do rol da ANS e dos critérios fixados pelo STF, avaliados caso a caso, sem promessa de resultado."
+      },
+      {
+        "q": "O escritório atende pacientes e também médicos e clínicas?",
+        "a": "Sim, observadas as regras de impedimento e conflito de interesses. Cada demanda é analisada previamente para garantir atuação ética."
+      }
+    ],
+    "subareas": [
+      "Planos de saúde: negativas e reajustes",
+      "Medicamentos e tratamentos pelo SUS",
+      "Responsabilidade civil na área da saúde",
+      "Defesa em processos ético-profissionais",
+      "Assessoria a clínicas e consultórios",
+      "Prontuário, consentimento e proteção de dados em saúde"
+    ]
   }
 ]

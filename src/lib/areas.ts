@@ -6,6 +6,7 @@ import imgCivil from "@/assets/area-execucoes.jpg";
 import imgAgronegocio from "@/assets/area-agronegocio.jpg";
 import imgConsumidor from "@/assets/area-consumidor.jpg";
 import imgTrabalhista from "@/assets/area-trabalhista.jpg";
+import imgSaude from "@/assets/area-medico.jpg";
 
 export type Faq = { q: string; a: string };
 
@@ -45,6 +46,7 @@ const IMAGES: Record<string, string> = {
   consumidor: imgConsumidor,
   previdenciario: imgPrevidenciario,
   trabalhista: imgTrabalhista,
+  saude: imgSaude,
 };
 
 export const AREAS: Area[] = (practiceAreas as RawArea[]).map((area) => ({

@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Advocacia e consultoria jurídica: tributário, agrário e do agronegócio, previdenciário, civil, do consumidor e do trabalho.",
+          "Advocacia e consultoria jurídica: tributário, agrário e do agronegócio, previdenciário, civil, do consumidor, do trabalho e médico e da saúde.",
       },
       { name: "author", content: "Fujii Advocacia & Consultoria Jurídica" },
       { property: "og:title", content: "Fujii Advocacia & Consultoria Jurídica" },
