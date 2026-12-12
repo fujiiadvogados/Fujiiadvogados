@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArticleCard, Page } from "@/components/blog-shell";
 import { LegalConsultation } from "@/components/legal-consultation";
-import { OfficialBulletin } from "@/components/official-bulletin";
+import { RadarPanel } from "@/components/official-radar";
+import { Search } from "lucide-react";
+import { areaIcon } from "@/lib/area-icons";
 import { areas, formatDate, getArea } from "@/lib/content";
 
 import { publicArticles } from "@/lib/editorial.functions";
@@ -43,6 +45,12 @@ function Index() {
         <p className="mx-auto mt-6 max-w-xl text-muted-foreground">
           Fundamentação legal, jurisprudência, controvérsias e consequências práticas. Um acervo construído para permanecer útil ao longo dos anos.
         </p>
+        <form action="/blog/biblioteca" method="get" role="search" className="mx-auto mt-10 flex max-w-2xl items-center gap-2 rounded-full border border-border bg-card p-2 pl-5 shadow-sm focus-within:ring-2 focus-within:ring-ring">
+          <Search aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+          <label htmlFor="busca-blog" className="sr-only">Pesquisar na biblioteca</label>
+          <input id="busca-blog" name="q" type="search" placeholder="Pesquise: plano de saude, ICMS, aposentadoria…" className="w-full min-w-0 bg-transparent py-2 text-left outline-none" />
+          <button type="submit" className="shrink-0 rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground hover:opacity-90">Pesquisar</button>
+        </form>
       </section>
 
       {!articles.length && <p className="max-w-6xl mx-auto px-5 pb-8 text-muted-foreground">As análises das oito áreas estão em revisão editorial antes da publicação.</p>}
@@ -54,7 +62,7 @@ function Index() {
       </section>
 
       <div className="mt-16"><LegalConsultation articles={articles} /></div>
-      <OfficialBulletin />
+      <RadarPanel />
       <section className="mx-auto mt-16 max-w-6xl px-5">
         <p className="eyebrow">Publicações</p>
         <h2 className="mt-3 text-4xl text-ink">Últimas análises</h2>
@@ -76,13 +84,16 @@ function Index() {
         <p className="eyebrow">Áreas de atuação</p>
         <h2 className="mt-3 text-4xl text-ink">Áreas analisadas</h2>
         <div className="mt-10 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4 border border-border">
-          {areas.map((a, i) => (
+          {areas.map((a) => {
+            const Icon = areaIcon(a.slug);
+            return (
             <Link key={a.slug} to="/blog/area/$slug" params={{ slug: a.slug }} className="group bg-background p-6 hover:bg-secondary transition-colors">
-              <span className="font-display text-gold text-lg">{String(i + 1).padStart(2, "0")}</span>
+              <span className="grid size-11 place-items-center rounded-xl border border-gold/40 text-gold-deep"><Icon aria-hidden className="size-5" /></span>
               <h3 className="mt-2 text-2xl text-ink group-hover:text-gold-deep">{a.name}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{a.description}</p>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </section>
     </Page>

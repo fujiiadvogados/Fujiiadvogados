@@ -75,12 +75,15 @@ export type Article = {
   sections: Section[];
   officialSources?: { label: string; url: string }[];
   unreviewed?: boolean;
+  /** Subáreas do blog (slugs de src/lib/library-search.ts) a que a análise pertence. */
+  topics?: string[];
 };
 
 export const articles: Article[] = [
   {
     status: "publicado",
     slug: "recuperacao-judicial-produtor-rural-tema-1145",
+    topics: ["recuperacao-produtor-rural"],
     officialSources: [
       {
         label: "STJ · Tema 1.145",
@@ -143,6 +146,7 @@ export const articles: Article[] = [
   {
     status: "publicado",
     slug: "funcao-social-propriedade-rural-desapropriacao",
+    topics: ["propriedade-rural"],
     officialSources: [
       {
         label: "STF · ADI 3.865",
@@ -202,6 +206,7 @@ export const articles: Article[] = [
   {
     status: "publicado",
     slug: "prescricao-responsabilidade-contratual-extracontratual",
+    topics: ["contratos-e-responsabilidade"],
     officialSources: [
       {
         label: "STJ · Prazo na responsabilidade contratual",
@@ -259,6 +264,7 @@ export const articles: Article[] = [
   {
     status: "publicado",
     slug: "revisao-vida-toda-tema-1102-adis-2110-2111",
+    topics: ["aposentadorias-e-revisoes"],
     officialSources: [
       {
         label: "Previdência · Nova tese do Tema 1.102 e modulação",
@@ -314,6 +320,7 @@ export const articles: Article[] = [
   {
     status: "publicado",
     slug: "exclusao-icms-base-pis-cofins-tema-69",
+    topics: ["tributos-e-creditos"],
     officialSources: [
       {
         label: "STF · Modulação do Tema 69",
@@ -374,6 +381,7 @@ export const articles: Article[] = [
   {
     status: "publicado",
     slug: "terceirizacao-sumula-331-tst",
+    topics: ["terceirizacao"],
     officialSources: [
       {
         label: "STF · Tema 1.118",
@@ -432,6 +440,7 @@ export const articles: Article[] = [
   {
     status: "publicado",
     slug: "cdc-instituicoes-financeiras-sumula-297",
+    topics: ["contratos-bancarios"],
     officialSources: [
       {
         label: "STJ · REsp 2.015.514/PR",
@@ -488,6 +497,7 @@ export const articles: Article[] = [
     // Rascunho: aparece só nas prévias da Vercel até a revisão do Dr. Domingos.
     status: "rascunho",
     slug: "rol-ans-cobertura-fora-do-rol-adi-7265",
+    topics: ["planos-de-saude"],
     officialSources: [
       {
         label: "STF · ADI 7.265 — critérios para cobertura fora do rol",

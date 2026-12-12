@@ -1,0 +1,117 @@
+import { XMLParser, XMLValidator } from "fast-xml-parser";
+
+import { classifyAreas, type RadarItem, type RadarResult, type RadarSourceStatus } from "./radar";
+import { isOfficialHost, RADAR_SOURCES, type RadarSource } from "./radar-sources";
+
+const PER_SOURCE = 15;
+const TIMEOUT_MS = 8000;
+const CACHE_MS = 30 * 60 * 1000;
+
+type Entry = Record<string, unknown>;
+
+function text(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (value && typeof value === "object" && "#text" in value)
+    return String((value as { "#text": unknown })["#text"]);
+  return "";
+}
+
+function linkOf(entry: Entry): string {
+  const link = entry["link"];
+  if (typeof link === "string") return link.trim();
+  const list = Array.isArray(link) ? link : [link];
+  for (const l of list) {
+    if (typeof l === "string") return l.trim();
+    if (l && typeof l === "object") {
+      const o = l as Record<string, unknown>;
+      if (!o["@_rel"] || o["@_rel"] === "alternate") return String(o["@_href"] ?? "").trim();
+    }
+  }
+  return text(entry["guid"]).trim();
+}
+
+function clean(s: string): string {
+  return s
+    .replace(/<[^>]*>/g, "")
+    .replace(/&quot;/g, '"')
+    .replace(/&#8220;|&#8221;/g, '"')
+    .replace(/&#8211;|&#8212;/g, "–")
+    .replace(/&#039;|&#8217;/g, "’")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Lê um feed RSS/Atom e devolve os itens válidos (link https em domínio oficial). */
+export function parseFeed(xml: string, source: string): RadarItem[] {
+  if (XMLValidator.validate(xml) !== true) throw new Error("XML inválido");
+  const data = new XMLParser({ ignoreAttributes: false, removeNSPrefix: true }).parse(xml);
+  const raw = data.feed?.entry ?? data.rss?.channel?.item ?? data.RDF?.item;
+  if (!raw) throw new Error("sem itens");
+  const list: Entry[] = Array.isArray(raw) ? raw : [raw];
+  const items: RadarItem[] = [];
+  for (const entry of list.slice(0, PER_SOURCE)) {
+    const title = clean(text(entry["title"]));
+    const url = linkOf(entry);
+    if (!title || !url.startsWith("https://")) continue;
+    let host: string;
+    try {
+      host = new URL(url).hostname;
+    } catch {
+      continue;
+    }
+    if (!isOfficialHost(host)) continue;
+    const summary = clean(text(entry["description"] ?? entry["summary"])).slice(0, 400);
+    const date = text(entry["published"] ?? entry["updated"] ?? entry["pubDate"] ?? entry["date"]);
+    items.push({ title, url, date, source, areas: classifyAreas(`${title} ${summary}`) });
+  }
+  return items;
+}
+
+async function readSource(
+  src: RadarSource,
+): Promise<{ items: RadarItem[]; status: RadarSourceStatus }> {
+  try {
+    const res = await fetch(src.url, {
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (compatible; FujiiBiblioteca/1.0; +https://www.fujiiadvogados.com.br/blog)",
+        Accept:
+          "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5",
+      },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const items = parseFeed(await res.text(), src.name);
+    return { items, status: { source: src.url, ok: true, count: items.length } };
+  } catch (e) {
+    const error = e instanceof Error ? e.message : "erro";
+    console.error("Radar: fonte indisponível", src.url, error);
+    return { items: [], status: { source: src.url, ok: false, count: 0, error } };
+  }
+}
+
+let cache: { at: number; value: RadarResult } | undefined;
+
+/** Lê todas as fontes (com cache de 30 min por instância) e remove duplicados. */
+export async function readRadar(force = false): Promise<RadarResult> {
+  if (!force && cache && Date.now() - cache.at < CACHE_MS) return cache.value;
+  const results = await Promise.all(RADAR_SOURCES.map(readSource));
+  const seen = new Set<string>();
+  const items = results
+    .flatMap((r) => r.items)
+    .filter((i) => {
+      const key = i.url.replace(/[?#].*$/, "");
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
+  const value: RadarResult = {
+    items,
+    sources: results.map((r) => r.status),
+    checkedAt: new Date().toISOString(),
+  };
+  if (items.length) cache = { at: Date.now(), value };
+  return value;
+}

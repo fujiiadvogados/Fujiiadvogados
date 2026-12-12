@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest";
+import { classifyAreas, radarForArea, searchRadar, type RadarItem } from "@/lib/radar";
+import { parseFeed } from "@/lib/radar.server";
+import { isOfficialHost } from "@/lib/radar-sources";
+import { searchWords } from "@/lib/text";
+
+describe("Radar oficial", () => {
+  it("classifies by area keywords without accents", () => {
+    expect(classifyAreas("ANS amplia cobertura de planos de saúde")).toContain("saude");
+    expect(classifyAreas("STJ decide sobre ICMS na base do PIS/Cofins")).toContain("tributario");
+    expect(classifyAreas("INSS muda regras de aposentadoria")).toContain("previdenciario");
+    expect(classifyAreas("TST julga horas extras de empregado")).toContain("trabalhista");
+    expect(classifyAreas("Plano Safra amplia crédito rural para produtor rural")).toContain(
+      "agronegocio",
+    );
+    expect(classifyAreas("Incra conclui regularização fundiária")).toContain("agrario");
+    expect(classifyAreas("Procon multa banco por cobrança indevida ao consumidor")).toContain(
+      "consumidor",
+    );
+    expect(classifyAreas("STJ fixa prazo de prescrição em responsabilidade civil")).toContain(
+      "civil",
+    );
+  });
+  it("requires whole words for short terms", () => {
+    expect(classifyAreas("Transparência e ansiedade")).not.toContain("saude");
+    expect(classifyAreas("Cartão de crédito")).not.toContain("agrario");
+  });
+  it("accepts only official domains", () => {
+    expect(isOfficialHost("noticias.stf.jus.br")).toBe(true);
+    expect(isOfficialHost("www.gov.br")).toBe(true);
+    expect(isOfficialHost("www12.senado.leg.br")).toBe(true);
+    expect(isOfficialHost("jus.br.example.com")).toBe(false);
+  });
+  it("parses RSS and keeps only official https links", () => {
+    const xml = `<?xml version="1.0"?><rss><channel>
+      <item><title>ANS atualiza rol de procedimentos</title><link>https://www.gov.br/ans/noticia</link><pubDate>Fri, 11 Dec 2026 10:00:00 GMT</pubDate></item>
+      <item><title>Fora</title><link>https://exemplo.com/x</link></item>
+      <item><title>Sem https</title><link>http://www.gov.br/x</link></item>
+    </channel></rss>`;
+    const items = parseFeed(xml, "Teste");
+    expect(items).toHaveLength(1);
+    expect(items[0]?.areas).toContain("saude");
+  });
+  it("parses Atom feeds", () => {
+    const xml = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Tese sobre execução fiscal</title><link rel="alternate" href="https://noticias.stf.jus.br/a"/><updated>2026-12-10T00:00:00Z</updated></entry></feed>`;
+    expect(parseFeed(xml, "STF")[0]?.areas).toContain("tributario");
+  });
+  it("filters and searches by area", () => {
+    const items: RadarItem[] = [
+      {
+        title: "Planos de saúde: novo reajuste",
+        url: "https://a.gov.br/1",
+        date: "2026-12-01",
+        source: "ANS",
+        areas: ["saude"],
+      },
+      {
+        title: "ICMS",
+        url: "https://a.gov.br/2",
+        date: "2026-12-02",
+        source: "STF",
+        areas: ["tributario"],
+      },
+    ];
+    expect(radarForArea(items, "saude")).toHaveLength(1);
+    expect(radarForArea(items)[0]?.title).toBe("ICMS");
+    expect(searchRadar(items, searchWords("plano de saude"))).toHaveLength(1);
+  });
+});
