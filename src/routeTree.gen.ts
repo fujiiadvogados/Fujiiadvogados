@@ -21,6 +21,8 @@ import { Route as BlogAuthenticatedRouteRouteImport } from './routes/blog/_authe
 import { Route as BlogBibliotecaRouteImport } from './routes/blog/biblioteca'
 import { Route as BlogResetPasswordRouteImport } from './routes/blog/reset-password'
 import { Route as ApiPublicConsultaRouteImport } from './routes/api.public.consulta'
+import { Route as ApiPublicRadarRouteImport } from './routes/api.public.radar'
+import { Route as ApiPublicVerificarFontesRouteImport } from './routes/api.public.verificar-fontes'
 import { Route as BlogAuthenticatedAdminRouteImport } from './routes/blog/_authenticated/admin'
 import { Route as BlogAreaSlugRouteImport } from './routes/blog/area.$slug'
 import { Route as BlogArtigoSlugRouteImport } from './routes/blog/artigo.$slug'
@@ -89,6 +91,17 @@ const ApiPublicConsultaRoute = ApiPublicConsultaRouteImport.update({
   path: '/api/public/consulta',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicRadarRoute = ApiPublicRadarRouteImport.update({
+  id: '/api/public/radar',
+  path: '/api/public/radar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVerificarFontesRoute =
+  ApiPublicVerificarFontesRouteImport.update({
+    id: '/api/public/verificar-fontes',
+    path: '/api/public/verificar-fontes',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogAuthenticatedAdminRoute = BlogAuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -139,6 +152,8 @@ export interface FileRoutesByFullPath {
   '/areas/': typeof AreasIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
+  '/api/public/radar': typeof ApiPublicRadarRoute
+  '/api/public/verificar-fontes': typeof ApiPublicVerificarFontesRoute
   '/blog/admin': typeof BlogAuthenticatedAdminRoute
   '/blog/area/$slug': typeof BlogAreaSlugRoute
   '/blog/artigo/$slug': typeof BlogArtigoSlugRoute
@@ -159,6 +174,8 @@ export interface FileRoutesByTo {
   '/blog/reset-password': typeof BlogResetPasswordRoute
   '/areas': typeof AreasIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
+  '/api/public/radar': typeof ApiPublicRadarRoute
+  '/api/public/verificar-fontes': typeof ApiPublicVerificarFontesRoute
   '/blog/admin': typeof BlogAuthenticatedAdminRoute
   '/blog/area/$slug': typeof BlogAreaSlugRoute
   '/blog/artigo/$slug': typeof BlogArtigoSlugRoute
@@ -181,6 +198,8 @@ export interface FileRoutesById {
   '/areas/': typeof AreasIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
+  '/api/public/radar': typeof ApiPublicRadarRoute
+  '/api/public/verificar-fontes': typeof ApiPublicVerificarFontesRoute
   '/blog/_authenticated/admin': typeof BlogAuthenticatedAdminRoute
   '/blog/area/$slug': typeof BlogAreaSlugRoute
   '/blog/artigo/$slug': typeof BlogArtigoSlugRoute
@@ -204,6 +223,8 @@ export interface FileRouteTypes {
     | '/areas/'
     | '/blog/'
     | '/api/public/consulta'
+    | '/api/public/radar'
+    | '/api/public/verificar-fontes'
     | '/blog/admin'
     | '/blog/area/$slug'
     | '/blog/artigo/$slug'
@@ -224,6 +245,8 @@ export interface FileRouteTypes {
     | '/blog/reset-password'
     | '/areas'
     | '/api/public/consulta'
+    | '/api/public/radar'
+    | '/api/public/verificar-fontes'
     | '/blog/admin'
     | '/blog/area/$slug'
     | '/blog/artigo/$slug'
@@ -245,6 +268,8 @@ export interface FileRouteTypes {
     | '/areas/'
     | '/blog/'
     | '/api/public/consulta'
+    | '/api/public/radar'
+    | '/api/public/verificar-fontes'
     | '/blog/_authenticated/admin'
     | '/blog/area/$slug'
     | '/blog/artigo/$slug'
@@ -267,6 +292,8 @@ export interface RootRouteChildren {
   AreasIndexRoute: typeof AreasIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ApiPublicConsultaRoute: typeof ApiPublicConsultaRoute
+  ApiPublicRadarRoute: typeof ApiPublicRadarRoute
+  ApiPublicVerificarFontesRoute: typeof ApiPublicVerificarFontesRoute
   BlogAreaSlugRoute: typeof BlogAreaSlugRoute
   BlogArtigoSlugRoute: typeof BlogArtigoSlugRoute
   BlogAuthCallbackRoute: typeof BlogAuthCallbackRoute
@@ -360,6 +387,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicConsultaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/radar': {
+      id: '/api/public/radar'
+      path: '/api/public/radar'
+      fullPath: '/api/public/radar'
+      preLoaderRoute: typeof ApiPublicRadarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/verificar-fontes': {
+      id: '/api/public/verificar-fontes'
+      path: '/api/public/verificar-fontes'
+      fullPath: '/api/public/verificar-fontes'
+      preLoaderRoute: typeof ApiPublicVerificarFontesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/_authenticated/admin': {
       id: '/blog/_authenticated/admin'
       path: '/admin'
@@ -441,6 +482,8 @@ const rootRouteChildren: RootRouteChildren = {
   AreasIndexRoute: AreasIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   ApiPublicConsultaRoute: ApiPublicConsultaRoute,
+  ApiPublicRadarRoute: ApiPublicRadarRoute,
+  ApiPublicVerificarFontesRoute: ApiPublicVerificarFontesRoute,
   BlogAreaSlugRoute: BlogAreaSlugRoute,
   BlogArtigoSlugRoute: BlogArtigoSlugRoute,
   BlogAuthCallbackRoute: BlogAuthCallbackRoute,

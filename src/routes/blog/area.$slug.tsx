@@ -1,10 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+
 import { Page } from "@/components/blog-shell";
+import { AreaHero } from "@/components/area-hero";
 import { LibraryBrowser } from "@/components/library-browser";
 import { LegalConsultation } from "@/components/legal-consultation";
-import { topics } from "@/lib/library-search";
+import { AreaRadar, OfficialLinks } from "@/components/official-radar";
+import { articleInTopic, topics } from "@/lib/library-search";
 import { getArea } from "@/lib/content";
-
 import { publicArticles } from "@/lib/editorial.functions";
 
 export const Route = createFileRoute("/blog/area/$slug")({
@@ -14,7 +17,9 @@ export const Route = createFileRoute("/blog/area/$slug")({
     return { area, articles: await publicArticles() };
   },
   head: ({ loaderData }) => {
-    const t = loaderData ? `${loaderData.area.name} — Biblioteca Jurídica Fujii` : "Área não encontrada";
+    const t = loaderData
+      ? `${loaderData.area.name} — Biblioteca Jurídica Fujii`
+      : "Área não encontrada";
     const d = loaderData?.area.description ?? "";
     return {
       meta: [
@@ -32,20 +37,42 @@ export const Route = createFileRoute("/blog/area/$slug")({
 
 function AreaPage() {
   const { area, articles } = Route.useLoaderData();
+  const areaTopics = topics.filter((t) => t.area === area.slug);
   return (
     <Page>
-      <section className="mx-auto max-w-4xl px-5 pt-16 pb-10">
-        <p className="eyebrow">Área</p>
-        <h1 className="mt-4 text-5xl md:text-6xl text-ink">{area.name}</h1>
-        <div className="gold-rule mt-6 w-20" />
-        <p className="mt-6 text-lg text-muted-foreground">{area.description}</p>
+      <AreaHero area={area} eyebrow="Área" title={area.name} description={area.description} />
+      <section className="mx-auto max-w-5xl px-5 pt-12 pb-12">
+        <h2 className="text-3xl text-ink">Subáreas</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {areaTopics.map((t) => {
+            const count = articles.filter((a) => articleInTopic(a, t)).length;
+            return (
+              <Link
+                key={t.slug}
+                to="/blog/subarea/$slug"
+                params={{ slug: t.slug }}
+                className="group flex items-start justify-between gap-3 rounded-xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span>
+                  <span className="block text-ink group-hover:text-gold-deep">{t.name}</span>
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    {count
+                      ? `${count} ${count === 1 ? "análise" : "análises"}`
+                      : "Novidades oficiais e legislação"}
+                  </span>
+                </span>
+                <ArrowUpRight aria-hidden className="size-4 shrink-0 text-gold-deep" />
+              </Link>
+            );
+          })}
+        </div>
+        <div className="mt-12">
+          <LibraryBrowser articles={articles} area={area.slug} />
+        </div>
+        <AreaRadar area={area.slug} />
+        <OfficialLinks area={area.slug} />
       </section>
-      <section className="mx-auto max-w-4xl px-5 pb-12">
-        <h2 className="text-3xl">Subáreas</h2>
-        <div className="my-6 grid gap-4 sm:grid-cols-2">{topics.filter(t=>t.area===area.slug).map(t=><Link key={t.slug} to="/blog/subarea/$slug" params={{slug:t.slug}} className="border-t border-border py-4 text-gold-deep">{t.name} ↗</Link>)}</div>
-        <LibraryBrowser articles={articles} area={area.slug}/>
-      </section>
-      <LegalConsultation articles={articles}/>
+      <LegalConsultation articles={articles} />
     </Page>
   );
 }

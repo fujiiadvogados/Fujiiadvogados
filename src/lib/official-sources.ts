@@ -1,0 +1,80 @@
+/**
+ * Legislação e repositórios oficiais de jurisprudência por área (links permanentes).
+ * Só endereços oficiais; conferidos na prévia em /api/public/verificar-fontes.
+ */
+export type OfficialLink = { label: string; url: string };
+
+const P = "https://www.planalto.gov.br/ccivil_03";
+
+export const COURT_REPOSITORIES: OfficialLink[] = [
+  { label: "STF · Súmulas", url: "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp" },
+  { label: "STF · Repercussão geral", url: "https://portal.stf.jus.br/jurisprudenciaRepercussao/" },
+  { label: "STJ · Súmulas", url: "https://scon.stj.jus.br/SCON/sumstj/" },
+  {
+    label: "STJ · Recursos repetitivos",
+    url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/",
+  },
+];
+
+export const OFFICIAL_LINKS: Record<string, OfficialLink[]> = {
+  civil: [
+    { label: "Código Civil (Lei 10.406/2002)", url: `${P}/leis/2002/l10406compilada.htm` },
+    {
+      label: "Código de Processo Civil (Lei 13.105/2015)",
+      url: `${P}/_ato2015-2018/2015/lei/l13105.htm`,
+    },
+    { label: "Lei do Inquilinato (Lei 8.245/1991)", url: `${P}/leis/l8245.htm` },
+  ],
+  trabalhista: [
+    { label: "CLT (Decreto-Lei 5.452/1943)", url: `${P}/decreto-lei/del5452.htm` },
+    { label: "Lei da Terceirização (Lei 6.019/1974)", url: `${P}/leis/l6019.htm` },
+    { label: "TST · Súmulas e orientações", url: "https://www.tst.jus.br/sumulas" },
+  ],
+  previdenciario: [
+    { label: "Lei de Benefícios (Lei 8.213/1991)", url: `${P}/leis/l8213cons.htm` },
+    { label: "LOAS (Lei 8.742/1993)", url: `${P}/leis/l8742.htm` },
+    {
+      label: "Reforma da Previdência (EC 103/2019)",
+      url: `${P}/constituicao/emendas/emc/emc103.htm`,
+    },
+  ],
+  consumidor: [
+    {
+      label: "Código de Defesa do Consumidor (Lei 8.078/1990)",
+      url: `${P}/leis/l8078compilado.htm`,
+    },
+    {
+      label: "Lei do Superendividamento (Lei 14.181/2021)",
+      url: `${P}/_ato2019-2022/2021/lei/l14181.htm`,
+    },
+  ],
+  tributario: [
+    { label: "Código Tributário Nacional (Lei 5.172/1966)", url: `${P}/leis/l5172compilado.htm` },
+    { label: "Lei de Execução Fiscal (Lei 6.830/1980)", url: `${P}/leis/l6830.htm` },
+    { label: "Reforma Tributária (EC 132/2023)", url: `${P}/constituicao/emendas/emc/emc132.htm` },
+  ],
+  agrario: [
+    { label: "Estatuto da Terra (Lei 4.504/1964)", url: `${P}/leis/l4504.htm` },
+    { label: "Lei da Reforma Agrária (Lei 8.629/1993)", url: `${P}/leis/l8629.htm` },
+    {
+      label: "Regulamento dos contratos agrários (Decreto 59.566/1966)",
+      url: `${P}/decreto/antigos/d59566.htm`,
+    },
+  ],
+  agronegocio: [
+    { label: "Cédula de Produto Rural (Lei 8.929/1994)", url: `${P}/leis/l8929.htm` },
+    {
+      label: "Lei de Recuperação Judicial e Falência (Lei 11.101/2005)",
+      url: `${P}/_ato2004-2006/2005/lei/l11101.htm`,
+    },
+    { label: "Lei do Agro (Lei 13.986/2020)", url: `${P}/_ato2019-2022/2020/lei/l13986.htm` },
+  ],
+  saude: [
+    { label: "Lei dos Planos de Saúde (Lei 9.656/1998)", url: `${P}/leis/l9656.htm` },
+    {
+      label: "Lei 14.454/2022 (cobertura além do rol)",
+      url: `${P}/_ato2019-2022/2022/lei/l14454.htm`,
+    },
+    { label: "Lei Orgânica da Saúde (Lei 8.080/1990)", url: `${P}/leis/l8080.htm` },
+  ],
+};
