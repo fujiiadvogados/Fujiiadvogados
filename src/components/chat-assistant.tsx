@@ -556,6 +556,8 @@ export function ChatAssistant() {
   };
 
   const last = messages.at(-1);
+  // A conversa começou quando o visitante já escreveu ou escolheu algo.
+  const conversationStarted = messages.some((m) => m.from === "user");
   const placeholder =
     step.kind === "live"
       ? "Mensagem para a equipe"
@@ -621,7 +623,7 @@ export function ChatAssistant() {
           onKeyDown={(e) => {
             if (e.key === "Escape") closePanel();
           }}
-          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] z-50 flex max-h-[min(36rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background text-foreground shadow-[var(--shadow-lift)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 max-sm:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.75rem)]"
+          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] z-50 flex h-[min(42rem,calc(100dvh-7rem))] w-[min(27rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background text-foreground shadow-[var(--shadow-lift)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 max-sm:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.75rem)]"
         >
           <header className="flex items-start justify-between gap-3 bg-primary px-4 py-3 text-primary-foreground">
             <div>
@@ -649,7 +651,7 @@ export function ChatAssistant() {
             role="log"
             aria-live="polite"
             aria-label="Mensagens do chat"
-            className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm leading-relaxed"
+            className="flex-1 space-y-4 overflow-y-auto bg-muted/30 px-4 py-4 text-[0.9375rem] leading-relaxed"
           >
             {messages.map((m) =>
               m.from === "user" ? (
@@ -831,7 +833,8 @@ export function ChatAssistant() {
                 </button>
               </div>
             )}
-            {step.kind === "idle" && last?.from === "bot" && !thinking && (
+            {/* Menu só antes da primeira mensagem do visitante: depois, a conversa ocupa o espaço. */}
+            {step.kind === "idle" && !conversationStarted && last?.from === "bot" && !thinking && (
               <div className="flex flex-wrap gap-2" role="group" aria-label="Opções">
                 {MENU.map((o) => (
                   <button
