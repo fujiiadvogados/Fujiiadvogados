@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import type { Area } from "@/lib/areas";
 import { areaIcon } from "@/lib/area-icons";
+import { AreaLatest, radarAreasForSite } from "./official-radar";
 
 type AreaCardProps = {
   area: Area;
@@ -67,6 +68,8 @@ export function AreaCard({ area, variant = "full" }: AreaCardProps) {
             ))}
           </ul>
         )}
+
+        <AreaLatest area={radarAreasForSite(area.slug)} />
 
         <div className="mt-auto pt-6">
           <Link
