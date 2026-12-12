@@ -1,0 +1,1 @@
+import{pt as e}from"./index-CuFNdmd2.js";var t=e;export{t as component};
