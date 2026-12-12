@@ -1,1 +1,0 @@
-import{ot as e}from"./index-BIg8XxfS.js";var t=e;export{t as component};

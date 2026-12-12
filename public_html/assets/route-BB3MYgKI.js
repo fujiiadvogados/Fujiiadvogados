@@ -1,0 +1,1 @@
+import{ot as e}from"./index-BF3HKmpc.js";var t=e;export{t as component};

@@ -1,1 +1,0 @@
-import{_t as e,ct as t,ft as n,gt as r,tt as i}from"./index-BIg8XxfS.js";var a=e(r()),o=n();function s(){let e=t();return(0,a.useEffect)(()=>{let t=!0;return i.auth.getUser().then(({data:n})=>{t&&e({to:n.user?`/blog/admin`:`/blog/auth`,replace:!0})}),()=>{t=!1}},[e]),(0,o.jsx)(`p`,{className:`p-8`,children:`Confirmando acesso…`})}export{s as component};
