@@ -10,21 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as BlogRouteImport } from './routes/blog'
 import { Route as EticaRouteImport } from './routes/etica'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AreasIndexRouteImport } from './routes/areas.index'
 import { Route as AreasSlugRouteImport } from './routes/areas.$slug'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogAuthenticatedRouteRouteImport } from './routes/blog/_authenticated/route'
+import { Route as BlogBibliotecaRouteImport } from './routes/blog/biblioteca'
+import { Route as BlogResetPasswordRouteImport } from './routes/blog/reset-password'
+import { Route as ApiPublicConsultaRouteImport } from './routes/api.public.consulta'
+import { Route as BlogAuthenticatedAdminRouteImport } from './routes/blog/_authenticated/admin'
+import { Route as BlogAreaSlugRouteImport } from './routes/blog/area.$slug'
+import { Route as BlogArtigoSlugRouteImport } from './routes/blog/artigo.$slug'
+import { Route as BlogAuthIndexRouteImport } from './routes/blog/auth/index'
+import { Route as BlogAuthCallbackRouteImport } from './routes/blog/auth/callback'
+import { Route as BlogSubareaSlugRouteImport } from './routes/blog/subarea.$slug'
+import { Route as BlogAuthenticatedRevisaoIdRouteImport } from './routes/blog/_authenticated/revisao.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EticaRoute = EticaRouteImport.update({
@@ -52,73 +58,207 @@ const AreasSlugRoute = AreasSlugRouteImport.update({
   path: '/areas/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogAuthenticatedRouteRoute = BlogAuthenticatedRouteRouteImport.update({
+  id: '/blog/_authenticated',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogBibliotecaRoute = BlogBibliotecaRouteImport.update({
+  id: '/blog/biblioteca',
+  path: '/blog/biblioteca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogResetPasswordRoute = BlogResetPasswordRouteImport.update({
+  id: '/blog/reset-password',
+  path: '/blog/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicConsultaRoute = ApiPublicConsultaRouteImport.update({
+  id: '/api/public/consulta',
+  path: '/api/public/consulta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogAuthenticatedAdminRoute = BlogAuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => BlogAuthenticatedRouteRoute,
+} as any)
+const BlogAreaSlugRoute = BlogAreaSlugRouteImport.update({
+  id: '/blog/area/$slug',
+  path: '/blog/area/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogArtigoSlugRoute = BlogArtigoSlugRouteImport.update({
+  id: '/blog/artigo/$slug',
+  path: '/blog/artigo/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogAuthIndexRoute = BlogAuthIndexRouteImport.update({
+  id: '/blog/auth/',
+  path: '/blog/auth/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogAuthCallbackRoute = BlogAuthCallbackRouteImport.update({
+  id: '/blog/auth/callback',
+  path: '/blog/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSubareaSlugRoute = BlogSubareaSlugRouteImport.update({
+  id: '/blog/subarea/$slug',
+  path: '/blog/subarea/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogAuthenticatedRevisaoIdRoute =
+  BlogAuthenticatedRevisaoIdRouteImport.update({
+    id: '/revisao/$id',
+    path: '/revisao/$id',
+    getParentRoute: () => BlogAuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/blog': typeof BlogRoute
   '/etica': typeof EticaRoute
   '/quem-somos': typeof QuemSomosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog': typeof BlogAuthenticatedRouteRouteWithChildren
   '/areas/$slug': typeof AreasSlugRoute
+  '/blog/biblioteca': typeof BlogBibliotecaRoute
+  '/blog/reset-password': typeof BlogResetPasswordRoute
   '/areas/': typeof AreasIndexRoute
+  '/blog/': typeof BlogIndexRoute
+  '/api/public/consulta': typeof ApiPublicConsultaRoute
+  '/blog/admin': typeof BlogAuthenticatedAdminRoute
+  '/blog/area/$slug': typeof BlogAreaSlugRoute
+  '/blog/artigo/$slug': typeof BlogArtigoSlugRoute
+  '/blog/auth/callback': typeof BlogAuthCallbackRoute
+  '/blog/subarea/$slug': typeof BlogSubareaSlugRoute
+  '/blog/auth/': typeof BlogAuthIndexRoute
+  '/blog/revisao/$id': typeof BlogAuthenticatedRevisaoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/blog': typeof BlogRoute
   '/etica': typeof EticaRoute
   '/quem-somos': typeof QuemSomosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog': typeof BlogIndexRoute
   '/areas/$slug': typeof AreasSlugRoute
+  '/blog/biblioteca': typeof BlogBibliotecaRoute
+  '/blog/reset-password': typeof BlogResetPasswordRoute
   '/areas': typeof AreasIndexRoute
+  '/api/public/consulta': typeof ApiPublicConsultaRoute
+  '/blog/admin': typeof BlogAuthenticatedAdminRoute
+  '/blog/area/$slug': typeof BlogAreaSlugRoute
+  '/blog/artigo/$slug': typeof BlogArtigoSlugRoute
+  '/blog/auth/callback': typeof BlogAuthCallbackRoute
+  '/blog/subarea/$slug': typeof BlogSubareaSlugRoute
+  '/blog/auth': typeof BlogAuthIndexRoute
+  '/blog/revisao/$id': typeof BlogAuthenticatedRevisaoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/blog': typeof BlogRoute
   '/etica': typeof EticaRoute
   '/quem-somos': typeof QuemSomosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/_authenticated': typeof BlogAuthenticatedRouteRouteWithChildren
   '/areas/$slug': typeof AreasSlugRoute
+  '/blog/biblioteca': typeof BlogBibliotecaRoute
+  '/blog/reset-password': typeof BlogResetPasswordRoute
   '/areas/': typeof AreasIndexRoute
+  '/blog/': typeof BlogIndexRoute
+  '/api/public/consulta': typeof ApiPublicConsultaRoute
+  '/blog/_authenticated/admin': typeof BlogAuthenticatedAdminRoute
+  '/blog/area/$slug': typeof BlogAreaSlugRoute
+  '/blog/artigo/$slug': typeof BlogArtigoSlugRoute
+  '/blog/auth/callback': typeof BlogAuthCallbackRoute
+  '/blog/subarea/$slug': typeof BlogSubareaSlugRoute
+  '/blog/auth/': typeof BlogAuthIndexRoute
+  '/blog/_authenticated/revisao/$id': typeof BlogAuthenticatedRevisaoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/blog'
     | '/etica'
     | '/quem-somos'
     | '/sitemap.xml'
+    | '/blog'
     | '/areas/$slug'
+    | '/blog/biblioteca'
+    | '/blog/reset-password'
     | '/areas/'
+    | '/blog/'
+    | '/api/public/consulta'
+    | '/blog/admin'
+    | '/blog/area/$slug'
+    | '/blog/artigo/$slug'
+    | '/blog/auth/callback'
+    | '/blog/subarea/$slug'
+    | '/blog/auth/'
+    | '/blog/revisao/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/blog'
     | '/etica'
     | '/quem-somos'
     | '/sitemap.xml'
+    | '/blog'
     | '/areas/$slug'
+    | '/blog/biblioteca'
+    | '/blog/reset-password'
     | '/areas'
+    | '/api/public/consulta'
+    | '/blog/admin'
+    | '/blog/area/$slug'
+    | '/blog/artigo/$slug'
+    | '/blog/auth/callback'
+    | '/blog/subarea/$slug'
+    | '/blog/auth'
+    | '/blog/revisao/$id'
   id:
     | '__root__'
     | '/'
-    | '/blog'
     | '/etica'
     | '/quem-somos'
     | '/sitemap.xml'
+    | '/blog/_authenticated'
     | '/areas/$slug'
+    | '/blog/biblioteca'
+    | '/blog/reset-password'
     | '/areas/'
+    | '/blog/'
+    | '/api/public/consulta'
+    | '/blog/_authenticated/admin'
+    | '/blog/area/$slug'
+    | '/blog/artigo/$slug'
+    | '/blog/auth/callback'
+    | '/blog/subarea/$slug'
+    | '/blog/auth/'
+    | '/blog/_authenticated/revisao/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  BlogRoute: typeof BlogRoute
   EticaRoute: typeof EticaRoute
   QuemSomosRoute: typeof QuemSomosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  BlogAuthenticatedRouteRoute: typeof BlogAuthenticatedRouteRouteWithChildren
   AreasSlugRoute: typeof AreasSlugRoute
+  BlogBibliotecaRoute: typeof BlogBibliotecaRoute
+  BlogResetPasswordRoute: typeof BlogResetPasswordRoute
   AreasIndexRoute: typeof AreasIndexRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  ApiPublicConsultaRoute: typeof ApiPublicConsultaRoute
+  BlogAreaSlugRoute: typeof BlogAreaSlugRoute
+  BlogArtigoSlugRoute: typeof BlogArtigoSlugRoute
+  BlogAuthCallbackRoute: typeof BlogAuthCallbackRoute
+  BlogSubareaSlugRoute: typeof BlogSubareaSlugRoute
+  BlogAuthIndexRoute: typeof BlogAuthIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -128,13 +268,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/etica': {
@@ -172,17 +305,126 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AreasSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/_authenticated': {
+      id: '/blog/_authenticated'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogAuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/biblioteca': {
+      id: '/blog/biblioteca'
+      path: '/blog/biblioteca'
+      fullPath: '/blog/biblioteca'
+      preLoaderRoute: typeof BlogBibliotecaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/reset-password': {
+      id: '/blog/reset-password'
+      path: '/blog/reset-password'
+      fullPath: '/blog/reset-password'
+      preLoaderRoute: typeof BlogResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/consulta': {
+      id: '/api/public/consulta'
+      path: '/api/public/consulta'
+      fullPath: '/api/public/consulta'
+      preLoaderRoute: typeof ApiPublicConsultaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/_authenticated/admin': {
+      id: '/blog/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/blog/admin'
+      preLoaderRoute: typeof BlogAuthenticatedAdminRouteImport
+      parentRoute: typeof BlogAuthenticatedRouteRoute
+    }
+    '/blog/area/$slug': {
+      id: '/blog/area/$slug'
+      path: '/blog/area/$slug'
+      fullPath: '/blog/area/$slug'
+      preLoaderRoute: typeof BlogAreaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/artigo/$slug': {
+      id: '/blog/artigo/$slug'
+      path: '/blog/artigo/$slug'
+      fullPath: '/blog/artigo/$slug'
+      preLoaderRoute: typeof BlogArtigoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/auth/': {
+      id: '/blog/auth/'
+      path: '/blog/auth'
+      fullPath: '/blog/auth/'
+      preLoaderRoute: typeof BlogAuthIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/auth/callback': {
+      id: '/blog/auth/callback'
+      path: '/blog/auth/callback'
+      fullPath: '/blog/auth/callback'
+      preLoaderRoute: typeof BlogAuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/subarea/$slug': {
+      id: '/blog/subarea/$slug'
+      path: '/blog/subarea/$slug'
+      fullPath: '/blog/subarea/$slug'
+      preLoaderRoute: typeof BlogSubareaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/_authenticated/revisao/$id': {
+      id: '/blog/_authenticated/revisao/$id'
+      path: '/revisao/$id'
+      fullPath: '/blog/revisao/$id'
+      preLoaderRoute: typeof BlogAuthenticatedRevisaoIdRouteImport
+      parentRoute: typeof BlogAuthenticatedRouteRoute
+    }
   }
 }
 
+interface BlogAuthenticatedRouteRouteChildren {
+  BlogAuthenticatedAdminRoute: typeof BlogAuthenticatedAdminRoute
+  BlogAuthenticatedRevisaoIdRoute: typeof BlogAuthenticatedRevisaoIdRoute
+}
+
+const BlogAuthenticatedRouteRouteChildren: BlogAuthenticatedRouteRouteChildren =
+  {
+    BlogAuthenticatedAdminRoute: BlogAuthenticatedAdminRoute,
+    BlogAuthenticatedRevisaoIdRoute: BlogAuthenticatedRevisaoIdRoute,
+  }
+
+const BlogAuthenticatedRouteRouteWithChildren =
+  BlogAuthenticatedRouteRoute._addFileChildren(
+    BlogAuthenticatedRouteRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  BlogRoute: BlogRoute,
   EticaRoute: EticaRoute,
   QuemSomosRoute: QuemSomosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  BlogAuthenticatedRouteRoute: BlogAuthenticatedRouteRouteWithChildren,
   AreasSlugRoute: AreasSlugRoute,
+  BlogBibliotecaRoute: BlogBibliotecaRoute,
+  BlogResetPasswordRoute: BlogResetPasswordRoute,
   AreasIndexRoute: AreasIndexRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  ApiPublicConsultaRoute: ApiPublicConsultaRoute,
+  BlogAreaSlugRoute: BlogAreaSlugRoute,
+  BlogArtigoSlugRoute: BlogArtigoSlugRoute,
+  BlogAuthCallbackRoute: BlogAuthCallbackRoute,
+  BlogSubareaSlugRoute: BlogSubareaSlugRoute,
+  BlogAuthIndexRoute: BlogAuthIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
