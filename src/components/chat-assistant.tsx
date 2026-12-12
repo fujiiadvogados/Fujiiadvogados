@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { Mail, MessageCircle, Send, X } from "lucide-react";
+import { ArrowRight, Mail, MapPin, MessageCircle, Send, X } from "lucide-react";
 
 import { AREAS } from "@/lib/areas";
 import {
@@ -12,7 +12,15 @@ import {
   scheduleWhatsappLink,
   type ScheduleRequest,
 } from "@/lib/chat-assistant";
-import { EXTERNAL_LINK, OFFICE_HOURS, PHONE_LABEL, WHATSAPP_LINK } from "@/lib/site";
+import { AUTO_DISCLAIMER, autoReply } from "@/lib/chat-autoreply";
+import {
+  EXTERNAL_LINK,
+  MAPS_DIRECTIONS_LINK,
+  OFFICE_HOURS,
+  PHONE_LABEL,
+  WHATSAPP_LINK,
+  whatsappLink,
+} from "@/lib/site";
 import {
   WebchatError,
   createWebchatClient,
@@ -38,6 +46,14 @@ type Message =
       whatsapp?: boolean;
       /** Resposta da equipe pela central de atendimento (CRM). */
       team?: boolean;
+      /** Link "Como chegar" no mapa. */
+      map?: boolean;
+      /** Área citada na pergunta: link para a página da área e atalho de agendamento. */
+      area?: { slug: string; title: string };
+      /** Pergunta sem resposta pronta: opções para enviá-la à equipe. */
+      teamAsk?: string;
+      /** Resposta gerada pela IA (identificada para o visitante). */
+      ai?: boolean;
     };
 
 type Step =
@@ -101,6 +117,12 @@ export function ChatAssistant() {
   const [unread, setUnread] = useState(false);
   const [sending, setSending] = useState(false);
   const lastSeq = useRef(0);
+  // Pergunta digitada que o visitante quer enviar à equipe pela central (enviada após o consentimento).
+  const pendingQuestion = useRef<string | null>(null);
+  // Conversa com a IA (só perguntas livres e respostas dela); a IA fica desligada se o servidor disser 503.
+  const aiHistory = useRef<{ role: "user" | "assistant"; text: string }[]>([]);
+  const aiOff = useRef(false);
+  const [thinking, setThinking] = useState(false);
   const titleId = useId();
   const inputId = useId();
 
@@ -228,7 +250,7 @@ export function ChatAssistant() {
   useEffect(() => {
     const log = logRef.current;
     if (log) log.scrollTop = log.scrollHeight;
-  }, [messages, step]);
+  }, [messages, step, thinking]);
 
   const run = (action: Action) => {
     switch (action.kind) {
@@ -246,17 +268,35 @@ export function ChatAssistant() {
         break;
       case "live":
         if (liveEnabled === false) {
+          pendingQuestion.current = null;
           setStep({ kind: "idle" });
           bot(LIVE.unavailable, { whatsapp: true });
         } else if (token) {
-          setStep({ kind: "live" });
-          bot(LIVE.ready);
+          enterLive();
         } else {
           setStep({ kind: "live-consent" });
           bot(LIVE.consent);
         }
         break;
     }
+  };
+
+  /** Entra na conversa com a equipe; se houver pergunta pendente, envia na hora. */
+  const enterLive = (name?: string) => {
+    setStep({ kind: "live", name });
+    const pending = pendingQuestion.current;
+    if (pending) {
+      pendingQuestion.current = null;
+      void sendLive(pending, name);
+    } else {
+      bot(LIVE.ready);
+    }
+  };
+
+  const askTeam = (question: string) => {
+    pendingQuestion.current = question;
+    user("Enviar para a equipe aqui");
+    run({ kind: "live" });
   };
 
   const acceptConsent = () => {
@@ -267,8 +307,7 @@ export function ChatAssistant() {
 
   const skipLiveName = () => {
     user("Prefiro não dizer");
-    setStep({ kind: "live" });
-    bot(LIVE.ready);
+    enterLive();
   };
 
   const sendLive = async (text: string, name?: string) => {
@@ -327,8 +366,7 @@ export function ChatAssistant() {
     user(text);
 
     if (step.kind === "live-name") {
-      setStep({ kind: "live", name: text.slice(0, MAX_NAME) });
-      bot(LIVE.ready);
+      enterLive(text.slice(0, MAX_NAME));
       return;
     }
     if (step.kind === "live") {
@@ -355,6 +393,57 @@ export function ChatAssistant() {
       finish({ name: step.name, subject: step.subject, summary: text.slice(0, MAX_SUMMARY) });
       return;
     }
+    // Menu: pergunta livre com resposta automática (IA; sem IA, respostas prontas).
+    void answer(text.slice(0, 1000));
+  };
+
+  /** Pergunta à IA do site. Devolve null se ela estiver desligada ou falhar (usa as respostas prontas). */
+  const askAi = async (question: string): Promise<string | null> => {
+    if (aiOff.current) return null;
+    const history = [...aiHistory.current, { role: "user" as const, text: question }].slice(-11);
+    while (history[0]?.role === "assistant") history.shift();
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history }),
+      });
+      if (res.status === 503 || res.status === 404) aiOff.current = true;
+      if (!res.ok) return null;
+      const data = (await res.json()) as { reply?: unknown };
+      if (typeof data.reply !== "string" || !data.reply.trim()) return null;
+      aiHistory.current = [...history, { role: "assistant", text: data.reply }];
+      return data.reply;
+    } catch {
+      return null;
+    }
+  };
+
+  const answer = async (question: string) => {
+    const r = autoReply(question, AREAS);
+    if (r.kind === "schedule") {
+      setStep({ kind: "name", subject: r.subject });
+      bot(r.text);
+      return;
+    }
+    setStep({ kind: "idle" });
+    setThinking(true);
+    const reply = await askAi(question);
+    setThinking(false);
+    if (reply) {
+      bot(reply, { ai: true });
+      return;
+    }
+    if (r.kind === "team") {
+      bot(r.text, { teamAsk: question });
+      return;
+    }
+    const area = r.areaSlug ? AREAS.find((a) => a.slug === r.areaSlug) : undefined;
+    bot(r.text, {
+      ...(r.whatsapp ? { whatsapp: true } : {}),
+      ...(r.map ? { map: true } : {}),
+      ...(area ? { area: { slug: area.slug, title: area.title } } : {}),
+    });
   };
 
   const last = messages.at(-1);
@@ -367,9 +456,11 @@ export function ChatAssistant() {
           ? "Seu nome"
           : step.kind === "subject"
             ? "Ou digite o assunto"
-            : "Resumo do assunto (opcional)";
-  // A caixa de texto só aparece nas etapas que pedem texto; no menu, o visitante escolhe uma opção.
-  const acceptsText = !["idle", "live-consent"].includes(step.kind);
+            : step.kind === "summary"
+              ? "Resumo do assunto (opcional)"
+              : "Digite sua pergunta";
+  // A caixa de texto fica sempre visível, menos enquanto o visitante decide o consentimento (LGPD).
+  const acceptsText = step.kind !== "live-consent";
 
   return (
     <>
@@ -464,6 +555,11 @@ export function ChatAssistant() {
                   {m.team && (
                     <p className="text-xs font-medium tracking-wide text-gold-ink">Equipe Fujii</p>
                   )}
+                  {m.ai && (
+                    <p className="text-xs tracking-wide text-muted-foreground">
+                      Assistente virtual (IA)
+                    </p>
+                  )}
                   <p
                     className={`w-fit rounded-2xl rounded-bl-sm border px-3 py-2 whitespace-pre-line text-card-foreground ${m.team ? "border-gold/50 bg-gold-soft/60" : "border-border bg-card"}`}
                   >
@@ -474,6 +570,54 @@ export function ChatAssistant() {
                       <WhatsappIcon className="mr-1.5 h-4 w-4 text-whatsapp-strong" />
                       Abrir WhatsApp
                     </a>
+                  )}
+                  {m.map && (
+                    <a href={MAPS_DIRECTIONS_LINK} {...EXTERNAL_LINK} className={chipClass}>
+                      <MapPin className="mr-1.5 h-4 w-4 text-gold-ink" aria-hidden />
+                      Como chegar
+                    </a>
+                  )}
+                  {m.area && (
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        className={chipClass}
+                        onClick={() =>
+                          choose("Agendar atendimento", {
+                            kind: "schedule",
+                            subject: m.area?.title,
+                          })
+                        }
+                      >
+                        Agendar atendimento
+                      </button>
+                      <a href={`/areas/${m.area.slug}`} className={chipClass}>
+                        Saiba mais sobre {m.area.title}
+                        <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden />
+                      </a>
+                    </div>
+                  )}
+                  {m.teamAsk && (
+                    <div className="flex flex-wrap gap-2">
+                      {liveEnabled !== false && (
+                        <button
+                          type="button"
+                          className={chipClass}
+                          onClick={() => askTeam(m.teamAsk ?? "")}
+                        >
+                          <MessageCircle className="mr-1.5 h-4 w-4 text-gold-ink" aria-hidden />
+                          Enviar para a equipe aqui
+                        </button>
+                      )}
+                      <a
+                        href={whatsappLink(`Olá! Vim pelo site e tenho uma dúvida: ${m.teamAsk}`)}
+                        {...EXTERNAL_LINK}
+                        className={chipClass}
+                      >
+                        <WhatsappIcon className="mr-1.5 h-4 w-4 text-whatsapp-strong" />
+                        Enviar pelo WhatsApp
+                      </a>
+                    </div>
                   )}
                   {m.handoff && (
                     <div className="flex flex-col gap-2">
@@ -496,6 +640,15 @@ export function ChatAssistant() {
                   )}
                 </div>
               ),
+            )}
+
+            {thinking && (
+              <p
+                className="w-fit rounded-2xl rounded-bl-sm border border-border bg-card px-3 py-2 text-muted-foreground"
+                aria-label="Digitando resposta"
+              >
+                <span className="motion-safe:animate-pulse">Digitando…</span>
+              </p>
             )}
 
             {/* Opções rápidas da etapa atual */}
@@ -559,7 +712,7 @@ export function ChatAssistant() {
                 </button>
               </div>
             )}
-            {step.kind === "idle" && last?.from === "bot" && (
+            {step.kind === "idle" && last?.from === "bot" && !thinking && (
               <div className="flex flex-wrap gap-2" role="group" aria-label="Opções">
                 {MENU.map((o) => (
                   <button
@@ -595,7 +748,7 @@ export function ChatAssistant() {
                       ? MAX_SUMMARY
                       : step.kind === "name" || step.kind === "live-name"
                         ? MAX_NAME
-                        : 300
+                        : 1000
                 }
                 placeholder={placeholder}
                 autoComplete={step.kind === "name" || step.kind === "live-name" ? "name" : "off"}
@@ -604,12 +757,17 @@ export function ChatAssistant() {
               <button
                 type="submit"
                 aria-label="Enviar mensagem"
-                disabled={!input.trim() || sending}
+                disabled={!input.trim() || sending || thinking}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-opacity disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
                 <Send className="h-4 w-4" aria-hidden />
               </button>
             </form>
+          )}
+          {step.kind !== "live" && (
+            <p className="bg-card px-4 pb-2 text-[11px] leading-snug text-muted-foreground">
+              {AUTO_DISCLAIMER}
+            </p>
           )}
         </section>
       )}
