@@ -1,8 +1,10 @@
 /*
  * Artigos do blog jurídico.
  * Origem: projeto "Fujiiadvogados-blog" (Lovable), arquivo src/lib/content.ts, em 2026-12-12.
- * Todos entram como "rascunho": aguardam a revisão do Dr. Domingos antes de ir ao ar.
- * Para publicar um artigo, troque status para "publicado" num PR e faça o merge.
+ * Publicação automática: um artigo com status "publicado" entra no ar sozinho na
+ * data do campo "date" (fuso de Cuiabá). Data futura = agendado.
+ * Os 7 artigos abaixo foram publicados por decisão do Dr. Domingos em 2026-12-12.
+ * Para tirar um artigo do ar sem apagá-lo, troque o status para "rascunho".
  */
 
 export type BlogArea = { slug: string; name: string; short: string; description: string };
@@ -62,8 +64,8 @@ export type BlogSection = {
 };
 export type BlogArticle = {
   /**
-   * "publicado" só depois da revisão do advogado responsável (aprovação humana).
-   * "rascunho" aparece apenas nas prévias da Vercel, nunca em produção.
+   * "publicado": vai ao ar automaticamente na data de "date".
+   * "rascunho": aparece apenas nas prévias da Vercel, nunca em produção.
    */
   status: "rascunho" | "publicado";
   slug: string;
@@ -81,7 +83,7 @@ export type BlogArticle = {
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
-    status: "rascunho",
+    status: "publicado",
     slug: "recuperacao-judicial-produtor-rural-tema-1145",
     officialSources: [
       {
@@ -143,7 +145,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
   },
   {
-    status: "rascunho",
+    status: "publicado",
     slug: "funcao-social-propriedade-rural-desapropriacao",
     officialSources: [
       {
@@ -202,7 +204,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
   },
   {
-    status: "rascunho",
+    status: "publicado",
     slug: "prescricao-responsabilidade-contratual-extracontratual",
     officialSources: [
       {
@@ -259,7 +261,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
   },
   {
-    status: "rascunho",
+    status: "publicado",
     slug: "revisao-vida-toda-tema-1102-adis-2110-2111",
     officialSources: [
       {
@@ -314,7 +316,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
   },
   {
-    status: "rascunho",
+    status: "publicado",
     slug: "exclusao-icms-base-pis-cofins-tema-69",
     officialSources: [
       {
@@ -374,7 +376,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
   },
   {
-    status: "rascunho",
+    status: "publicado",
     slug: "terceirizacao-sumula-331-tst",
     officialSources: [
       {
@@ -432,7 +434,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
   },
   {
-    status: "rascunho",
+    status: "publicado",
     slug: "cdc-instituicoes-financeiras-sumula-297",
     officialSources: [
       {
@@ -496,8 +498,21 @@ export function showDrafts(): boolean {
   return process.env["NODE_ENV"] !== "production";
 }
 
-export function visibleArticles(includeDrafts: boolean): BlogArticle[] {
-  return BLOG_ARTICLES.filter((a) => includeDrafts || a.status === "publicado").sort((a, b) =>
+/** Data de hoje no fuso de Cuiabá, no formato AAAA-MM-DD. */
+export function todayInCuiaba(now: Date = new Date()): string {
+  return now.toLocaleDateString("en-CA", { timeZone: "America/Cuiaba" });
+}
+
+/** Publicado e com data de hoje ou anterior: está no ar. */
+export function isLive(article: BlogArticle, today: string = todayInCuiaba()): boolean {
+  return article.status === "publicado" && article.date <= today;
+}
+
+export function visibleArticles(
+  includeDrafts: boolean,
+  today: string = todayInCuiaba(),
+): BlogArticle[] {
+  return BLOG_ARTICLES.filter((a) => includeDrafts || isLive(a, today)).sort((a, b) =>
     b.date.localeCompare(a.date),
   );
 }

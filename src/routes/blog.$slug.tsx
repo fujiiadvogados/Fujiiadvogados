@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter, WhatsappFab } from "@/components/site-footer";
-import { formatBlogDate, getBlogArea } from "@/lib/blog";
+import { formatBlogDate, getBlogArea, isLive } from "@/lib/blog";
 import { listBlogArticles } from "@/lib/blog.functions";
 import { SITE_URL } from "@/lib/site";
 
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
         { name: "twitter:card", content: "summary" },
-        ...(article.status === "rascunho" ? [{ name: "robots", content: "noindex" }] : []),
+        ...(!isLive(article) ? [{ name: "robots", content: "noindex" }] : []),
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -94,9 +94,11 @@ function ArticlePage() {
             Fujii Advocacia · {formatBlogDate(article.date)} · {article.readMinutes} min de leitura
           </p>
 
-          {article.status === "rascunho" && (
+          {!isLive(article) && (
             <p className="mt-6 border-l-2 border-gold bg-secondary p-4 text-sm text-secondary-foreground">
-              Rascunho em revisão. Este texto aparece só na prévia e não está publicado.
+              {article.status === "rascunho"
+                ? "Rascunho em revisão. Este texto aparece só na prévia e não está publicado."
+                : `Agendado: entra no ar automaticamente em ${formatBlogDate(article.date)}.`}
             </p>
           )}
 

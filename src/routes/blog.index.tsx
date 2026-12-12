@@ -4,7 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Landmark, Newspaper } from "lucide
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter, WhatsappFab } from "@/components/site-footer";
 import { SITE_URL } from "@/lib/site";
-import { formatBlogDate, getBlogArea } from "@/lib/blog";
+import { formatBlogDate, getBlogArea, isLive } from "@/lib/blog";
 import { listBlogArticles } from "@/lib/blog.functions";
 
 const TITLE = "Blog Jurídico — Fujii Advocacia & Consultoria Jurídica";
@@ -130,10 +130,10 @@ function Blog() {
           className="mx-auto w-full max-w-[80rem] scroll-mt-24 px-[5vw] py-16 sm:px-8 sm:py-20 xl:px-12"
         >
           <h2 className="text-3xl text-primary">Artigos</h2>
-          {drafts && (
+          {drafts && articles.some((a) => !isLive(a)) && (
             <p className="mt-4 max-w-2xl border-l-2 border-gold bg-secondary p-4 text-sm text-secondary-foreground">
-              Prévia: os artigos marcados como rascunho aparecem só aqui, para revisão. Em produção,
-              só entram os publicados.
+              Prévia: artigos em rascunho ou agendados aparecem só aqui. Em produção, cada artigo
+              publicado entra no ar sozinho na data dele.
             </p>
           )}
           {articles.length === 0 ? (
@@ -151,7 +151,7 @@ function Blog() {
                 >
                   <p className="text-xs tracking-[0.16em] text-gold-ink uppercase">
                     {getBlogArea(a.area)?.name ?? a.area} · {a.type}
-                    {a.status === "rascunho" && " · Rascunho"}
+                    {a.status === "rascunho" ? " · Rascunho" : !isLive(a) ? " · Agendado" : null}
                   </p>
                   <h3 className="mt-3 text-xl leading-snug text-primary">{a.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
