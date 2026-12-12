@@ -133,7 +133,7 @@ export function ChatAssistant() {
   const [input, setInput] = useState("");
   const nextId = useRef(1);
   const launcherRef = useRef<HTMLButtonElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const client = useRef(createWebchatClient()).current;
   // null = ainda não perguntou ao CRM; false = desligado ou fora do ar (o chat segue só com o assistente).
@@ -355,8 +355,11 @@ export function ChatAssistant() {
         saveToken(r.token);
         resumed.current = true;
         setToken(r.token);
-        bot(LIVE.received);
       }
+      // Resposta automática do CRM (ex.: lista dos dados do contrato), igual ao WhatsApp.
+      const auto = r.messages.filter((m) => m.from === "assistant");
+      for (const m of auto) bot(m.text, { ai: true });
+      if (r.token && !auto.length) bot(LIVE.received);
     } catch (err) {
       const msg = err instanceof WebchatError && err.status === 429 ? err.message : LIVE.failed;
       if (err instanceof WebchatError && err.status === 401) {
@@ -428,29 +431,35 @@ export function ChatAssistant() {
       return;
     }
     // Menu: pergunta livre com resposta automática (IA; sem IA, respostas prontas).
-    void answer(text.slice(0, 1000));
+    void answer(text.slice(0, 2000));
   };
 
   /** Pergunta à IA do site. Devolve null se ela estiver desligada ou falhar (usa as respostas prontas). */
-  /** Registra a pergunta na central do CRM (com consentimento). Devolve o token do visitante, se houver. */
-  const recordQuestion = async (text: string): Promise<string | null> => {
-    if (liveEnabled !== true) return null;
+  /**
+   * Registra a pergunta na central do CRM (com consentimento). Devolve o token do visitante, se houver, e a
+   * resposta automática do CRM (pedido de contrato e conferência dos dados, igual ao WhatsApp), se houver.
+   */
+  const recordQuestion = async (
+    text: string,
+  ): Promise<{ token: string | null; autoReplies: string[] }> => {
+    if (liveEnabled !== true) return { token: null, autoReplies: [] };
     try {
       const r = await client.send(token ? { text, token } : { text, consent: true });
       for (const m of r.messages) lastSeq.current = Math.max(lastSeq.current, m.seq);
+      const autoReplies = r.messages.filter((m) => m.from === "assistant").map((m) => m.text);
       if (r.token) {
         saveToken(r.token);
         resumed.current = true;
         setToken(r.token);
-        return r.token;
+        return { token: r.token, autoReplies };
       }
-      return token;
+      return { token, autoReplies };
     } catch (err) {
       if (err instanceof WebchatError && err.status === 401) {
         saveToken(null);
         setToken(null);
       }
-      return null;
+      return { token: null, autoReplies: [] };
     }
   };
 
@@ -478,7 +487,9 @@ export function ChatAssistant() {
 
   const answer = async (question: string) => {
     const r = autoReply(question, AREAS);
-    if (r.kind === "schedule") {
+    // Agendamento só para pergunta curta de uma linha: uma lista de dados ("consultor", "marcar"...) não vira agendamento.
+    const shortQuestion = !question.includes("\n") && question.length <= 200;
+    if (r.kind === "schedule" && shortQuestion) {
       setStep({ kind: "name", subject: r.subject });
       bot(r.text);
       return;
@@ -490,8 +501,23 @@ export function ChatAssistant() {
     }
     setStep({ kind: "idle" });
     setThinking(true);
-    const crmToken = await recordQuestion(question);
-    const reply = await askAi(question, crmToken);
+    const recorded = await recordQuestion(question);
+    if (recorded.autoReplies.length) {
+      // O CRM já respondeu por regra (ex.: lista dos dados do contrato): a IA não recebe esses dados.
+      setThinking(false);
+      for (const text of recorded.autoReplies) bot(text, { ai: true });
+      aiHistory.current = [
+        ...aiHistory.current,
+        { role: "user" as const, text: question.slice(0, 1000) },
+        ...recorded.autoReplies.map((text) => ({
+          role: "assistant" as const,
+          text: text.slice(0, 1000),
+        })),
+      ].slice(-11);
+      return;
+    }
+    const crmToken = recorded.token;
+    const reply = await askAi(question.slice(0, 1000), crmToken);
     setThinking(false);
     if (reply) {
       bot(reply, { ai: true });
@@ -499,6 +525,13 @@ export function ChatAssistant() {
     }
     if (r.kind === "team") {
       bot(r.text, { teamAsk: question });
+      return;
+    }
+    if (r.kind === "schedule") {
+      // Texto longo que citou agendamento: oferece falar com a equipe em vez de abrir o agendamento.
+      bot("Obrigado! Para isso, fale com a nossa equipe. Escolha como prefere enviar:", {
+        teamAsk: question,
+      });
       return;
     }
     const area = r.areaSlug ? AREAS.find((a) => a.slug === r.areaSlug) : undefined;
@@ -622,7 +655,7 @@ export function ChatAssistant() {
               m.from === "user" ? (
                 <p
                   key={m.id}
-                  className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-primary-foreground"
+                  className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-3 py-2 whitespace-pre-line text-primary-foreground"
                 >
                   {m.text}
                 </p>
@@ -822,11 +855,19 @@ export function ChatAssistant() {
               <label htmlFor={inputId} className="sr-only">
                 {placeholder}
               </label>
-              <input
+              <textarea
                 ref={inputRef}
                 id={inputId}
                 value={input}
+                rows={1}
                 onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  // Enter envia; Shift+Enter (ou Enter no celular) quebra a linha, para colar a lista do contrato.
+                  if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+                  if (window.matchMedia?.("(pointer: coarse)").matches) return;
+                  e.preventDefault();
+                  e.currentTarget.form?.requestSubmit();
+                }}
                 maxLength={
                   step.kind === "live"
                     ? 2000
@@ -834,11 +875,11 @@ export function ChatAssistant() {
                       ? MAX_SUMMARY
                       : step.kind === "name" || step.kind === "live-name"
                         ? MAX_NAME
-                        : 1000
+                        : 2000
                 }
                 placeholder={placeholder}
                 autoComplete={step.kind === "name" || step.kind === "live-name" ? "name" : "off"}
-                className="min-h-11 flex-1 rounded-xl border border-input bg-background px-3 text-sm placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
+                className="field-sizing-content max-h-40 min-h-11 flex-1 resize-none rounded-xl border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
               />
               <button
                 type="submit"
