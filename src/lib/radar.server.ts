@@ -1,10 +1,20 @@
 import { XMLParser } from "fast-xml-parser";
 
-import { classifyAreas, type RadarItem, type RadarResult, type RadarSourceStatus } from "./radar";
+import {
+  classifyAreas,
+  type RadarItem,
+  type RadarKind,
+  type RadarResult,
+  type RadarSourceStatus,
+} from "./radar";
 import { isOfficialHost, RADAR_SOURCES, type RadarSource } from "./radar-sources";
 
 const PER_SOURCE = 20;
-const TIMEOUT_MS = 8000;
+const TIMEOUT_MS = 10000;
+/** Pedidos simultâneos por domínio: a Câmara recusa rajadas de vários feeds ao mesmo tempo. */
+const PER_HOST = 3;
+/** Prazo total da leitura, para a página nunca esperar demais pelas fontes lentas. */
+const DEADLINE_MS = 20000;
 const CACHE_MS = 30 * 60 * 1000;
 
 type Entry = Record<string, unknown>;
@@ -43,7 +53,7 @@ function clean(s: string): string {
 }
 
 /** Lê um feed RSS/Atom e devolve os itens válidos (link https em domínio oficial). */
-export function parseFeed(xml: string, source: string): RadarItem[] {
+export function parseFeed(xml: string, source: string, kind: RadarKind = "Notícia"): RadarItem[] {
   // Alguns feeds oficiais (ex.: WordPress) trazem pequenos erros de XML; tenta ler assim mesmo.
   if (!/<(rss|feed|rdf:RDF)[\s>]/i.test(xml)) throw new Error("não é um feed");
   const data = new XMLParser({ ignoreAttributes: false, removeNSPrefix: true }).parse(xml);
@@ -64,17 +74,20 @@ export function parseFeed(xml: string, source: string): RadarItem[] {
     if (!isOfficialHost(host)) continue;
     const summary = clean(text(entry["description"] ?? entry["summary"])).slice(0, 400);
     const date = text(entry["published"] ?? entry["updated"] ?? entry["pubDate"] ?? entry["date"]);
-    items.push({ title, url, date, source, areas: classifyAreas(`${title} ${summary}`) });
+    items.push({ title, url, date, source, kind, areas: classifyAreas(title, summary) });
   }
   return items;
 }
 
 async function readSource(
   src: RadarSource,
+  deadline?: AbortSignal,
 ): Promise<{ items: RadarItem[]; status: RadarSourceStatus }> {
   try {
     const res = await fetch(src.url, {
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: deadline
+        ? AbortSignal.any([AbortSignal.timeout(TIMEOUT_MS), deadline])
+        : AbortSignal.timeout(TIMEOUT_MS),
       headers: {
         "User-Agent":
           "Mozilla/5.0 (compatible; FujiiBiblioteca/1.0; +https://www.fujiiadvogados.com.br/blog)",
@@ -83,26 +96,53 @@ async function readSource(
       },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const items = parseFeed(await res.text(), src.name);
+    const items = parseFeed(await res.text(), src.name, src.kind);
+    lastGood.set(src.url, items);
     return { items, status: { source: src.url, ok: true, count: items.length } };
   } catch (e) {
     const error = e instanceof Error ? e.message : "erro";
     console.error("Radar: fonte indisponível", src.url, error);
-    return { items: [], status: { source: src.url, ok: false, count: 0, error } };
+    // Falha passageira: mantém a última leitura boa desta fonte, se houver.
+    const kept = lastGood.get(src.url) ?? [];
+    return { items: kept, status: { source: src.url, ok: false, count: kept.length, error } };
   }
 }
 
 let cache: { at: number; value: RadarResult } | undefined;
+const lastGood = new Map<string, RadarItem[]>();
+
+/** Lê as fontes em paralelo, com no máximo PER_HOST pedidos simultâneos por domínio. */
+async function readAll(sources: RadarSource[]) {
+  const deadline = AbortSignal.timeout(DEADLINE_MS);
+  const byHost = new Map<string, number[]>();
+  sources.forEach((s, i) => {
+    const host = new URL(s.url).hostname;
+    byHost.set(host, [...(byHost.get(host) ?? []), i]);
+  });
+  const out: Awaited<ReturnType<typeof readSource>>[] = new Array(sources.length);
+  await Promise.all(
+    [...byHost.values()].flatMap((indexes) => {
+      const queue = [...indexes];
+      return Array.from({ length: Math.min(PER_HOST, queue.length) }, async () => {
+        for (let i = queue.shift(); i !== undefined; i = queue.shift()) {
+          out[i] = await readSource(sources[i]!, deadline);
+        }
+      });
+    }),
+  );
+  return out;
+}
 
 /** Lê todas as fontes (com cache de 30 min por instância) e remove duplicados. */
 export async function readRadar(force = false): Promise<RadarResult> {
   if (!force && cache && Date.now() - cache.at < CACHE_MS) return cache.value;
-  const results = await Promise.all(RADAR_SOURCES.map(readSource));
+  const results = await readAll(RADAR_SOURCES);
   const seen = new Set<string>();
   const items = results
     .flatMap((r) => r.items)
     .filter((i) => {
-      const key = i.url.replace(/[?#].*$/, "");
+      // Só o fragmento sai: no STJ cada informativo difere apenas pela query string.
+      const key = i.url.replace(/#.*$/, "").replace(/[?&]from=feed$/, "");
       if (seen.has(key)) return false;
       seen.add(key);
       return true;

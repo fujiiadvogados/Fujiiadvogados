@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { classifyAreas, radarForArea, searchRadar, type RadarItem } from "@/lib/radar";
+import {
+  classifyAreas,
+  radarForArea,
+  radarMatchesKind,
+  searchRadar,
+  type RadarItem,
+} from "@/lib/radar";
 import { parseFeed } from "@/lib/radar.server";
 import { isOfficialHost } from "@/lib/radar-sources";
 import { searchWords } from "@/lib/text";
@@ -65,5 +71,25 @@ describe("Radar oficial", () => {
     expect(radarForArea(items, "saude")).toHaveLength(1);
     expect(radarForArea(items)[0]?.title).toBe("ICMS");
     expect(searchRadar(items, searchWords("plano de saude"))).toHaveLength(1);
+  });
+  it("ignores loose mentions in the summary and ambiguous words", () => {
+    expect(classifyAreas("Governo confirma atrações para a posse de Lula")).not.toContain("civil");
+    expect(
+      classifyAreas("Mega-Sena sorteia prêmio", "aposta pode ser feita na zona rural"),
+    ).toEqual([]);
+    expect(
+      classifyAreas("Informativo n. 913", "Direito tributário. ICMS. Base de cálculo."),
+    ).toContain("tributario");
+  });
+  it("marks court feeds as jurisprudence and applies the type filter", () => {
+    const xml = `<rss><channel><item><title>Informativo 913</title><link>https://ww2.stj.jus.br/i?n=913</link></item></channel></rss>`;
+    const [item] = parseFeed(xml, "STJ", "Jurisprudência");
+    expect(item?.kind).toBe("Jurisprudência");
+    expect(radarMatchesKind(item!, "Jurisprudência")).toBe(true);
+    expect(radarMatchesKind(item!, "Tese")).toBe(false);
+    const news = parseFeed(xml, "Senado")[0]!;
+    expect(radarMatchesKind(news, "")).toBe(true);
+    expect(radarMatchesKind(news, "Jurisprudência")).toBe(false);
+    expect(radarMatchesKind(news, "Análise")).toBe(false);
   });
 });

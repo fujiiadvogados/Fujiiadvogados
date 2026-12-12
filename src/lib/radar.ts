@@ -15,7 +15,11 @@ export type RadarItem = {
   source: string;
   /** Áreas do blog a que a publicação se refere (pode ser vazia). */
   areas: string[];
+  /** "Jurisprudência" para informativos e decisões de tribunais; "Notícia" para o resto. */
+  kind?: RadarKind;
 };
+
+export type RadarKind = "Jurisprudência" | "Notícia";
 
 export type RadarSourceStatus = { source: string; ok: boolean; count: number; error?: string };
 
@@ -46,7 +50,6 @@ export const AREA_KEYWORDS: Record<string, string[]> = {
     "cbs",
     "receita federal",
     "fisco",
-    "fiscal",
     "execucao fiscal",
     "divida ativa",
     "carf",
@@ -58,6 +61,7 @@ export const AREA_KEYWORDS: Record<string, string[]> = {
     "imposto de renda",
     "arrecadacao",
     "aliquota",
+    "fiscalizacao tributaria",
   ],
   trabalhista: [
     "trabalh",
@@ -96,14 +100,12 @@ export const AREA_KEYWORDS: Record<string, string[]> = {
     "procon",
     "senacon",
     "bancari",
-    "banco",
     "juros",
     "tarifa",
     "negativacao",
     "cadastro de inadimplentes",
     "cobranca indevida",
     "fornecedor",
-    "compra",
     "telefonia",
     "companhia aerea",
     "voo",
@@ -122,7 +124,6 @@ export const AREA_KEYWORDS: Record<string, string[]> = {
     "dano moral",
     "danos morais",
     "usucapi",
-    "posse",
     "condomin",
     "locacao",
     "aluguel",
@@ -155,14 +156,17 @@ export const AREA_KEYWORDS: Record<string, string[]> = {
     "itr",
     "georreferenc",
     "funcao social",
-    "terra",
-    "terras",
+    "terra indigena",
+    "terras indigenas",
+    "demarcacao",
   ],
   agronegocio: [
     "agronegocio",
     "agro",
     "agropecu",
     "produtor rural",
+    "zona rural",
+    "setor rural",
     "produtores rurais",
     "cpr",
     "credito rural",
@@ -170,7 +174,6 @@ export const AREA_KEYWORDS: Record<string, string[]> = {
     "safra",
     "pronaf",
     "cooperativ",
-    "rural",
     "fiagro",
     "barter",
     "pecuari",
@@ -181,8 +184,6 @@ export const AREA_KEYWORDS: Record<string, string[]> = {
     "agricultor",
     "agricola",
     "cacau",
-    "cafe",
-    "carne",
   ],
   saude: [
     "saude",
@@ -193,8 +194,6 @@ export const AREA_KEYWORDS: Record<string, string[]> = {
     "rol",
     "sus",
     "medicament",
-    "tratamento",
-    "hospital",
     "medic",
     "anvisa",
     "erro medico",
@@ -217,10 +216,24 @@ const PATTERNS: [string, RegExp[]][] = Object.entries(AREA_KEYWORDS).map(([area,
   terms.map(termPattern),
 ]);
 
-/** Classifica um texto nas áreas do blog a partir das palavras-chave. */
-export function classifyAreas(text: string): string[] {
-  const n = normalizeSearch(text);
-  return PATTERNS.filter(([, patterns]) => patterns.some((p) => p.test(n))).map(([area]) => area);
+/**
+ * Classifica uma publicação nas áreas do blog. Basta um termo da área no título;
+ * no resumo são exigidos dois termos diferentes, para evitar que uma menção solta
+ * (ex.: "zona rural" numa notícia de saúde) coloque a publicação na área errada.
+ */
+export function classifyAreas(title: string, summary = ""): string[] {
+  const t = normalizeSearch(title);
+  const s = normalizeSearch(summary);
+  return PATTERNS.filter(
+    ([, patterns]) =>
+      patterns.some((p) => p.test(t)) || patterns.filter((p) => p.test(s)).length >= 2,
+  ).map(([area]) => area);
+}
+
+/** Filtro "Publicação" da biblioteca: análises não existem no radar; decisões sim. */
+export function radarMatchesKind(item: RadarItem, kind?: string): boolean {
+  if (!kind) return true;
+  return kind === "Jurisprudência" && item.kind === "Jurisprudência";
 }
 
 /** Itens de uma área, mais recentes primeiro. Sem área: todos. */

@@ -2,9 +2,15 @@ import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 
 import { areas, type Article } from "@/lib/content";
-import { searchLibrary, suggestLibrary, topics } from "@/lib/library-search";
-import { searchRadar } from "@/lib/radar";
-import { searchWords } from "@/lib/text";
+import {
+  getTopic,
+  searchLibrary,
+  suggestLibrary,
+  textMatchesTopic,
+  topics,
+} from "@/lib/library-search";
+import { radarMatchesKind, searchRadar } from "@/lib/radar";
+import { indexText, searchWords } from "@/lib/text";
 import { ArticleCard } from "./blog-shell";
 import { RadarCard, useRadar } from "./official-radar";
 import { Button } from "./ui/button";
@@ -37,10 +43,14 @@ export function LibraryBrowser({
     ? []
     : suggestLibrary(articles, { ...filters, area: "", topic: "", kind: "" });
   const words = useMemo(() => searchWords(query), [query]);
-  const radarHits = useMemo(
-    () => searchRadar(radar.data?.items ?? [], words, selectedArea || undefined).slice(0, 6),
-    [radar.data, words, selectedArea],
-  );
+  // As novidades oficiais seguem os mesmos filtros de área, subárea e tipo das análises.
+  const radarHits = useMemo(() => {
+    const t = selectedTopic ? getTopic(selectedTopic) : undefined;
+    return searchRadar(radar.data?.items ?? [], words, selectedArea || undefined)
+      .filter((i) => radarMatchesKind(i, kind))
+      .filter((i) => !t || textMatchesTopic(indexText(i.title), t))
+      .slice(0, 6);
+  }, [radar.data, words, selectedArea, selectedTopic, kind]);
   const filtered = Boolean(query || kind || selectedArea !== area || selectedTopic !== topic);
 
   function reset() {
@@ -117,7 +127,7 @@ export function LibraryBrowser({
             {list.length} {list.length === 1 ? "análise encontrada" : "análises encontradas"}
             {words.length > 0 &&
               radarHits.length > 0 &&
-              ` · ${radarHits.length} novidades oficiais`}
+              ` · ${radarHits.length} ${radarHits.length === 1 ? "novidade oficial" : "novidades oficiais"}`}
           </p>
           {filtered && (
             <Button variant="ghost" size="sm" onClick={reset}>
