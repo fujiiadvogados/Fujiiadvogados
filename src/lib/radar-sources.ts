@@ -21,9 +21,6 @@ export const RADAR_SOURCES: RadarSource[] = [
   { name: "Câmara · Economia", url: "https://www.camara.leg.br/noticias/rss/dinamico/ECONOMIA" },
   { name: "Câmara · Saúde", url: "https://www.camara.leg.br/noticias/rss/dinamico/SAUDE" },
   {
-    name: "Câmara · Trabalho e Previdência",
-  },
-  {
     name: "Câmara · Agropecuária",
     url: "https://www.camara.leg.br/noticias/rss/dinamico/AGROPECUARIA",
   },
