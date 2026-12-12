@@ -151,7 +151,7 @@ export function RadarPanel() {
         Radar jurídico
       </h2>
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
-        STF, STJ, CNJ, Câmara, Senado e órgãos do governo. Atualizado automaticamente; cada item
+        STJ, Câmara dos Deputados, Senado e Agência Brasil. Atualizado automaticamente; cada item
         abre a publicação original.
       </p>
       <div

@@ -54,9 +54,9 @@ function Index() {
       </section>
 
       {!articles.length && <p className="max-w-6xl mx-auto px-5 pb-8 text-muted-foreground">As análises das oito áreas estão em revisão editorial antes da publicação.</p>}
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1.6fr_1fr]">
+      <section className="mx-auto grid max-w-6xl items-start gap-8 px-5 md:grid-cols-[1.6fr_1fr]">
         {featured && <ArticleCard article={featured} large />}
-        <div className="space-y-10">
+        <div className="space-y-6">
           {side.map((a) => <ArticleCard key={a.slug} article={a} />)}
         </div>
       </section>
