@@ -61,7 +61,10 @@ export function SiteHeader() {
             className="-m-1 inline-flex shrink-0 items-center rounded-md p-1"
           >
             <Tilt maxDeg={3}>
-              <BrandMark priority className="h-11 w-auto min-[360px]:h-[3.25rem] min-[380px]:h-14 sm:h-16" />
+              <BrandMark
+                priority
+                className="h-11 w-auto min-[360px]:h-[3.25rem] min-[380px]:h-14 sm:h-16"
+              />
             </Tilt>
           </Link>
 
@@ -76,14 +79,17 @@ export function SiteHeader() {
               Entre em contato
             </Link>
 
-            {/* WhatsApp no cabeçalho onde o botão flutuante não é exibido (< 1366 px) */}
+            {/* WhatsApp no cabeçalho até 1366 px (rótulo a partir de 640 px); o botão flutuante aparece em todas as telas */}
             <a
               href={WHATSAPP_LINK}
               {...EXTERNAL_LINK}
               aria-label="Conversar no WhatsApp (abre em nova aba)"
-              className="wa-react inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/60 text-whatsapp-strong transition-colors hover:bg-secondary min-[1366px]:hidden"
+              className="wa-react inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-whatsapp-strong/50 px-0 text-sm font-medium text-whatsapp-strong transition-colors hover:bg-secondary sm:px-4 min-[1366px]:hidden"
             >
               <WhatsappIcon className="h-5 w-5" />
+              <span aria-hidden="true" className="hidden sm:inline">
+                WhatsApp
+              </span>
             </a>
 
             <button

@@ -73,6 +73,10 @@ const MENU: { label: string; action: Action }[] = [
 
 const ATTEND = `Fale agora com a nossa equipe pelo WhatsApp ${PHONE_LABEL}. Atendemos ${OFFICE_HOURS.charAt(0).toLowerCase()}${OFFICE_HOURS.slice(1)}`;
 
+/** Botões flutuantes (WhatsApp e Chat): pílula com ícone e rótulo, mesmo tamanho nos dois. */
+const pillClass =
+  "inline-flex h-14 min-w-[8.5rem] items-center justify-center gap-2 rounded-full px-5 text-base font-medium tracking-wide shadow-[var(--shadow-lift)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold max-sm:h-12 max-sm:min-w-[7.25rem] max-sm:px-4 max-sm:text-sm";
+
 const chipClass =
   "inline-flex min-h-10 items-center rounded-full border border-primary/20 bg-card px-3.5 py-1.5 text-left text-sm text-primary transition-colors duration-200 hover:border-gold hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
@@ -375,9 +379,10 @@ export function ChatAssistant() {
           {...EXTERNAL_LINK}
           aria-label={`Conversar no WhatsApp ${PHONE_LABEL} (abre em nova aba)`}
           title={`WhatsApp ${PHONE_LABEL}`}
-          className="wa-react inline-flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp-strong text-white shadow-[var(--shadow-lift)] transition-colors hover:bg-whatsapp-strong/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold max-sm:h-12 max-sm:w-12"
+          className={`wa-react ${pillClass} bg-whatsapp-strong text-white hover:bg-whatsapp-strong/90`}
         >
-          <WhatsappIcon className="h-7 w-7 max-sm:h-6 max-sm:w-6" />
+          <WhatsappIcon className="h-6 w-6 shrink-0 max-sm:h-5 max-sm:w-5" />
+          <span aria-hidden="true">WhatsApp</span>
         </a>
         <button
           ref={launcherRef}
@@ -392,13 +397,14 @@ export function ChatAssistant() {
                 ? "Abrir chat de atendimento: nova resposta da equipe"
                 : "Abrir chat de atendimento"
           }
-          className="relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-lift)] ring-2 ring-gold/70 transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:hover:scale-100 max-sm:h-12 max-sm:w-12"
+          className={`relative ${pillClass} bg-primary text-primary-foreground ring-2 ring-gold/70 hover:bg-primary/90`}
         >
           {open ? (
-            <X className="h-6 w-6" aria-hidden />
+            <X className="h-6 w-6 shrink-0 max-sm:h-5 max-sm:w-5" aria-hidden />
           ) : (
-            <MessageCircle className="h-6 w-6" aria-hidden />
+            <MessageCircle className="h-6 w-6 shrink-0 max-sm:h-5 max-sm:w-5" aria-hidden />
           )}
+          <span aria-hidden="true">{open ? "Fechar" : "Chat"}</span>
           {unread && !open && (
             <span className="absolute top-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-background bg-gold">
               <span className="sr-only">Nova resposta da equipe</span>
@@ -415,7 +421,7 @@ export function ChatAssistant() {
           onKeyDown={(e) => {
             if (e.key === "Escape") closePanel();
           }}
-          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.25rem)] z-50 flex max-h-[min(36rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background text-foreground shadow-[var(--shadow-lift)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 max-sm:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.75rem)]"
+          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] z-50 flex max-h-[min(36rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background text-foreground shadow-[var(--shadow-lift)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 max-sm:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.75rem)]"
         >
           <header className="flex items-start justify-between gap-3 bg-primary px-4 py-3 text-primary-foreground">
             <div>
