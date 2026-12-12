@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { AREAS } from "@/lib/areas";
-import { visibleArticles } from "@/lib/blog";
+import { visibleArticles } from "@/lib/content";
 
 const BASE_URL = "https://fujiiadvogados.com.br";
 
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           })),
           // Só artigos publicados (rascunhos nunca entram no sitemap).
           ...visibleArticles(false).map((article) => ({
-            path: `/blog/${article.slug}`,
+            path: `/blog/artigo/${article.slug}`,
             changefreq: "monthly" as const,
             priority: "0.6",
           })),

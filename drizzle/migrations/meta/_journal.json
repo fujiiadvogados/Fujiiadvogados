@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794157712025,
+      "tag": "0000_editorial_cms",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796178297081,
+      "tag": "0001_editorial_review_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796437801676,
+      "tag": "0002_publish_without_review",
+      "breakpoints": true
+    }
+  ]
+}

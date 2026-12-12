@@ -1,0 +1,90 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArticleCard, Page } from "@/components/blog-shell";
+import { LegalConsultation } from "@/components/legal-consultation";
+import { OfficialBulletin } from "@/components/official-bulletin";
+import { areas, formatDate, getArea } from "@/lib/content";
+
+import { publicArticles } from "@/lib/editorial.functions";
+
+export const Route = createFileRoute("/blog/")({
+  loader: () => publicArticles(),
+  head: () => ({
+    meta: [
+      { title: "Biblioteca Jurídica Fujii — Análises, jurisprudência e teses" },
+      { name: "description", content: "Análises jurídicas aprofundadas da Fujii Advocacia: fundamentação legal, jurisprudência, controvérsias e consequências práticas em sete áreas do Direito." },
+      { property: "og:title", content: "Biblioteca Jurídica Fujii" },
+      { property: "og:description", content: "Análises jurídicas aprofundadas, jurisprudência, súmulas e teses 2026/2027." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+function Index() {
+  const articles = Route.useLoaderData();
+  const featured = articles[0];
+  const side = articles.slice(1, 4);
+  const feed = articles.slice(1);
+  return (
+    <Page>
+      <div className="border-b border-border bg-secondary">
+        <p className="mx-auto max-w-6xl px-5 py-2 text-xs text-secondary-foreground">
+          <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-gold align-middle" />
+          {featured ? `Edição editorial · ${formatDate(featured.date)}` : 'Edição editorial em preparação'} · {articles.length} análises aprovadas
+        </p>
+      </div>
+      <section className="mx-auto max-w-6xl px-5 pt-14 pb-12 text-center">
+        <p className="eyebrow">Biblioteca Jurídica</p>
+        <h1 className="mx-auto mt-5 max-w-3xl text-5xl md:text-7xl leading-[1.02] text-ink">
+          Biblioteca Jurídica <em className="text-gold-gradient">Fujii</em>
+        </h1>
+        <div className="gold-rule mx-auto mt-8 w-24" />
+        <p className="mx-auto mt-6 max-w-xl text-muted-foreground">
+          Fundamentação legal, jurisprudência, controvérsias e consequências práticas. Um acervo construído para permanecer útil ao longo dos anos.
+        </p>
+      </section>
+
+      {!articles.length && <p className="max-w-6xl mx-auto px-5 pb-8 text-muted-foreground">As análises das sete áreas estão em revisão editorial antes da publicação.</p>}
+      <section className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1.6fr_1fr]">
+        {featured && <ArticleCard article={featured} large />}
+        <div className="space-y-10">
+          {side.map((a) => <ArticleCard key={a.slug} article={a} />)}
+        </div>
+      </section>
+
+      <div className="mt-16"><LegalConsultation articles={articles} /></div>
+      <OfficialBulletin />
+      <section className="mx-auto mt-16 max-w-6xl px-5">
+        <p className="eyebrow">Publicações</p>
+        <h2 className="mt-3 text-4xl text-ink">Últimas análises</h2>
+        <div className="mt-8 divide-y divide-border border-y border-border">
+          {feed.map((a) => (
+            <Link key={a.slug} to="/blog/artigo/$slug" params={{ slug: a.slug }} className="group grid gap-1 py-6 md:grid-cols-[160px_1fr] md:gap-8">
+              <time className="text-xs uppercase tracking-[0.15em] text-muted-foreground">{formatDate(a.date)}</time>
+              <div>
+                <span className="eyebrow">{getArea(a.area)?.name} · {a.type}</span>
+                <h3 className="mt-2 text-2xl text-ink group-hover:text-gold-deep">{a.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{a.excerpt}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto mt-24 max-w-6xl px-5">
+        <p className="eyebrow">Áreas de atuação</p>
+        <h2 className="mt-3 text-4xl text-ink">Áreas analisadas</h2>
+        <div className="mt-10 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4 border border-border">
+          {areas.map((a, i) => (
+            <Link key={a.slug} to="/blog/area/$slug" params={{ slug: a.slug }} className="group bg-background p-6 hover:bg-secondary transition-colors">
+              <span className="font-display text-gold text-lg">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-2 text-2xl text-ink group-hover:text-gold-deep">{a.name}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{a.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </Page>
+  );
+}
