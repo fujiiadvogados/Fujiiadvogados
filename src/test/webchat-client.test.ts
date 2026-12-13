@@ -31,6 +31,21 @@ describe("webchat-client", () => {
     expect(JSON.parse(init.body)).toEqual({ text: "Olá", consent: true, name: "Maria" });
   });
 
+  it("repassa assistant=crm quando a IA do CRM atende a conversa (roteiro central)", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      json(201, {
+        assistant: "crm",
+        messages: [{ seq: 1, from: "assistant", text: "Oi", at: "" }],
+      }),
+    );
+    const r = await createWebchatClient(fetchMock, BASE).send({
+      text: "Olá",
+      token: "t".repeat(43),
+    });
+    expect(r.assistant).toBe("crm");
+    expect(r.messages[0]!.from).toBe("assistant");
+  });
+
   it("mensagens seguintes e a leitura levam o token no cabeçalho, nunca no endereço", async () => {
     const fetchMock = vi.fn().mockResolvedValue(json(200, { status: "open", messages: [] }));
     const c = createWebchatClient(fetchMock, BASE);

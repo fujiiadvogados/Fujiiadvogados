@@ -74,7 +74,8 @@ export function createWebchatClient(fetchImpl: FetchLike = fetch, baseUrl = CRM_
     /** Envia uma mensagem. Sem token, é a primeira: exige consentimento e devolve o token novo. */
     send(input: { text: string; name?: string; consent?: boolean; token?: string | null }) {
       const { token, ...body } = input;
-      return call<{ token?: string; messages: LiveMessage[] }>(
+      // assistant: "crm" = a IA do CRM atende esta conversa (roteiro central, ADR-0021); o site não chama a IA dele.
+      return call<{ token?: string; assistant?: "crm"; messages: LiveMessage[] }>(
         "/message",
         {
           method: "POST",
