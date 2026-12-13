@@ -1,1 +1,0 @@
-import{f as e}from"./site-footer-CZP8z4IJ.js";var t=e(`check`,[[`path`,{d:`M20 6 9 17l-5-5`,key:`1gmf2c`}]]);export{t};
