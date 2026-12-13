@@ -147,6 +147,8 @@ export function ChatAssistant() {
   // Conversa com a IA (só perguntas livres e respostas dela); a IA fica desligada se o servidor disser 503.
   const aiHistory = useRef<{ role: "user" | "assistant"; text: string }[]>([]);
   const aiOff = useRef(false);
+  /** Já avisou que a equipe vai responder (conversa com a IA do CRM passada a um advogado)? */
+  const teamNoticeShown = useRef(false);
   const [thinking, setThinking] = useState(false);
   const titleId = useId();
   const inputId = useId();
@@ -441,25 +443,26 @@ export function ChatAssistant() {
    */
   const recordQuestion = async (
     text: string,
-  ): Promise<{ token: string | null; autoReplies: string[] }> => {
-    if (liveEnabled !== true) return { token: null, autoReplies: [] };
+  ): Promise<{ token: string | null; autoReplies: string[]; crm: boolean }> => {
+    if (liveEnabled !== true) return { token: null, autoReplies: [], crm: false };
     try {
       const r = await client.send(token ? { text, token } : { text, consent: true });
       for (const m of r.messages) lastSeq.current = Math.max(lastSeq.current, m.seq);
       const autoReplies = r.messages.filter((m) => m.from === "assistant").map((m) => m.text);
+      const crm = r.assistant === "crm";
       if (r.token) {
         saveToken(r.token);
         resumed.current = true;
         setToken(r.token);
-        return { token: r.token, autoReplies };
+        return { token: r.token, autoReplies, crm };
       }
-      return { token, autoReplies };
+      return { token, autoReplies, crm };
     } catch (err) {
       if (err instanceof WebchatError && err.status === 401) {
         saveToken(null);
         setToken(null);
       }
-      return { token: null, autoReplies: [] };
+      return { token: null, autoReplies: [], crm: false };
     }
   };
 
@@ -514,6 +517,15 @@ export function ChatAssistant() {
           text: text.slice(0, 1000),
         })),
       ].slice(-11);
+      return;
+    }
+    if (recorded.crm) {
+      // A IA do CRM atende esta conversa e já passou a um advogado (por isso não respondeu): a IA do site não entra.
+      setThinking(false);
+      if (!teamNoticeShown.current) {
+        teamNoticeShown.current = true;
+        bot("Recebemos a sua mensagem. Um advogado do escritório vai responder por aqui em breve.");
+      }
       return;
     }
     const crmToken = recorded.token;
