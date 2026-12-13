@@ -39,7 +39,29 @@ function contactDevFallback(): Plugin {
   };
 }
 
+/*
+ * Cabeçalhos de segurança em todas as respostas (páginas, arquivos e APIs) na Vercel.
+ * O public/.htaccess só vale na Hostinger; aqui a regra vai para .vercel/output/config.json.
+ * A CSP é só a parte que não quebra a hidratação nem o Supabase: impede o site de ser
+ * aberto dentro de outro site (clickjacking), plugins e troca da URL base.
+ */
+const SECURITY_HEADERS = {
+  "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "Content-Security-Policy":
+    "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests",
+};
+
 export default defineConfig({
+  // Rota da Vercel com "continue": os cabeçalhos entram e o roteamento segue normal
+  // (arquivos estáticos e páginas do servidor). routeRules do Nitro não põe "continue".
+  // O tipo do pacote da Lovable só lista algumas opções do Nitro; "vercel" é repassada igual.
+  nitro: {
+    vercel: { config: { routes: [{ src: "/(.*)", headers: SECURITY_HEADERS, continue: true }] } },
+  } as Record<string, unknown>,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

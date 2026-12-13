@@ -2,12 +2,23 @@ import { createFileRoute } from '@tanstack/react-router';
 import { questionSchema, validArticleSlugs } from '@/lib/legal-query';
 import { publicArticles } from '@/lib/editorial.functions';
 import { createResponsesCall } from '@/lib/ai/responses.server';
+import { clientIp, createRateLimiter, ipKey } from '@/lib/rate-limit.server';
+
+// Cada consulta gasta crédito de IA: limite por IP e global (10 minutos).
+const MAX_BODY_BYTES = 8192;
+export const consultaLimiter = createRateLimiter(10 * 60 * 1000);
 
 export const Route = createFileRoute('/api/public/consulta')({
   server: { handlers: { POST: async ({ request }) => {
     const origin = request.headers.get('origin');
     if (origin && origin !== new URL(request.url).origin) return Response.json({ error: 'Origem não autorizada.' }, { status: 403 });
-    const parsed = questionSchema.safeParse(await request.json().catch(() => null));
+    const retry = consultaLimiter.hit([[ipKey('consulta', clientIp(request)), 5], ['consulta:global', 100]]);
+    if (retry !== null) return Response.json({ error: 'Muitas consultas em pouco tempo. Tente novamente em alguns minutos.' }, { status: 429, headers: { 'Retry-After': String(retry) } });
+    const raw = await request.text().catch(() => '');
+    if (raw.length > MAX_BODY_BYTES) return Response.json({ error: 'Pergunta muito longa.' }, { status: 413 });
+    let body: unknown = null;
+    try { body = JSON.parse(raw); } catch { /* corpo inválido: tratado abaixo */ }
+    const parsed = questionSchema.safeParse(body);
     if (!parsed.success) return Response.json({ error: 'Descreva sua dúvida em 10 a 2.000 caracteres.' }, { status: 400 });
     const articles = await publicArticles();
     if (!articles.length) return Response.json({ error: 'As análises estão em revisão editorial. A consulta estará disponível após a aprovação dos artigos.' }, { status: 503 });
