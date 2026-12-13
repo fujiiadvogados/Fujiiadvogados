@@ -49,7 +49,8 @@ export function loadConfig(
   const get = (k: string) => (env[k] ?? "").trim();
   const host = get("CONTACT_SMTP_HOST");
   const user = get("CONTACT_SMTP_USER");
-  const pass = env["CONTACT_SMTP_PASS"] ?? "";
+  // Remove espaços e quebras de linha coladas sem querer nas pontas da senha.
+  const pass = (env["CONTACT_SMTP_PASS"] ?? "").trim();
   const to = get("CONTACT_TO_EMAIL");
   if (!host || !user || !pass || !EMAIL_RE.test(to)) return null;
   const secureRaw = get("CONTACT_SMTP_SECURE").toLowerCase();
