@@ -1,1 +1,0 @@
-import{mt as e}from"./index-A5-jMrpH.js";var t=e;export{t as component};

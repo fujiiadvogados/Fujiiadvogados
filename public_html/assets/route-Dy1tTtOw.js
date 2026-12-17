@@ -1,0 +1,1 @@
+import{gt as e}from"./index-BAY5-tWx.js";var t=e;export{t as component};
