@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant";
 import { AreaCard } from "@/components/area-card";
+import { areaGridSpan } from "@/lib/area-grid";
 import { AREAS } from "@/lib/areas";
 import { SITE_URL } from "@/lib/site";
 
@@ -55,8 +56,12 @@ function AreasIndex() {
               Lista das áreas de atuação
             </h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {AREAS.map((area) => (
-                <AreaCard key={area.slug} area={area} />
+              {AREAS.map((area, i) => (
+                <AreaCard
+                  key={area.slug}
+                  area={area}
+                  {...areaGridSpan(i, AREAS.length, { two: "sm", three: "lg" })}
+                />
               ))}
             </div>
           </div>
