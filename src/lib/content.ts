@@ -55,6 +55,19 @@ export const areas: Area[] = [
   },
 ];
 
+/**
+ * Atualização de um artigo depois de publicado (ex.: nova lei, novo julgamento).
+ * Entra por PR revisado pelo Dr. Domingos; o merge publica. A fonte deve ser oficial
+ * (lei consolidada, DOU, acórdão, ata), nunca só notícia.
+ */
+export type Revision = {
+  /** AAAA-MM-DD */
+  date: string;
+  /** O que mudou no artigo, em uma ou duas frases. */
+  summary: string;
+  source: { label: string; url: string };
+};
+
 export type Section = { heading: string; paragraphs: string[]; quote?: string; bullets?: string[] };
 export type Article = {
   /**
@@ -74,6 +87,8 @@ export type Article = {
   references: string[];
   sections: Section[];
   officialSources?: { label: string; url: string }[];
+  /** Histórico de atualizações após a publicação (mais antiga primeiro). */
+  revisions?: Revision[];
   unreviewed?: boolean;
   /** Subáreas do blog (slugs de src/lib/library-search.ts) a que a análise pertence. */
   topics?: string[];
@@ -563,6 +578,28 @@ export const formatDate = (d: string) =>
     month: "long",
     year: "numeric",
   });
+
+/** Data da atualização mais recente já em vigor (até hoje), ou undefined se o artigo nunca foi atualizado. */
+export function lastRevisionDate(
+  article: Pick<Article, "date" | "revisions">,
+  today: string = todayInCuiaba(),
+): string | undefined {
+  const datas = (article.revisions ?? [])
+    .map((r) => r.date)
+    .filter((d) => d > article.date && d <= today)
+    .sort();
+  return datas.at(-1);
+}
+
+/** Atualizações já em vigor, da mais recente para a mais antiga. */
+export function visibleRevisions(
+  article: Pick<Article, "revisions">,
+  today: string = todayInCuiaba(),
+): Revision[] {
+  return (article.revisions ?? [])
+    .filter((r) => r.date <= today)
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
 
 /** Data de hoje no fuso de Cuiabá, no formato AAAA-MM-DD. */
 export function todayInCuiaba(now: Date = new Date()): string {
