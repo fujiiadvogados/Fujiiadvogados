@@ -29,6 +29,32 @@ function formatRadarDate(date: string) {
     : new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
 }
 
+/** "hoje às 20:31", "ontem às 9:05" ou "11 de dez. às 18:00", no fuso de Brasília. */
+export function formatCheckedAt(iso: string) {
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) return "";
+  const tz = "America/Sao_Paulo";
+  const day = (d: number) => new Date(d).toLocaleDateString("pt-BR", { timeZone: tz });
+  const hour = new Date(t).toLocaleTimeString("pt-BR", {
+    timeZone: tz,
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  if (day(t) === day(Date.now())) return `hoje às ${hour}`;
+  if (day(t) === day(Date.now() - 86400000)) return `ontem às ${hour}`;
+  const date = new Date(t).toLocaleDateString("pt-BR", {
+    timeZone: tz,
+    day: "numeric",
+    month: "short",
+  });
+  return `${date} às ${hour}`;
+}
+
+/** Itens com alguma área do blog: o que tem relevância jurídica para o escritório. */
+export function legalItems(items: RadarItem[]) {
+  return items.filter((i) => i.areas.length > 0 || i.kind === "Jurisprudência");
+}
+
 export function RadarCard({ item }: { item: RadarItem }) {
   return (
     <a
@@ -78,36 +104,57 @@ function RadarSkeleton() {
  * Atualizações oficiais de uma área (ou subárea), lidas automaticamente dos
  * feeds de tribunais, Congresso e governo.
  */
+/** Itens de uma ou mais áreas (o site junta Agrário e Agronegócio numa página só). */
+function itemsForAreas(items: RadarItem[], area: string | string[]) {
+  const wanted = Array.isArray(area) ? area : [area];
+  return radarForArea(items.filter((i) => i.areas.some((a) => wanted.includes(a))));
+}
+
 export function AreaRadar({
   area,
   topic,
   limit = 6,
+  className = "mt-12",
 }: {
-  area: string;
+  area: string | string[];
   topic?: string;
   limit?: number;
+  className?: string;
 }) {
   const { data, isPending, isError } = useRadar();
-  const items = useMemo(() => {
-    let list = radarForArea(data?.items ?? [], area);
+  const key = Array.isArray(area) ? area.join("-") : area;
+  const { items, fallback } = useMemo(() => {
+    let list = itemsForAreas(data?.items ?? [], area);
     const t = topic ? getTopic(topic) : undefined;
     if (t) list = list.filter((i) => textMatchesTopic(indexText(i.title), t));
-    return list.slice(0, limit);
-  }, [data, area, topic, limit]);
+    if (list.length) return { items: list.slice(0, limit), fallback: false };
+    // Sem novidade específica: mostra os informativos de jurisprudência mais recentes do STJ,
+    // que cobrem todas as áreas, para a página nunca ficar parada.
+    const juris = radarForArea(data?.items ?? []).filter((i) => i.kind === "Jurisprudência");
+    return { items: juris.slice(0, Math.min(limit, 3)), fallback: juris.length > 0 };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, key, topic, limit]);
 
   return (
-    <section aria-labelledby={`radar-${area}`} className="mt-16">
+    <section aria-labelledby={`radar-${key}`} className={className}>
       <div className="flex items-center gap-3">
         <Radio aria-hidden className="size-5 text-gold" />
         <p className="eyebrow">Atualização automática</p>
       </div>
-      <h2 id={`radar-${area}`} className="mt-3 text-3xl text-ink">
+      <h2 id={`radar-${key}`} className="mt-3 text-3xl text-ink">
         Novidades oficiais
       </h2>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
         Leis, decisões e notícias publicadas por tribunais, Congresso e órgãos públicos, atualizadas
         a cada 30 minutos. São fontes oficiais, não análises do escritório.
+        {data?.checkedAt && <> Última verificação: {formatCheckedAt(data.checkedAt)}.</>}
       </p>
+      {fallback && (
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+          Sem notícia específica deste tema nos últimos dias. Veja os informativos de jurisprudência
+          mais recentes do STJ.
+        </p>
+      )}
       <div className="mt-6">
         {isPending ? (
           <RadarSkeleton />
@@ -137,7 +184,7 @@ export function RadarPanel() {
   const { data, isPending, isError } = useRadar();
   const [area, setArea] = useState("");
   const items = useMemo(
-    () => radarForArea(data?.items ?? [], area || undefined).slice(0, 9),
+    () => radarForArea(legalItems(data?.items ?? []), area || undefined).slice(0, 9),
     [data, area],
   );
   const counts = useMemo(() => {
@@ -156,8 +203,9 @@ export function RadarPanel() {
         Radar jurídico
       </h2>
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
-        STJ, Câmara dos Deputados, Senado e Agência Brasil. Atualizado automaticamente; cada item
-        abre a publicação original.
+        STJ, Câmara dos Deputados, Senado e Agência Brasil. Atualizado automaticamente a cada 30
+        minutos nas oito áreas; cada item abre a publicação original.
+        {data?.checkedAt && <> Última verificação: {formatCheckedAt(data.checkedAt)}.</>}
       </p>
       <div
         role="group"
@@ -233,4 +281,46 @@ export function OfficialLinks({ area }: { area: string }) {
       </ul>
     </section>
   );
+}
+
+/** Faixa do topo do blog: mostra quando o radar foi verificado e quantas novidades há. */
+export function RadarStatus({ fallback }: { fallback: string }) {
+  const { data } = useRadar();
+  const items = data ? legalItems(data.items) : [];
+  if (!data?.checkedAt || !items.length) return <>{fallback}</>;
+  const week = Date.now() - 7 * 86400000;
+  const recent = items.filter((i) => (Date.parse(i.date) || 0) >= week).length;
+  return (
+    <>
+      Atualizado automaticamente {formatCheckedAt(data.checkedAt)} · {recent}{" "}
+      {recent === 1 ? "novidade oficial" : "novidades oficiais"} nos últimos 7 dias
+    </>
+  );
+}
+
+/** Última novidade oficial da área, para os cartões de áreas. */
+export function AreaLatest({ area }: { area: string | string[] }) {
+  const { data, isPending } = useRadar();
+  const key = Array.isArray(area) ? area.join("-") : area;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const list = useMemo(() => itemsForAreas(data?.items ?? [], area), [data, key]);
+  if (isPending)
+    return <span className="mt-4 block h-4 w-2/3 animate-pulse rounded bg-secondary" />;
+  const latest = list[0];
+  if (!latest) return null;
+  return (
+    <span className="mt-4 block border-t border-border pt-3 text-xs text-muted-foreground">
+      <span className="font-medium text-gold-deep">
+        {list.length} {list.length === 1 ? "novidade oficial" : "novidades oficiais"}
+      </span>
+      <span className="mt-1 line-clamp-2 block text-foreground/80">
+        {formatRadarDate(latest.date)} · {latest.title}
+      </span>
+    </span>
+  );
+}
+
+/** Áreas do blog/radar correspondentes a uma área do site institucional. */
+export function radarAreasForSite(slug: string): string[] {
+  return slug === "agronegocio" ? ["agrario", "agronegocio"] : [slug];
 }

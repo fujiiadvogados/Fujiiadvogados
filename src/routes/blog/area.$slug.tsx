@@ -66,10 +66,10 @@ function AreaPage() {
             );
           })}
         </div>
+        <AreaRadar area={area.slug} />
         <div className="mt-12">
           <LibraryBrowser articles={articles} area={area.slug} />
         </div>
-        <AreaRadar area={area.slug} />
         <OfficialLinks area={area.slug} />
       </section>
       <LegalConsultation articles={articles} />

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArticleCard, Page } from "@/components/blog-shell";
 import { LegalConsultation } from "@/components/legal-consultation";
-import { RadarPanel } from "@/components/official-radar";
+import { AreaLatest, RadarPanel, RadarStatus } from "@/components/official-radar";
 import { Search } from "lucide-react";
 import { areaIcon } from "@/lib/area-icons";
 import { areas, formatDate, getArea } from "@/lib/content";
@@ -33,7 +33,7 @@ function Index() {
       <div className="border-b border-border bg-secondary">
         <p className="mx-auto max-w-6xl px-5 py-2 text-xs text-secondary-foreground">
           <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-gold align-middle" />
-          {featured ? `Edição editorial · ${formatDate(featured.date)}` : 'Edição editorial em preparação'} · {articles.length} análises aprovadas
+          <RadarStatus fallback={`${articles.length} análises aprovadas`} /> · {articles.length} análises do escritório
         </p>
       </div>
       <section className="mx-auto max-w-6xl px-5 pt-14 pb-12 text-center">
@@ -53,6 +53,8 @@ function Index() {
         </form>
       </section>
 
+      <RadarPanel />
+      <div className="mt-16" />
       {!articles.length && <p className="max-w-6xl mx-auto px-5 pb-8 text-muted-foreground">As análises das oito áreas estão em revisão editorial antes da publicação.</p>}
       <section className="mx-auto grid max-w-6xl items-start gap-8 px-5 md:grid-cols-[1.6fr_1fr]">
         {featured && <ArticleCard article={featured} large />}
@@ -62,10 +64,9 @@ function Index() {
       </section>
 
       <div className="mt-16"><LegalConsultation articles={articles} /></div>
-      <RadarPanel />
       <section className="mx-auto mt-16 max-w-6xl px-5">
         <p className="eyebrow">Publicações</p>
-        <h2 className="mt-3 text-4xl text-ink">Últimas análises</h2>
+        <h2 className="mt-3 text-4xl text-ink">Últimas análises do escritório</h2>
         <div className="mt-8 divide-y divide-border border-y border-border">
           {feed.map((a) => (
             <Link key={a.slug} to="/blog/artigo/$slug" params={{ slug: a.slug }} className="group grid gap-1 py-6 md:grid-cols-[160px_1fr] md:gap-8">
@@ -91,6 +92,7 @@ function Index() {
               <span className="grid size-11 place-items-center rounded-xl border border-gold/40 text-gold-deep"><Icon aria-hidden className="size-5" /></span>
               <h3 className="mt-2 text-2xl text-ink group-hover:text-gold-deep">{a.name}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{a.description}</p>
+              <AreaLatest area={a.slug} />
             </Link>
             );
           })}

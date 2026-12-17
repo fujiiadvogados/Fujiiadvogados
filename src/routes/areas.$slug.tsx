@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant";
 import { WhatsappIcon } from "@/components/brand-icons";
 import { AREAS, getArea } from "@/lib/areas";
+import { AreaRadar, radarAreasForSite } from "@/components/official-radar";
 import { SITE_URL, areaLink } from "@/lib/site";
 
 export const Route = createFileRoute("/areas/$slug")({
@@ -165,6 +166,19 @@ function AreaDetail() {
             </ul>
           </div>
         </section>
+
+        <div className="mx-auto w-full max-w-[80rem] px-[5vw] sm:px-8 xl:px-12">
+          <AreaRadar area={radarAreasForSite(area.slug)} className="pt-14 sm:pt-20" />
+          <p className="mt-6 text-sm">
+            <Link
+              to="/blog/area/$slug"
+              params={{ slug: area.slug }}
+              className="font-medium text-gold-ink underline-offset-4 hover:underline"
+            >
+              Ver a biblioteca completa desta área no blog →
+            </Link>
+          </p>
+        </div>
 
         {area.faq.length > 0 && (
           <section className="mx-auto w-full max-w-[80rem] px-[5vw] py-14 sm:px-8 sm:py-20 xl:px-12">
