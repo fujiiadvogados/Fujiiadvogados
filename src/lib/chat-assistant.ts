@@ -7,9 +7,22 @@
  */
 import { EMAIL, FIRM_NAME, whatsappLink } from "@/lib/site";
 
+/** Primeira mensagem ao cliente, igual em todos os canais do escritório (texto definido pelo escritório). */
+export const GREETING =
+  "Olá! Aqui é do Fujii Advocacia & Consultoria Jurídica. Como posso te ajudar?";
+
+/**
+ * Aviso discreto no rodapé do chat, sem botões de concordância: a conversa é tratada para responder o próprio
+ * visitante (LGPD, art. 7º, V) e o texto completo fica no Aviso LGPD do rodapé do site (id abaixo).
+ */
+export const PRIVACY_NOTE =
+  "Sua conversa fica registrada só para o atendimento, sob sigilo profissional.";
+export const LGPD_NOTICE_ID = "aviso-lgpd";
+
 /** Respostas fixas do assistente (texto revisável pelo escritório). */
 export const REPLIES = {
-  welcome: `Olá! Bem-vindo(a) à ${FIRM_NAME}. Digite sua dúvida ou escolha uma opção abaixo.`,
+  // Saudação única em todos os canais (WhatsApp, Instagram, Facebook, Telegram, chat do site e TikTok).
+  welcome: GREETING,
   askName: "Vamos agendar. Como você gostaria de ser chamado(a)?",
   askArea: "Obrigado! Sobre qual assunto você precisa de atendimento?",
   askSummary:
