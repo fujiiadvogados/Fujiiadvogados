@@ -1,1 +1,0 @@
-import{Ct as e,bt as t,gt as n,ut as r,wt as i}from"./index-CwVf-k0u.js";var a=i(e()),o=t();function s(){let e=n();return(0,a.useEffect)(()=>{let t=!0;return r.auth.getUser().then(({data:n})=>{t&&e({to:n.user?`/blog/admin`:`/blog/auth`,replace:!0})}),()=>{t=!1}},[e]),(0,o.jsx)(`p`,{className:`p-8`,children:`Confirmando acesso…`})}export{s as component};
