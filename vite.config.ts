@@ -55,12 +55,26 @@ const SECURITY_HEADERS = {
     "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests",
 };
 
+/*
+ * CRM no domínio do site (ADR-0026 no repo do CRM): www.fujiiadvogados.com.br/crm/* é encaminhado
+ * (rewrite externo da Vercel, sem redirecionar o navegador) para o projeto Vercel do CRM, que aceita o
+ * prefixo /crm. Fica antes das demais regras: o site não processa nada em /crm, e os cabeçalhos de
+ * segurança dessas respostas são os do próprio CRM.
+ */
+const CRM_ORIGIN = (process.env["CRM_ORIGIN"] ?? "https://fujii-legal-intelligence-crm.vercel.app").replace(/\/+$/, "");
+export const CRM_ROUTES = [
+  { src: "^/crm/?$", status: 308, headers: { Location: "/crm/painel/" } },
+  { src: "^/crm/(.*)$", dest: `${CRM_ORIGIN}/crm/$1` },
+];
+
 export default defineConfig({
   // Rota da Vercel com "continue": os cabeçalhos entram e o roteamento segue normal
   // (arquivos estáticos e páginas do servidor). routeRules do Nitro não põe "continue".
   // O tipo do pacote da Lovable só lista algumas opções do Nitro; "vercel" é repassada igual.
   nitro: {
-    vercel: { config: { routes: [{ src: "/(.*)", headers: SECURITY_HEADERS, continue: true }] } },
+    vercel: {
+      config: { routes: [...CRM_ROUTES, { src: "/(.*)", headers: SECURITY_HEADERS, continue: true }] },
+    },
   } as Record<string, unknown>,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
