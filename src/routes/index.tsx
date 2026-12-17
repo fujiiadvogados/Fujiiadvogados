@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant";
 import { ContactForm } from "@/components/contact-form";
 import { AreaCard } from "@/components/area-card";
+import { areaGridSpan } from "@/lib/area-grid";
 import { HomeLibrary } from "@/components/home-library";
 import { HeroCarousel } from "@/components/hero-carousel";
 import { SocialLinks } from "@/components/social-links";
@@ -125,8 +126,13 @@ function Index() {
               subáreas e a forma de atuação do escritório.
             </p>
             <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {AREAS.map((area) => (
-                <AreaCard key={area.slug} area={area} variant="compact" />
+              {AREAS.map((area, i) => (
+                <AreaCard
+                  key={area.slug}
+                  area={area}
+                  variant="compact"
+                  {...areaGridSpan(i, AREAS.length, { two: "md", three: "xl" })}
+                />
               ))}
             </div>
             <div className="mt-10 text-center">

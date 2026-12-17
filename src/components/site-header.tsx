@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 
 import { AREAS } from "@/lib/areas";
 import { EXTERNAL_LINK, FIRM_NAME, NAV, WHATSAPP_LINK } from "@/lib/site";
@@ -71,23 +71,30 @@ export function SiteHeader() {
           <div className="flex shrink-0 items-center gap-2">
             <DesktopNav />
 
+            {/* Fio dourado separando o menu do único botão de contato (só no desktop) */}
+            <span aria-hidden="true" className="mx-2 hidden h-6 w-px bg-gold/50 xl:block" />
+
             <Link
               to="/"
               hash="contato"
-              className="hidden min-h-11 shrink-0 items-center rounded-full bg-primary px-5 text-xs tracking-[0.14em] text-primary-foreground uppercase transition-colors hover:bg-primary/90 sm:inline-flex"
+              className="group hidden min-h-11 shrink-0 items-center gap-2 rounded-full bg-primary pr-4 pl-5 text-xs tracking-[0.14em] text-primary-foreground uppercase shadow-[0_6px_18px_-10px_rgba(10,30,60,0.6)] ring-1 ring-gold/40 transition-[background-color,box-shadow] duration-300 ring-inset hover:bg-primary/90 hover:ring-gold/80 sm:inline-flex"
             >
               Entre em contato
+              <ArrowRight
+                aria-hidden="true"
+                className="h-3.5 w-3.5 text-gold transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none"
+              />
             </Link>
 
-            {/* WhatsApp no cabeçalho até 1366 px (rótulo a partir de 640 px); o botão flutuante aparece em todas as telas */}
+            {/* WhatsApp no cabeçalho até 1366 px (rótulo a partir de 768 px, para caber ao lado do botão de contato); o botão flutuante aparece em todas as telas */}
             <a
               href={WHATSAPP_LINK}
               {...EXTERNAL_LINK}
               aria-label="Conversar no WhatsApp (abre em nova aba)"
-              className="wa-react inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-whatsapp-strong/50 px-0 text-sm font-medium text-whatsapp-strong transition-colors hover:bg-secondary sm:px-4 min-[1366px]:hidden"
+              className="wa-react inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-whatsapp-strong/50 px-0 text-sm font-medium text-whatsapp-strong transition-colors hover:bg-secondary md:px-4 min-[1366px]:hidden"
             >
               <WhatsappIcon className="h-5 w-5" />
-              <span aria-hidden="true" className="hidden sm:inline">
+              <span aria-hidden="true" className="hidden md:inline">
                 WhatsApp
               </span>
             </a>
@@ -333,12 +340,22 @@ function MobileMenu({ open, onClose }: MobileMenuProps) {
             ),
           )}
 
+          <Link
+            to="/"
+            hash="contato"
+            onClick={onNavigate}
+            className="mt-6 flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 text-xs tracking-[0.16em] text-primary-foreground uppercase ring-1 ring-gold/40 ring-inset"
+          >
+            Entre em contato
+            <ArrowRight aria-hidden="true" className="h-4 w-4 text-gold" />
+          </Link>
+
           <a
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onNavigate}
-            className="wa-react mt-6 flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 text-xs tracking-[0.16em] text-primary-foreground uppercase"
+            className="wa-react mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full border border-whatsapp-strong/50 px-5 text-xs tracking-[0.16em] text-whatsapp-strong uppercase transition-colors hover:bg-secondary"
           >
             <WhatsappIcon className="h-4 w-4" />
             Falar no WhatsApp

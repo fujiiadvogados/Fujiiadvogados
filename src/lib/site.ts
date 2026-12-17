@@ -73,13 +73,16 @@ type NavItem = {
   label: string;
 };
 
-/** Menu principal: a logo leva à página inicial; a localização fica junto do contato. */
+/**
+ * Menu principal: a logo leva à página inicial; a localização fica junto do contato.
+ * O contato NÃO entra nesta lista: ele tem um único acesso, o botão "Entre em contato"
+ * do cabeçalho (e do menu do celular), para não repetir a mesma função em dois lugares.
+ */
 export const NAV: NavItem[] = [
   { to: "/areas", label: "Áreas de atuação" },
   { to: "/quem-somos", label: "Quem somos" },
   { to: "/etica", label: "Ética e valores" },
   { to: "/blog", label: "Blog" },
-  { to: "/", hash: "contato", label: "Contato" },
 ];
 
 /** Base da API do backend Express (contato por e-mail). */
