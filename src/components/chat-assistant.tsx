@@ -3,8 +3,10 @@ import { ArrowRight, Mail, MapPin, MessageCircle, Send, X } from "lucide-react";
 
 import { AREAS } from "@/lib/areas";
 import {
+  LGPD_NOTICE_ID,
   MAX_NAME,
   OPEN_CHAT_EVENT,
+  PRIVACY_NOTE,
   MAX_SUMMARY,
   OTHER_SUBJECT,
   REPLIES,
@@ -12,7 +14,7 @@ import {
   scheduleWhatsappLink,
   type ScheduleRequest,
 } from "@/lib/chat-assistant";
-import { AUTO_DISCLAIMER, autoReply } from "@/lib/chat-autoreply";
+import { autoReply } from "@/lib/chat-autoreply";
 import { CONTRACT_LIST, isContractIntent } from "@/lib/contract-intent";
 import {
   EXTERNAL_LINK,
@@ -62,39 +64,14 @@ type Step =
   | { kind: "name"; subject?: string | undefined }
   | { kind: "subject"; name: string }
   | { kind: "summary"; name: string; subject: string }
-  // Conversa com a equipe pela central (CRM): consentimento, nome opcional e conversa.
-  | { kind: "live-consent" }
+  // Conversa com a equipe pela central (CRM): nome opcional e conversa.
   | { kind: "live-name" }
-  | { kind: "live"; name?: string | undefined }
-  // Pergunta livre: aviso de privacidade antes da primeira (a conversa fica registrada na central).
-  | { kind: "ask-consent"; question: string };
+  | { kind: "live"; name?: string | undefined };
 
-/** Consentimento para perguntas livres (vale também quando o CRM está fora e só a IA responde). */
-const CONSENT_KEY = "fujii-chat-consent";
-const hasConsent = () => {
-  try {
-    return window.localStorage.getItem(CONSENT_KEY) === "1";
-  } catch {
-    return false;
-  }
-};
-const saveConsent = () => {
-  try {
-    window.localStorage.setItem(CONSENT_KEY, "1");
-  } catch {
-    /* navegador sem armazenamento: pergunta de novo na próxima visita */
-  }
-};
-
-const ASK = {
-  consent:
-    "Antes de responder: sua pergunta é respondida por um assistente de IA e fica registrada no sistema de atendimento do escritório, para que a equipe possa acompanhar e dar continuidade (LGPD). Não envie documentos nem dados sensíveis. Você concorda?",
-  declined: `Tudo bem, nada foi registrado. Você pode falar com a equipe pelo WhatsApp ${PHONE_LABEL} ou escolher uma das opções abaixo.`,
-};
-
+// Sem pergunta de consentimento (pedido do escritório, 2026-12-14): a base legal é o art. 7º, V, da LGPD
+// (procedimentos preliminares a pedido do titular) e a transparência fica no aviso discreto do rodapé do chat,
+// que leva ao Aviso LGPD do rodapé do site.
 const LIVE = {
-  consent:
-    "Você vai conversar com a equipe do escritório por aqui. Para isso, sua mensagem e o nome que você informar ficam registrados no nosso sistema de atendimento, usados só para responder você (LGPD). Não envie documentos nem dados sensíveis. Você concorda?",
   askName: "Como você gostaria de ser chamado(a)? (opcional)",
   ready: "Pode escrever sua mensagem. A equipe responde por aqui mesmo.",
   received: `Mensagem recebida! A equipe responde por aqui em horário de atendimento (${OFFICE_HOURS.replace(/\.$/, "")}). Pode fechar o chat: a conversa fica salva neste navegador.`,
@@ -148,6 +125,8 @@ export function ChatAssistant() {
   // Conversa com a IA (só perguntas livres e respostas dela); a IA fica desligada se o servidor disser 503.
   const aiHistory = useRef<{ role: "user" | "assistant"; text: string }[]>([]);
   const aiOff = useRef(false);
+  /** Já avisou que a equipe vai responder (conversa com a IA do CRM passada a um advogado)? */
+  const teamNoticeShown = useRef(false);
   const [thinking, setThinking] = useState(false);
   const titleId = useId();
   const inputId = useId();
@@ -309,8 +288,8 @@ export function ChatAssistant() {
         } else if (token) {
           enterLive();
         } else {
-          setStep({ kind: "live-consent" });
-          bot(LIVE.consent);
+          setStep({ kind: "live-name" });
+          bot(LIVE.askName);
         }
         break;
     }
@@ -334,12 +313,6 @@ export function ChatAssistant() {
     run({ kind: "live" });
   };
 
-  const acceptConsent = () => {
-    user("Concordo");
-    setStep({ kind: "live-name" });
-    bot(LIVE.askName);
-  };
-
   const skipLiveName = () => {
     user("Prefiro não dizer");
     enterLive();
@@ -348,9 +321,7 @@ export function ChatAssistant() {
   const sendLive = async (text: string, name?: string) => {
     setSending(true);
     try {
-      const r = await client.send(
-        token ? { text, token } : { text, consent: true, ...(name ? { name } : {}) },
-      );
+      const r = await client.send(token ? { text, token } : { text, ...(name ? { name } : {}) });
       for (const m of r.messages) lastSeq.current = Math.max(lastSeq.current, m.seq);
       if (r.token) {
         saveToken(r.token);
@@ -437,30 +408,31 @@ export function ChatAssistant() {
 
   /** Pergunta à IA do site. Devolve null se ela estiver desligada ou falhar (usa as respostas prontas). */
   /**
-   * Registra a pergunta na central do CRM (com consentimento). Devolve o token do visitante, se houver, e a
+   * Registra a pergunta na central do CRM. Devolve o token do visitante, se houver, e a
    * resposta automática do CRM (pedido de contrato e conferência dos dados, igual ao WhatsApp), se houver.
    */
   const recordQuestion = async (
     text: string,
-  ): Promise<{ token: string | null; autoReplies: string[] }> => {
-    if (liveEnabled !== true) return { token: null, autoReplies: [] };
+  ): Promise<{ token: string | null; autoReplies: string[]; crm: boolean }> => {
+    if (liveEnabled !== true) return { token: null, autoReplies: [], crm: false };
     try {
-      const r = await client.send(token ? { text, token } : { text, consent: true });
+      const r = await client.send(token ? { text, token } : { text });
       for (const m of r.messages) lastSeq.current = Math.max(lastSeq.current, m.seq);
       const autoReplies = r.messages.filter((m) => m.from === "assistant").map((m) => m.text);
+      const crm = r.assistant === "crm";
       if (r.token) {
         saveToken(r.token);
         resumed.current = true;
         setToken(r.token);
-        return { token: r.token, autoReplies };
+        return { token: r.token, autoReplies, crm };
       }
-      return { token, autoReplies };
+      return { token, autoReplies, crm };
     } catch (err) {
       if (err instanceof WebchatError && err.status === 401) {
         saveToken(null);
         setToken(null);
       }
-      return { token: null, autoReplies: [] };
+      return { token: null, autoReplies: [], crm: false };
     }
   };
 
@@ -495,11 +467,6 @@ export function ChatAssistant() {
       bot(r.text);
       return;
     }
-    if (!hasConsent() && !token) {
-      setStep({ kind: "ask-consent", question });
-      bot(ASK.consent);
-      return;
-    }
     setStep({ kind: "idle" });
     setThinking(true);
     const recorded = await recordQuestion(question);
@@ -515,6 +482,15 @@ export function ChatAssistant() {
           text: text.slice(0, 1000),
         })),
       ].slice(-11);
+      return;
+    }
+    if (recorded.crm) {
+      // A IA do CRM atende esta conversa e já passou a um advogado (por isso não respondeu): a IA do site não entra.
+      setThinking(false);
+      if (!teamNoticeShown.current) {
+        teamNoticeShown.current = true;
+        bot("Recebemos a sua mensagem. Um advogado do escritório vai responder por aqui em breve.");
+      }
       return;
     }
     if (isContractIntent(question)) {
@@ -549,19 +525,6 @@ export function ChatAssistant() {
     });
   };
 
-  const acceptAsk = () => {
-    if (step.kind !== "ask-consent") return;
-    saveConsent();
-    user("Concordo");
-    void answer(step.question);
-  };
-
-  const declineAsk = () => {
-    user("Não concordo");
-    setStep({ kind: "idle" });
-    bot(ASK.declined, { whatsapp: true });
-  };
-
   const last = messages.at(-1);
   // A conversa começou quando o visitante já escreveu ou escolheu algo.
   const conversationStarted = messages.some((m) => m.from === "user");
@@ -577,8 +540,6 @@ export function ChatAssistant() {
             : step.kind === "summary"
               ? "Resumo do assunto (opcional)"
               : "Digite sua pergunta";
-  // A caixa de texto fica sempre visível, menos enquanto o visitante decide o consentimento (LGPD).
-  const acceptsText = step.kind !== "live-consent" && step.kind !== "ask-consent";
 
   return (
     <>
@@ -791,30 +752,6 @@ export function ChatAssistant() {
                 </button>
               </div>
             )}
-            {step.kind === "live-consent" && (
-              <div className="flex flex-wrap gap-2">
-                <button type="button" className={chipClass} onClick={acceptConsent}>
-                  Concordo
-                </button>
-                <button
-                  type="button"
-                  className={chipClass}
-                  onClick={() => choose("Voltar ao menu", { kind: "menu" })}
-                >
-                  Voltar ao menu
-                </button>
-              </div>
-            )}
-            {step.kind === "ask-consent" && (
-              <div className="flex flex-wrap gap-2">
-                <button type="button" className={chipClass} onClick={acceptAsk}>
-                  Concordo
-                </button>
-                <button type="button" className={chipClass} onClick={declineAsk}>
-                  Não concordo
-                </button>
-              </div>
-            )}
             {step.kind === "live-name" && (
               <div className="flex flex-wrap gap-2">
                 <button type="button" className={chipClass} onClick={skipLiveName}>
@@ -857,55 +794,58 @@ export function ChatAssistant() {
             )}
           </div>
 
-          {acceptsText && (
-            <form
-              onSubmit={onSubmit}
-              className="flex items-center gap-2 border-t border-border bg-card px-3 py-3"
+          <form
+            onSubmit={onSubmit}
+            className="flex items-center gap-2 border-t border-border bg-card px-3 py-3"
+          >
+            <label htmlFor={inputId} className="sr-only">
+              {placeholder}
+            </label>
+            <textarea
+              ref={inputRef}
+              id={inputId}
+              value={input}
+              rows={1}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                // Enter envia; Shift+Enter (ou Enter no celular) quebra a linha, para colar a lista do contrato.
+                if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+                if (window.matchMedia?.("(pointer: coarse)").matches) return;
+                e.preventDefault();
+                e.currentTarget.form?.requestSubmit();
+              }}
+              maxLength={
+                step.kind === "live"
+                  ? 2000
+                  : step.kind === "summary"
+                    ? MAX_SUMMARY
+                    : step.kind === "name" || step.kind === "live-name"
+                      ? MAX_NAME
+                      : 2000
+              }
+              placeholder={placeholder}
+              autoComplete={step.kind === "name" || step.kind === "live-name" ? "name" : "off"}
+              className="field-sizing-content max-h-40 min-h-11 flex-1 resize-none rounded-xl border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
+            />
+            <button
+              type="submit"
+              aria-label="Enviar mensagem"
+              disabled={!input.trim() || sending || thinking}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-opacity disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
-              <label htmlFor={inputId} className="sr-only">
-                {placeholder}
-              </label>
-              <textarea
-                ref={inputRef}
-                id={inputId}
-                value={input}
-                rows={1}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => {
-                  // Enter envia; Shift+Enter (ou Enter no celular) quebra a linha, para colar a lista do contrato.
-                  if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
-                  if (window.matchMedia?.("(pointer: coarse)").matches) return;
-                  e.preventDefault();
-                  e.currentTarget.form?.requestSubmit();
-                }}
-                maxLength={
-                  step.kind === "live"
-                    ? 2000
-                    : step.kind === "summary"
-                      ? MAX_SUMMARY
-                      : step.kind === "name" || step.kind === "live-name"
-                        ? MAX_NAME
-                        : 2000
-                }
-                placeholder={placeholder}
-                autoComplete={step.kind === "name" || step.kind === "live-name" ? "name" : "off"}
-                className="field-sizing-content max-h-40 min-h-11 flex-1 resize-none rounded-xl border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
-              />
-              <button
-                type="submit"
-                aria-label="Enviar mensagem"
-                disabled={!input.trim() || sending || thinking}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-opacity disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-              >
-                <Send className="h-4 w-4" aria-hidden />
-              </button>
-            </form>
-          )}
-          {step.kind !== "live" && (
-            <p className="bg-card px-4 pb-2 text-[11px] leading-snug text-muted-foreground">
-              {AUTO_DISCLAIMER}
-            </p>
-          )}
+              <Send className="h-4 w-4" aria-hidden />
+            </button>
+          </form>
+          <p className="bg-card px-4 pb-2 text-[11px] leading-snug text-muted-foreground">
+            {PRIVACY_NOTE}{" "}
+            <a
+              href={`#${LGPD_NOTICE_ID}`}
+              onClick={closePanel}
+              className="underline underline-offset-2 hover:text-primary"
+            >
+              Aviso LGPD
+            </a>
+          </p>
         </section>
       )}
     </>

@@ -207,7 +207,7 @@ function HeroSlide({ slide, index, isActive, isFirst }: HeroSlideProps) {
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,oklch(0.2_0.05_255/0.7)_0%,oklch(0.2_0.05_255/0.9)_50%,oklch(0.2_0.05_255/0.96)_100%)] md:bg-[linear-gradient(90deg,oklch(0.2_0.05_255/0.95)_0%,oklch(0.2_0.05_255/0.86)_45%,oklch(0.2_0.05_255/0.35)_100%)]"
       />
 
-      <div className="mx-auto flex min-h-[34rem] w-full max-w-[80rem] flex-col justify-end px-[5vw] pt-24 pb-24 sm:min-h-[36rem] sm:px-8 md:justify-center md:pb-28 lg:min-h-[38rem] xl:px-12">
+      <div className="mx-auto flex min-h-[34rem] w-full max-w-[80rem] flex-col justify-end px-[5vw] pt-24 pb-36 sm:min-h-[36rem] sm:px-8 sm:pb-24 md:justify-center md:pb-28 lg:min-h-[38rem] xl:px-12">
         <div className="max-w-2xl">
           <p className="text-[0.7rem] tracking-[0.24em] text-gold uppercase sm:text-xs">
             {slide.eyebrow}

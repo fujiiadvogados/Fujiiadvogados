@@ -2,6 +2,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import { AREAS } from "@/lib/areas";
+import { LGPD_NOTICE_ID } from "@/lib/chat-assistant";
 import {
   ADDRESS_LINES,
   EMAIL,
@@ -120,13 +121,15 @@ export function SiteFooter() {
             da OAB e com o Provimento nº 205/2021 do Conselho Federal da OAB. O conteúdo publicado
             não constitui consulta ou parecer jurídico; cada caso exige análise individual.
           </p>
-          <p>
+          <p id={LGPD_NOTICE_ID} className="scroll-mt-24">
             <strong className="font-medium text-primary-foreground">Aviso LGPD:</strong> os dados
-            pessoais enviados por WhatsApp, e-mail ou formulário são tratados exclusivamente para
-            contato e eventual prestação de serviços advocatícios, com base no art. 7º da Lei nº
-            13.709/2018 (LGPD), protegidos por sigilo profissional e não compartilhados com
-            terceiros sem autorização ou dever legal. Você pode solicitar acesso, correção ou
-            exclusão dos seus dados pelo e-mail {EMAIL}.
+            pessoais enviados por WhatsApp, redes sociais, chat do site, e-mail ou formulário são
+            tratados exclusivamente para contato e eventual prestação de serviços advocatícios, com
+            base no art. 7º da Lei nº 13.709/2018 (LGPD), protegidos por sigilo profissional e não
+            compartilhados com terceiros sem autorização ou dever legal. O primeiro atendimento
+            nesses canais conta com apoio de sistema automatizado, acompanhado por advogado do
+            escritório. Não envie documentos nem dados sensíveis pelo chat. Você pode solicitar
+            acesso, correção ou exclusão dos seus dados pelo e-mail {EMAIL}.
           </p>
           <nav aria-label="Institucional (rodapé)" className="pt-2">
             <ul className="flex flex-wrap justify-center gap-x-6 text-sm">

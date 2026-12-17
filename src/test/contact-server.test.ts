@@ -135,5 +135,12 @@ describe("formulário de contato (servidor)", () => {
       CONTACT_SMTP_PORT: "587",
     });
     expect(c).toMatchObject({ port: 587, secure: "starttls", from: "site@exemplo.test" });
+    const t = loadConfig({
+      CONTACT_SMTP_HOST: "smtp.exemplo.test",
+      CONTACT_SMTP_USER: "site@exemplo.test",
+      CONTACT_SMTP_PASS: " senha-colada\n",
+      CONTACT_TO_EMAIL: "destino@exemplo.test",
+    });
+    expect(t?.pass).toBe("senha-colada");
   });
 });
