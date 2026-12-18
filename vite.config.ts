@@ -68,7 +68,7 @@ export const CRM_ROUTES = [
 ];
 
 /*
- * Atalho para o webmail da Hostinger: www.fujiiadvogados.com.br/webemail (e /webmail) leva ao login
+ * Atalho para o webmail da Hostinger: www.fujiiadvogados.com.br/webmail leva ao login
  * oficial. A Hostinger informa que o endereço do webmail é fixo e que integrar o webmail ao site
  * (proxy ou iframe) não é suportado por segurança; o caminho suportado é um link. Por isso é um
  * redirecionamento 307 (temporário, sem cache permanente no navegador) e não um rewrite: a senha
@@ -76,7 +76,7 @@ export const CRM_ROUTES = [
  */
 export const WEBMAIL_URL = "https://mail.hostinger.com/auth/login";
 export const WEBMAIL_ROUTES = [
-  { src: "^/(webemail|webmail)/?$", status: 307, headers: { Location: WEBMAIL_URL, "Cache-Control": "no-store" } },
+  { src: "^/webmail/?$", status: 307, headers: { Location: WEBMAIL_URL, "Cache-Control": "no-store" } },
 ];
 
 export default defineConfig({
