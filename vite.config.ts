@@ -67,13 +67,25 @@ export const CRM_ROUTES = [
   { src: "^/crm/(.*)$", dest: `${CRM_ORIGIN}/crm/$1` },
 ];
 
+/*
+ * Atalho para o webmail da Hostinger: www.fujiiadvogados.com.br/webemail (e /webmail) leva ao login
+ * oficial. A Hostinger informa que o endereço do webmail é fixo e que integrar o webmail ao site
+ * (proxy ou iframe) não é suportado por segurança; o caminho suportado é um link. Por isso é um
+ * redirecionamento 307 (temporário, sem cache permanente no navegador) e não um rewrite: a senha
+ * do e-mail é digitada direto na Hostinger e nunca passa pela Vercel nem pelo site.
+ */
+export const WEBMAIL_URL = "https://mail.hostinger.com/auth/login";
+export const WEBMAIL_ROUTES = [
+  { src: "^/(webemail|webmail)/?$", status: 307, headers: { Location: WEBMAIL_URL, "Cache-Control": "no-store" } },
+];
+
 export default defineConfig({
   // Rota da Vercel com "continue": os cabeçalhos entram e o roteamento segue normal
   // (arquivos estáticos e páginas do servidor). routeRules do Nitro não põe "continue".
   // O tipo do pacote da Lovable só lista algumas opções do Nitro; "vercel" é repassada igual.
   nitro: {
     vercel: {
-      config: { routes: [...CRM_ROUTES, { src: "/(.*)", headers: SECURITY_HEADERS, continue: true }] },
+      config: { routes: [...CRM_ROUTES, ...WEBMAIL_ROUTES, { src: "/(.*)", headers: SECURITY_HEADERS, continue: true }] },
     },
   } as Record<string, unknown>,
   tanstackStart: {
