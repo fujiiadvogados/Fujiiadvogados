@@ -1,5 +1,13 @@
-import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Mail, MapPin, MessageCircle, Send, X } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
+import { ArrowRight, Mail, MapPin, MessageCircle, Paperclip, Send, X } from "lucide-react";
 
 import { AREAS } from "@/lib/areas";
 import {
@@ -24,6 +32,7 @@ import {
   whatsappLink,
 } from "@/lib/site";
 import {
+  ATTACH_ACCEPT,
   WebchatError,
   createWebchatClient,
   loadToken,
@@ -79,7 +88,15 @@ const LIVE = {
   unavailable: `No momento, a equipe conversa com você pelo WhatsApp ${PHONE_LABEL}.`,
   failed:
     "Não consegui enviar sua mensagem para a equipe agora. Tente de novo em instantes ou fale pelo WhatsApp.",
+  fileReceived:
+    "Arquivo recebido! Ele fica guardado com a sua conversa e a equipe do escritório analisa por aqui. Se tiver outro documento, pode enviar.",
+  fileFailed:
+    "Não consegui enviar o arquivo agora. Tente de novo em instantes ou envie pelo WhatsApp.",
 };
+
+/** Arquivo do visitante na conversa: ícone de clipe e nome. */
+const fileLabel = (name: string) => `📎 ${name}`;
+const sizeLabel = (bytes: number) => `${Math.floor(bytes / 1048576)} MB`;
 const POLL_OPEN_MS = 5000;
 const POLL_CLOSED_MS = 30000;
 
@@ -115,6 +132,9 @@ export function ChatAssistant() {
   const client = useRef(createWebchatClient()).current;
   // null = ainda não perguntou ao CRM; false = desligado ou fora do ar (o chat segue só com o assistente).
   const [liveEnabled, setLiveEnabled] = useState<boolean | null>(null);
+  // Tamanho máximo de arquivo aceito pelo CRM; null = sem envio de arquivo (o clipe não aparece).
+  const [attachMax, setAttachMax] = useState<number | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const [token, setToken] = useState<string | null>(null);
   const [unread, setUnread] = useState(false);
   const [sending, setSending] = useState(false);
@@ -178,9 +198,10 @@ export function ChatAssistant() {
     const saved = loadToken();
     if (!open && !saved) return;
     let cancelled = false;
-    void client.isEnabled().then((enabled) => {
+    void client.status().then(({ enabled, attachmentsMaxBytes }) => {
       if (cancelled) return;
       setLiveEnabled(enabled);
+      setAttachMax(attachmentsMaxBytes);
       if (enabled && saved) setToken(saved);
     });
     return () => {
@@ -194,7 +215,7 @@ export function ChatAssistant() {
       for (const m of items) {
         lastSeq.current = Math.max(lastSeq.current, m.seq);
         if (m.from === "visitor") {
-          if (includeVisitor) user(m.text);
+          if (includeVisitor) user(m.file ? fileLabel(m.file.name) : m.text);
         } else if (m.from === "assistant") {
           // Respostas da IA já aparecem na hora; só voltam ao retomar a conversa.
           if (includeVisitor) bot(m.text, { ai: true });
@@ -338,6 +359,43 @@ export function ChatAssistant() {
         setToken(null);
       }
       bot(msg, { whatsapp: true });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  /** Envia o arquivo escolhido pelo clipe para a conversa no CRM (a equipe baixa pela central). */
+  const sendFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !attachMax) return;
+    user(fileLabel(file.name));
+    if (file.size > attachMax) {
+      bot(
+        `Esse arquivo é maior que ${sizeLabel(attachMax)}. Envie uma versão menor (ou em partes) ou mande pelo WhatsApp.`,
+        { whatsapp: true },
+      );
+      return;
+    }
+    setSending(true);
+    try {
+      const r = await client.upload({ file, name: file.name, token });
+      for (const m of r.messages) lastSeq.current = Math.max(lastSeq.current, m.seq);
+      if (r.token) {
+        saveToken(r.token);
+        resumed.current = true;
+        setToken(r.token);
+      }
+      // A confirmação é do site; a do CRM (quando a IA dele atende) chega depois e não se repete aqui.
+      bot(LIVE.fileReceived);
+    } catch (err) {
+      if (err instanceof WebchatError && err.status === 401) {
+        saveToken(null);
+        setToken(null);
+      }
+      const known =
+        err instanceof WebchatError && [413, 415, 429].includes(err.status) ? err.message : null;
+      bot(known ?? LIVE.fileFailed, { whatsapp: true });
     } finally {
       setSending(false);
     }
@@ -791,6 +849,29 @@ export function ChatAssistant() {
             onSubmit={onSubmit}
             className="flex items-center gap-2 border-t border-border bg-card px-3 py-3"
           >
+            {liveEnabled === true && attachMax !== null && (
+              <>
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept={ATTACH_ACCEPT}
+                  onChange={(e) => void sendFile(e)}
+                  className="sr-only"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                />
+                <button
+                  type="button"
+                  onClick={() => fileRef.current?.click()}
+                  disabled={sending || thinking}
+                  aria-label="Anexar arquivo (PDF, foto ou Word)"
+                  title={`Anexar arquivo: PDF, foto ou Word, até ${sizeLabel(attachMax)}`}
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-input text-primary transition-colors hover:bg-gold-soft disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                >
+                  <Paperclip className="h-4 w-4" aria-hidden />
+                </button>
+              </>
+            )}
             <label htmlFor={inputId} className="sr-only">
               {placeholder}
             </label>
