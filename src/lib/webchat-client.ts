@@ -13,6 +13,18 @@ export type LiveMessage = {
   from: "visitor" | "team" | "assistant";
   text: string;
   at: string;
+  /** Arquivo enviado pelo visitante (o CRM devolve só nome e tamanho). */
+  file?: { name: string; size: number };
+};
+
+/** Tipos aceitos no envio de arquivo (o CRM confere de novo pelos bytes do arquivo, ADR-0034 do CRM). */
+export const ATTACH_ACCEPT =
+  ".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.docx,application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+export type WebchatStatus = {
+  enabled: boolean;
+  /** Tamanho máximo do arquivo; null = o CRM não aceita arquivo (sem clipe). */
+  attachmentsMaxBytes: number | null;
 };
 
 export class WebchatError extends Error {
@@ -56,19 +68,50 @@ export function createWebchatClient(fetchImpl: FetchLike = fetch, baseUrl = CRM_
     token ? { Authorization: `Bearer ${token}` } : {};
 
   return {
-    /** O CRM está com o chat do site ligado? Qualquer falha conta como desligado. */
-    async isEnabled(): Promise<boolean> {
+    /** O CRM está com o chat do site ligado e aceita arquivos? Qualquer falha conta como desligado. */
+    async status(): Promise<WebchatStatus> {
       try {
-        const r = await call<{ enabled?: boolean }>(
+        const r = await call<{ enabled?: boolean; attachments?: { maxBytes?: unknown } }>(
           "/status",
           { method: "GET" },
           fetchImpl,
           baseUrl,
         );
-        return r.enabled === true;
+        const max = r.attachments?.maxBytes;
+        const enabled = r.enabled === true;
+        return {
+          enabled,
+          attachmentsMaxBytes: enabled && typeof max === "number" && max > 0 ? max : null,
+        };
       } catch {
-        return false;
+        return { enabled: false, attachmentsMaxBytes: null };
       }
+    },
+
+    /** O CRM está com o chat do site ligado? Qualquer falha conta como desligado. */
+    async isEnabled(): Promise<boolean> {
+      return (await this.status()).enabled;
+    },
+
+    /**
+     * Envia um arquivo (PDF, foto ou .docx) para a conversa. Sem token, abre a conversa e devolve o token novo.
+     * O corpo é o próprio arquivo; o nome vai no cabeçalho X-File-Name (codificado).
+     */
+    upload(input: { file: Blob; name: string; token?: string | null }) {
+      return call<{ token?: string; assistant?: "crm"; messages: LiveMessage[] }>(
+        "/attachment",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": input.file.type || "application/octet-stream",
+            "X-File-Name": encodeURIComponent(input.name.slice(0, 150)),
+            ...auth(input.token),
+          },
+          body: input.file,
+        },
+        fetchImpl,
+        baseUrl,
+      );
     },
 
     /** Envia uma mensagem. Sem token, é a primeira e devolve o token novo (sem pergunta de consentimento). */

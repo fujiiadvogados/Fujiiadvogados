@@ -16,6 +16,67 @@ describe("webchat-client", () => {
     expect(await on.isEnabled()).toBe(true);
   });
 
+  it("status informa se o CRM aceita arquivo (clipe) e o tamanho máximo", async () => {
+    const withFiles = createWebchatClient(
+      vi.fn().mockResolvedValue(json(200, { enabled: true, attachments: { maxBytes: 4194304 } })),
+      BASE,
+    );
+    expect(await withFiles.status()).toEqual({ enabled: true, attachmentsMaxBytes: 4194304 });
+    const old = createWebchatClient(vi.fn().mockResolvedValue(json(200, { enabled: true })), BASE);
+    expect(await old.status()).toEqual({ enabled: true, attachmentsMaxBytes: null });
+    const off = createWebchatClient(
+      vi.fn().mockResolvedValue(json(200, { enabled: false, attachments: { maxBytes: 10 } })),
+      BASE,
+    );
+    expect(await off.status()).toEqual({ enabled: false, attachmentsMaxBytes: null });
+  });
+
+  it("arquivo vai no corpo, com o nome codificado no cabeçalho e o token do visitante", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      json(201, {
+        messages: [
+          {
+            seq: 3,
+            from: "visitor",
+            text: "Arquivo: Holerite março.pdf",
+            at: "",
+            file: { name: "Holerite março.pdf", size: 10 },
+          },
+        ],
+      }),
+    );
+    const file = new Blob(["%PDF-1.7"], { type: "application/pdf" });
+    const r = await createWebchatClient(fetchMock, BASE).upload({
+      file,
+      name: "Holerite março.pdf",
+      token: "abc",
+    });
+    expect(r.messages[0]!.file?.name).toBe("Holerite março.pdf");
+    const [url, init] = fetchMock.mock.calls[0]!;
+    expect(url).toBe(`${BASE}/attachment`);
+    expect(init.method).toBe("POST");
+    expect(init.body).toBe(file);
+    expect(init.credentials).toBe("omit");
+    expect(init.headers["Content-Type"]).toBe("application/pdf");
+    expect(init.headers["X-File-Name"]).toBe("Holerite%20mar%C3%A7o.pdf");
+    expect(init.headers.Authorization).toBe("Bearer abc");
+  });
+
+  it("erro de arquivo (tipo ou tamanho) chega com a mensagem do CRM", async () => {
+    const c = createWebchatClient(
+      vi
+        .fn()
+        .mockResolvedValue(
+          json(415, { error: { code: "unsupported_file", message: "Envie PDF, foto ou Word." } }),
+        ),
+      BASE,
+    );
+    await expect(c.upload({ file: new Blob(["x"]), name: "a.exe" })).rejects.toMatchObject({
+      status: 415,
+      message: "Envie PDF, foto ou Word.",
+    });
+  });
+
   it("primeira mensagem vai sem token, com consentimento, e não envia cookies", async () => {
     const fetchMock = vi.fn().mockResolvedValue(json(201, { token: "t".repeat(43), messages: [] }));
     const r = await createWebchatClient(fetchMock, BASE).send({
