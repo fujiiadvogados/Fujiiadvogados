@@ -1,1 +1,0 @@
-import{Et as e,St as t,Tt as n}from"./index-Cckn5eDt.js";var r=e(n(),1);t();function i({articles:e}){let[t,n]=(0,r.useState)(``),[i,a]=(0,r.useState)(),[o,s]=(0,r.useState)(!1),[c,l]=(0,r.useState)(``);return null}export{i as t};

@@ -1,1 +1,0 @@
-import{Ct as e,Et as t,Tt as n,xt as r}from"./index-Cckn5eDt.js";var i=t(n(),1);function a(t){let n=r();return i.useCallback(async(...r)=>{try{let n=await t(...r);if(e(n))throw n;return n}catch(t){if(e(t))return t.options._fromLocation=n.stores.location.get(),n.navigate(n.resolveRedirect(t).options);throw t}},[n,t])}export{a as t};

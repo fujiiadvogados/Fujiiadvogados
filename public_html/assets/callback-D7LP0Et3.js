@@ -1,1 +1,0 @@
-import{Et as e,St as t,Tt as n,ft as r,vt as i}from"./index-Cckn5eDt.js";var a=e(n()),o=t();function s(){let e=i();return(0,a.useEffect)(()=>{let t=!0;return r.auth.getUser().then(({data:n})=>{t&&e({to:n.user?`/blog/admin`:`/blog/auth`,replace:!0})}),()=>{t=!1}},[e]),(0,o.jsx)(`p`,{className:`p-8`,children:`Confirmando acesso…`})}export{s as component};
