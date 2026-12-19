@@ -7,7 +7,16 @@ import {
   type ChangeEvent,
   type FormEvent,
 } from "react";
-import { ArrowRight, Mail, MapPin, MessageCircle, Paperclip, Send, X } from "lucide-react";
+import {
+  ArrowRight,
+  Download,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Paperclip,
+  Send,
+  X,
+} from "lucide-react";
 
 import { AREAS } from "@/lib/areas";
 import {
@@ -65,6 +74,8 @@ type Message =
       teamAsk?: string;
       /** Resposta gerada pela IA (identificada para o visitante). */
       ai?: boolean;
+      /** Arquivo enviado pela equipe: botão para baixar (ADR-0036 do CRM). */
+      file?: { id: string; name: string; size: number };
     };
 
 type Step =
@@ -221,7 +232,14 @@ export function ChatAssistant() {
           if (includeVisitor) bot(m.text, { ai: true });
         } else {
           gotReply = true;
-          bot(m.text, { team: true });
+          if (m.file?.id) {
+            bot(`A equipe enviou um arquivo: ${m.file.name}`, {
+              team: true,
+              file: { id: m.file.id, name: m.file.name, size: m.file.size },
+            });
+          } else {
+            bot(m.text, { team: true });
+          }
         }
       }
       return gotReply;
@@ -365,6 +383,24 @@ export function ChatAssistant() {
   };
 
   /** Envia o arquivo escolhido pelo clipe para a conversa no CRM (a equipe baixa pela central). */
+  // Baixa o arquivo enviado pela equipe com o token da conversa (não há link público para ele).
+  const downloadFile = async (file: { id: string; name: string }) => {
+    if (!token) return;
+    try {
+      const blob = await client.download(token, file.id);
+      const url = URL.createObjectURL(blob);
+      const a = Object.assign(document.createElement("a"), { href: url, download: file.name });
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      bot("Não foi possível baixar o arquivo agora. Tente de novo ou peça pelo WhatsApp.", {
+        whatsapp: true,
+      });
+    }
+  };
+
   const sendFile = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -695,6 +731,16 @@ export function ChatAssistant() {
                   >
                     {m.text}
                   </p>
+                  {m.file && (
+                    <button
+                      type="button"
+                      className={chipClass}
+                      onClick={() => void downloadFile(m.file!)}
+                    >
+                      <Download className="mr-1.5 h-4 w-4 text-gold-ink" aria-hidden />
+                      Baixar {m.file.name}
+                    </button>
+                  )}
                   {m.whatsapp && (
                     <a href={WHATSAPP_LINK} {...EXTERNAL_LINK} className={chipClass}>
                       <WhatsappIcon className="mr-1.5 h-4 w-4 text-whatsapp-strong" />

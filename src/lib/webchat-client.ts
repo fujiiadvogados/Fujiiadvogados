@@ -13,8 +13,11 @@ export type LiveMessage = {
   from: "visitor" | "team" | "assistant";
   text: string;
   at: string;
-  /** Arquivo enviado pelo visitante (o CRM devolve só nome e tamanho). */
-  file?: { name: string; size: number };
+  /**
+   * Arquivo da mensagem. Do visitante: só nome e tamanho. Da equipe (ADR-0036 do CRM): vem com `id`, para baixar
+   * com o token da conversa.
+   */
+  file?: { id?: string; name: string; size: number };
 };
 
 /** Tipos aceitos no envio de arquivo (o CRM confere de novo pelos bytes do arquivo, ADR-0034 do CRM). */
@@ -128,6 +131,24 @@ export function createWebchatClient(fetchImpl: FetchLike = fetch, baseUrl = CRM_
         fetchImpl,
         baseUrl,
       );
+    },
+
+    /** Baixa um arquivo que a equipe enviou nesta conversa (só com o token dela). */
+    async download(token: string, id: string): Promise<Blob> {
+      let res: Response;
+      try {
+        res = await fetchImpl(`${baseUrl}/attachments/${encodeURIComponent(id)}`, {
+          method: "GET",
+          headers: auth(token),
+          credentials: "omit",
+          mode: "cors",
+        });
+      } catch {
+        throw new WebchatError(0, "network", "Não foi possível conectar à central de atendimento.");
+      }
+      if (!res.ok)
+        throw new WebchatError(res.status, "download_failed", "Não foi possível baixar o arquivo.");
+      return res.blob();
     },
 
     /** Mensagens depois de `after` (seq da última recebida). */

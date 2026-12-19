@@ -77,6 +77,24 @@ describe("webchat-client", () => {
     });
   });
 
+  it("baixa o arquivo enviado pela equipe com o token da conversa, sem cookies", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("%PDF-1.7", { status: 200 }));
+    const blob = await createWebchatClient(fetchMock, BASE).download(
+      "abc",
+      "0b7c4f3e-1111-4222-8333-444455556666",
+    );
+    expect(await blob.text()).toBe("%PDF-1.7");
+    const [url, init] = fetchMock.mock.calls[0]!;
+    expect(url).toBe(`${BASE}/attachments/0b7c4f3e-1111-4222-8333-444455556666`);
+    expect(init.headers.Authorization).toBe("Bearer abc");
+    expect(init.credentials).toBe("omit");
+    const denied = createWebchatClient(
+      vi.fn().mockResolvedValue(new Response("", { status: 404 })),
+      BASE,
+    );
+    await expect(denied.download("abc", "x")).rejects.toMatchObject({ status: 404 });
+  });
+
   it("primeira mensagem vai sem token, com consentimento, e não envia cookies", async () => {
     const fetchMock = vi.fn().mockResolvedValue(json(201, { token: "t".repeat(43), messages: [] }));
     const r = await createWebchatClient(fetchMock, BASE).send({
