@@ -36,7 +36,16 @@ const MAPS_POINT = `${OFFICE_COORDS.lat},${OFFICE_COORDS.lng}`;
 export const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${MAPS_POINT}`;
 /** "Como chegar" (rota a partir da localização do visitante) */
 export const MAPS_DIRECTIONS_LINK = `https://www.google.com/maps/dir/?api=1&destination=${MAPS_POINT}`;
-export const MAPS_EMBED_URL = `https://www.google.com/maps?q=${MAPS_POINT}&z=17&output=embed`;
+/*
+ * Mapa da página, só com a vista centrada no escritório (sem "q=").
+ * Com "q=<coordenadas>" o Google trata o ponto como um lugar cadastrado, tenta abrir a ficha
+ * dele e, como a ficha não existe, mostra "Place info couldn't load" por cima do mapa.
+ * O pino é desenhado pelo site, no centro (ver location-map.tsx).
+ */
+export const MAPS_EMBED_URL =
+  "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1900" +
+  `!2d${OFFICE_COORDS.lng}!3d${OFFICE_COORDS.lat}` +
+  "!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr";
 
 /** Link wa.me com mensagem inicial (texto codificado para URL). */
 export const whatsappLink = (text: string) =>

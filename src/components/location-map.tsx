@@ -62,16 +62,37 @@ export function LocationMap() {
           </div>
         </div>
 
-        <div className="min-w-0 overflow-hidden rounded-3xl border border-border">
+        <div className="relative min-w-0 overflow-hidden rounded-3xl border border-border">
           <iframe
             title={`Mapa do escritório: ${ADDRESS_LINES.join(", ")}`}
             src={MAPS_EMBED_URL}
             loading="lazy"
-            allow="fullscreen"
-            allowFullScreen
+            tabIndex={-1}
             referrerPolicy="no-referrer-when-downgrade"
             className="h-[20rem] w-full border-0 sm:h-[24rem] lg:h-full lg:min-h-[22rem]"
           />
+          {/* O pino fica no centro, que é o ponto do escritório; por isso o mapa não é arrastável:
+              o clique abre o Google Maps. A faixa de baixo fica livre para os créditos do Google.
+              Fora da navegação por teclado porque repete o botão "Ver no mapa". */}
+          <a
+            href={MAPS_LINK}
+            {...EXTERNAL_LINK}
+            tabIndex={-1}
+            aria-hidden="true"
+            title="Abrir no Google Maps"
+            className="absolute inset-x-0 top-0 bottom-4"
+          />
+          <svg
+            viewBox="0 0 24 32"
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 h-11 w-[2.0625rem] -translate-x-1/2 -translate-y-full drop-shadow-md"
+          >
+            <path
+              d="M12 0C5.4 0 0 5.3 0 11.9 0 20.4 12 32 12 32s12-11.6 12-20.1C24 5.3 18.6 0 12 0Z"
+              className="fill-primary"
+            />
+            <circle cx="12" cy="12" r="4.5" className="fill-gold" />
+          </svg>
         </div>
       </div>
     </section>
