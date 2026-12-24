@@ -2,11 +2,13 @@ import practiceAreas from "../../packages/shared/practice-areas.json";
 
 import imgPrevidenciario from "@/assets/area-previdenciario.jpg";
 import imgTributario from "@/assets/area-tributario.jpg";
-import imgCivil from "@/assets/area-execucoes.jpg";
-import imgAgronegocio from "@/assets/area-agronegocio.jpg";
-import imgConsumidor from "@/assets/area-consumidor.jpg";
-import imgTrabalhista from "@/assets/area-trabalhista.jpg";
+import imgExecucoes from "@/assets/area-execucoes.jpg";
+import imgAgrario from "@/assets/area-agronegocio.jpg";
+import imgAgronegocio from "@/assets/area-credito-rural.jpg";
+import imgBancario from "@/assets/area-consumidor.jpg";
+import imgAereo from "@/assets/area-aereo.jpg";
 import imgSaude from "@/assets/area-medico.jpg";
+import imgConsumidor from "@/assets/area-concessionarias.jpg";
 
 export type Faq = { q: string; a: string };
 
@@ -41,12 +43,14 @@ type RawArea = {
 
 const IMAGES: Record<string, string> = {
   tributario: imgTributario,
+  "execucoes-fiscais": imgExecucoes,
+  agrario: imgAgrario,
   agronegocio: imgAgronegocio,
-  civil: imgCivil,
-  consumidor: imgConsumidor,
+  bancario: imgBancario,
   previdenciario: imgPrevidenciario,
-  trabalhista: imgTrabalhista,
+  aereo: imgAereo,
   saude: imgSaude,
+  consumidor: imgConsumidor,
 };
 
 export const AREAS: Area[] = (practiceAreas as RawArea[]).map((area) => ({

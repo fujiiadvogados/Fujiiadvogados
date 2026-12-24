@@ -1,36 +1,20 @@
 export type Area = { slug: string; name: string; short: string; description: string };
 
+/** Áreas definitivas do blog e do site (decisão do Dr. Domingos em 2026-12-23), nesta ordem. */
 export const areas: Area[] = [
   {
-    slug: "civil",
-    name: "Direito Civil",
-    short: "Civil",
-    description: "Contratos, responsabilidade civil, obrigações, posse e propriedade.",
-  },
-  {
-    slug: "trabalhista",
-    name: "Direito do Trabalho",
-    short: "Trabalho",
-    description: "Relações de emprego, verbas rescisórias, terceirização e reforma trabalhista.",
-  },
-  {
-    slug: "previdenciario",
-    name: "Direito Previdenciário",
-    short: "Previdência",
-    description: "Aposentadorias, benefícios por incapacidade, BPC/LOAS e revisões.",
-  },
-  {
-    slug: "consumidor",
-    name: "Direito do Consumidor",
-    short: "Consumidor",
-    description:
-      "Relações de consumo, contratos bancários, cobranças indevidas e vícios de produto.",
-  },
-  {
     slug: "tributario",
-    name: "Direito Tributário",
+    name: "Direito Tributário e Processo Tributário",
     short: "Tributário",
-    description: "Tributos, execução fiscal, recuperação de créditos e planejamento.",
+    description:
+      "Tributos, planejamento, autuações, processo administrativo fiscal e recuperação de créditos.",
+  },
+  {
+    slug: "execucoes-fiscais",
+    name: "Execuções Fiscais",
+    short: "Execuções Fiscais",
+    description:
+      "Dívida ativa, embargos, exceção de pré-executividade, penhoras e redirecionamento.",
   },
   {
     slug: "agrario",
@@ -47,11 +31,56 @@ export const areas: Area[] = [
       "CPR, crédito rural, contratos do agro, recuperação judicial do produtor e cadeias produtivas.",
   },
   {
+    slug: "bancario",
+    name: "Direito Bancário",
+    short: "Bancário",
+    description:
+      "Contratos bancários, juros, consignados, cartão de crédito, superendividamento e fraudes.",
+  },
+  {
+    slug: "previdenciario",
+    name: "Direito Previdenciário",
+    short: "Previdência",
+    description: "Aposentadorias, benefícios por incapacidade, BPC/LOAS e revisões.",
+  },
+  {
+    slug: "aereo",
+    name: "Direito Aéreo",
+    short: "Aéreo",
+    description: "Atrasos e cancelamentos de voos, overbooking, bagagens e reembolsos.",
+  },
+  {
     slug: "saude",
-    name: "Direito Médico e da Saúde",
+    name: "Direito da Saúde",
     short: "Saúde",
     description:
       "Planos de saúde, rol da ANS, acesso a tratamentos, responsabilidade civil e ética profissional.",
+  },
+  {
+    slug: "consumidor",
+    name: "Direito do Consumidor",
+    short: "Consumidor",
+    description:
+      "Relações de consumo, cobranças indevidas, compras pela internet e vícios de produto.",
+  },
+];
+
+/**
+ * Áreas que saíram da lista (Civil e Trabalho). Não aparecem em menus, filtros nem listas;
+ * ficam aqui só para que os links antigos das análises dessas áreas continuem abrindo.
+ */
+export const retiredAreas: Area[] = [
+  {
+    slug: "civil",
+    name: "Direito Civil",
+    short: "Civil",
+    description: "Contratos, responsabilidade civil, obrigações, posse e propriedade.",
+  },
+  {
+    slug: "trabalhista",
+    name: "Direito do Trabalho",
+    short: "Trabalho",
+    description: "Relações de emprego, verbas rescisórias, terceirização e reforma trabalhista.",
   },
 ];
 
@@ -221,7 +250,6 @@ export const articles: Article[] = [
   {
     status: "publicado",
     slug: "prescricao-responsabilidade-contratual-extracontratual",
-    topics: ["contratos-e-responsabilidade"],
     officialSources: [
       {
         label: "STJ · Prazo na responsabilidade contratual",
@@ -396,7 +424,6 @@ export const articles: Article[] = [
   {
     status: "publicado",
     slug: "terceirizacao-sumula-331-tst",
-    topics: ["terceirizacao"],
     officialSources: [
       {
         label: "STF · Tema 1.118",
@@ -462,7 +489,7 @@ export const articles: Article[] = [
         url: "https://www.stj.jus.br/websecstj/cgi/revista/REJ.cgi/ITA?CodOrgaoJgdr=&SeqCgrmaSessao=&dt=20230209&formato=HTML&nreg=202202262325&salvar=false&seq=2254813&tipo=0",
       },
     ],
-    area: "consumidor",
+    area: "bancario",
     title: "O CDC nos contratos bancários: alcance e limites da Súmula 297 do STJ",
     excerpt:
       "Bancos estão sujeitos ao Código de Defesa do Consumidor — mas isso não significa revisão automática de juros.",
@@ -570,7 +597,10 @@ export const draftArticles = [...articles].sort((a, b) => b.date.localeCompare(a
 export const sortedArticles = [...articles].sort((a, b) => b.date.localeCompare(a.date));
 export const lastUpdate = sortedArticles[0]?.date ?? "2026-11-06";
 
-export const getArea = (slug: string) => areas.find((a) => a.slug === slug);
+export const getArea = (slug: string) =>
+  areas.find((a) => a.slug === slug) ?? retiredAreas.find((a) => a.slug === slug);
+/** A área está na lista atual (não é uma das que saíram). */
+export const isActiveArea = (slug: string) => areas.some((a) => a.slug === slug);
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
 export const formatDate = (d: string) =>
   new Date(d + "T12:00:00").toLocaleDateString("pt-BR", {
@@ -619,11 +649,17 @@ export function showDrafts(): boolean {
   return process.env["NODE_ENV"] !== "production";
 }
 
+/**
+ * Análises no ar. Por padrão só as das áreas atuais; com includeRetired, também as das
+ * áreas que saíram (para o link direto do artigo continuar abrindo).
+ */
 export function visibleArticles(
   includeDrafts: boolean,
   today: string = todayInCuiaba(),
+  includeRetired = false,
 ): Article[] {
   return articles
+    .filter((a) => includeRetired || isActiveArea(a.area))
     .filter((a) => includeDrafts || isLive(a, today))
     .sort((a, b) => b.date.localeCompare(a.date));
 }

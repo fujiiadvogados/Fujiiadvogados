@@ -11,7 +11,7 @@ export const Route=createFileRoute('/blog/biblioteca')({
   loader:()=>publicArticles(),
   head:()=>({meta:[
     {title:'Biblioteca do Blog Fujii — Áreas, subáreas e pesquisa jurídica'},
-    {name:'description',content:'Pesquise análises aprovadas, fundamentos legais, jurisprudência e súmulas nas oito áreas do Blog Fujii. Informação jurídica para cidadãos e empresas.'},
+    {name:'description',content:'Pesquise análises aprovadas, fundamentos legais, jurisprudência e súmulas nas nove áreas do Blog Fujii. Informação jurídica para cidadãos e empresas.'},
     {property:'og:title',content:'Biblioteca do Blog Fujii — Pesquisa jurídica'},
     {property:'og:description',content:'Áreas, subáreas, jurisprudência e análises aprovadas para cidadãos e empresas.'},
     {property:'og:type',content:'website'},{name:'twitter:card',content:'summary'},

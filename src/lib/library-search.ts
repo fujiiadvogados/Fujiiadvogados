@@ -18,9 +18,28 @@ export const topics: Topic[] = [
   },
   {
     slug: "execucao-fiscal",
-    area: "tributario",
+    area: "execucoes-fiscais",
     name: "Execução fiscal e dívida ativa",
-    terms: ["execução fiscal", "dívida ativa", "penhora", "certidão negativa"],
+    terms: ["execução fiscal", "dívida ativa", "cda", "certidão negativa", "pgfn"],
+  },
+  {
+    slug: "defesas-na-execucao-fiscal",
+    area: "execucoes-fiscais",
+    name: "Embargos, exceção e penhoras",
+    terms: [
+      "embargos à execução",
+      "exceção de pré-executividade",
+      "penhora",
+      "bloqueio",
+      "redirecionamento",
+      "prescrição intercorrente",
+    ],
+  },
+  {
+    slug: "parcelamento-e-transacao",
+    area: "execucoes-fiscais",
+    name: "Parcelamento e transação da dívida",
+    terms: ["parcelamento", "transação tributária", "regularize", "refis"],
   },
   {
     slug: "planejamento-e-defesa-fiscal",
@@ -31,7 +50,7 @@ export const topics: Topic[] = [
       "autuação",
       "auto de infração",
       "carf",
-      "transação tributária",
+      "processo administrativo fiscal",
     ],
   },
   {
@@ -99,74 +118,55 @@ export const topics: Topic[] = [
   },
 
   {
-    slug: "terceirizacao",
-    area: "trabalhista",
-    name: "Terceirização e responsabilidade",
-    terms: ["terceirização", "subsidiária", "tomador"],
-  },
-  {
-    slug: "emprego-e-rescisao",
-    area: "trabalhista",
-    name: "Emprego e verbas rescisórias",
-    terms: ["rescisão", "verbas rescisórias", "vínculo de emprego", "fgts", "aviso prévio"],
-  },
-  {
-    slug: "jornada-e-horas-extras",
-    area: "trabalhista",
-    name: "Jornada e horas extras",
-    terms: ["jornada", "horas extras", "banco de horas", "intervalo"],
-  },
-  {
-    slug: "acidente-e-assedio",
-    area: "trabalhista",
-    name: "Acidente de trabalho e assédio",
-    terms: ["acidente de trabalho", "doença ocupacional", "assédio", "discriminação"],
-  },
-
-  {
-    slug: "contratos-e-responsabilidade",
-    area: "civil",
-    name: "Contratos e responsabilidade civil",
-    terms: [
-      "contrato",
-      "contratual",
-      "responsabilidade civil",
-      "indenização",
-      "dano moral",
-      "prescrição",
-    ],
-  },
-  {
-    slug: "posse-e-propriedade",
-    area: "civil",
-    name: "Posse, propriedade e imóveis",
-    terms: ["posse", "usucapião", "propriedade", "imóvel", "condomínio", "locação"],
-  },
-  {
-    slug: "cobrancas-e-execucoes",
-    area: "civil",
-    name: "Cobranças e execuções",
-    terms: ["cobrança", "execução", "título executivo", "penhora", "monitória"],
-  },
-
-  {
     slug: "contratos-bancarios",
-    area: "consumidor",
-    name: "Contratos bancários",
+    area: "bancario",
+    name: "Contratos bancários e juros",
     terms: [
       "bancário",
       "banco",
       "instituições financeiras",
       "juros",
       "financiamento",
-      "superendividamento",
+      "revisão de contrato",
     ],
   },
   {
+    slug: "cartao-e-consignado",
+    area: "bancario",
+    name: "Cartão de crédito, consignado e superendividamento",
+    terms: ["cartão de crédito", "consignado", "rmc", "superendividamento", "tarifa"],
+  },
+  {
+    slug: "golpes-e-fraudes",
+    area: "bancario",
+    name: "Golpes, fraudes e Pix",
+    terms: ["golpe", "fraude", "pix", "transação não reconhecida", "conta invadida"],
+  },
+
+  {
+    slug: "atrasos-e-cancelamentos",
+    area: "aereo",
+    name: "Atrasos, cancelamentos e overbooking",
+    terms: ["voo", "atraso", "cancelamento", "overbooking", "preterição", "companhia aérea"],
+  },
+  {
+    slug: "bagagem-e-reembolso",
+    area: "aereo",
+    name: "Bagagem, reembolso e assistência",
+    terms: ["bagagem", "extravio", "reembolso", "remarcação", "assistência material"],
+  },
+
+  {
     slug: "produtos-e-servicos",
     area: "consumidor",
-    name: "Produtos e serviços",
-    terms: ["produto", "serviço", "vício", "defeito", "garantia", "voo", "telefonia"],
+    name: "Produtos, serviços e garantia",
+    terms: ["produto", "serviço", "vício", "defeito", "garantia", "telefonia"],
+  },
+  {
+    slug: "compras-pela-internet",
+    area: "consumidor",
+    name: "Compras pela internet",
+    terms: ["compra online", "comércio eletrônico", "arrependimento", "entrega", "marketplace"],
   },
   {
     slug: "cobranca-e-negativacao",

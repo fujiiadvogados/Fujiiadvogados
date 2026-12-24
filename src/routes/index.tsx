@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Advocacia e consultoria jurídica em direito tributário, agrário e do agronegócio, previdenciário, civil, do consumidor, do trabalho e médico e da saúde. Atendimento presencial e remoto.",
+          "Advocacia e consultoria jurídica em direito tributário e processo tributário, execuções fiscais, agrário, agronegócio, bancário, previdenciário, aéreo, saúde e consumidor. Atendimento presencial e remoto.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Assessoria jurídica estratégica em tributário, agrário e do agronegócio, previdenciário, civil, do consumidor, do trabalho e médico e da saúde.",
+          "Assessoria jurídica estratégica em tributário e processo tributário, execuções fiscais, agrário, agronegócio, bancário, previdenciário, aéreo, saúde e consumidor.",
       },
       { property: "og:url", content: `${SITE_URL}/` },
     ],
@@ -122,7 +122,7 @@ function Index() {
               Onde podemos ajudar você
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-              Sete áreas de atuação. Escolha a que corresponde à sua demanda para conhecer as
+              Nove áreas de atuação. Escolha a que corresponde à sua demanda para conhecer as
               subáreas e a forma de atuação do escritório.
             </p>
             <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">

@@ -36,7 +36,9 @@ describe("chat-autoreply", () => {
   });
 
   it("reconhece áreas pelo assunto sem dar orientação jurídica", () => {
-    expect(detectArea("fui demitido sem receber o FGTS", AREAS)?.slug).toBe("trabalhista");
+    expect(detectArea("meu voo foi cancelado e perdi a bagagem", AREAS)?.slug).toBe("aereo");
+    expect(detectArea("caí num golpe do pix", AREAS)?.slug).toBe("bancario");
+    expect(detectArea("recebi uma execução fiscal da PGFN", AREAS)?.slug).toBe("execucoes-fiscais");
     expect(detectArea("o plano de saúde negou minha cirurgia", AREAS)?.slug).toBe("saude");
     const r = ask("O plano de saúde negou minha cirurgia, o que faço?");
     expect(r).toMatchObject({ kind: "answer", areaSlug: "saude" });

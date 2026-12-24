@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 
 import { SiteHeader } from "@/components/site-header";
@@ -11,6 +11,8 @@ import { SITE_URL, areaLink } from "@/lib/site";
 
 export const Route = createFileRoute("/areas/$slug")({
   loader: ({ params }) => {
+    // Áreas que saíram da lista (2026-12-23): links antigos vão para a lista de áreas.
+    if (params.slug === "civil" || params.slug === "trabalhista") throw redirect({ to: "/areas" });
     const area = getArea(params.slug);
     if (!area) throw notFound();
     return { slug: area.slug };

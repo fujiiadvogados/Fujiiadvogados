@@ -204,7 +204,7 @@ export function RadarPanel() {
       </h2>
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
         STJ, Câmara dos Deputados, Senado e Agência Brasil. Atualizado automaticamente a cada 30
-        minutos nas oito áreas; cada item abre a publicação original.
+        minutos nas nove áreas; cada item abre a publicação original.
         {data?.checkedAt && <> Última verificação: {formatCheckedAt(data.checkedAt)}.</>}
       </p>
       <div
@@ -320,7 +320,7 @@ export function AreaLatest({ area }: { area: string | string[] }) {
   );
 }
 
-/** Áreas do blog/radar correspondentes a uma área do site institucional. */
+/** Áreas do blog/radar de uma área do site (desde 2026-12-23 os dois usam os mesmos slugs). */
 export function radarAreasForSite(slug: string): string[] {
-  return slug === "agronegocio" ? ["agrario", "agronegocio"] : [slug];
+  return [slug];
 }

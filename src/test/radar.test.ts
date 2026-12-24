@@ -15,16 +15,17 @@ describe("Radar oficial", () => {
     expect(classifyAreas("ANS amplia cobertura de planos de saúde")).toContain("saude");
     expect(classifyAreas("STJ decide sobre ICMS na base do PIS/Cofins")).toContain("tributario");
     expect(classifyAreas("INSS muda regras de aposentadoria")).toContain("previdenciario");
-    expect(classifyAreas("TST julga horas extras de empregado")).toContain("trabalhista");
+    expect(classifyAreas("PGFN abre transação para dívida ativa")).toContain("execucoes-fiscais");
+    expect(classifyAreas("Banco Central limita juros do rotativo do cartão de crédito")).toContain(
+      "bancario",
+    );
+    expect(classifyAreas("Anac muda regras de bagagem em voos nacionais")).toContain("aereo");
     expect(classifyAreas("Plano Safra amplia crédito rural para produtor rural")).toContain(
       "agronegocio",
     );
     expect(classifyAreas("Incra conclui regularização fundiária")).toContain("agrario");
     expect(classifyAreas("Procon multa banco por cobrança indevida ao consumidor")).toContain(
       "consumidor",
-    );
-    expect(classifyAreas("STJ fixa prazo de prescrição em responsabilidade civil")).toContain(
-      "civil",
     );
   });
   it("requires whole words for short terms", () => {
@@ -49,7 +50,7 @@ describe("Radar oficial", () => {
   });
   it("parses Atom feeds", () => {
     const xml = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Tese sobre execução fiscal</title><link rel="alternate" href="https://noticias.stf.jus.br/a"/><updated>2026-12-10T00:00:00Z</updated></entry></feed>`;
-    expect(parseFeed(xml, "STF")[0]?.areas).toContain("tributario");
+    expect(parseFeed(xml, "STF")[0]?.areas).toContain("execucoes-fiscais");
   });
   it("filters and searches by area", () => {
     const items: RadarItem[] = [
@@ -73,7 +74,8 @@ describe("Radar oficial", () => {
     expect(searchRadar(items, searchWords("plano de saude"))).toHaveLength(1);
   });
   it("ignores loose mentions in the summary and ambiguous words", () => {
-    expect(classifyAreas("Governo confirma atrações para a posse de Lula")).not.toContain("civil");
+    expect(classifyAreas("Governo confirma atrações para a posse de Lula")).toEqual([]);
+    expect(classifyAreas("Banco de dados do governo sai do ar")).not.toContain("bancario");
     expect(
       classifyAreas("Mega-Sena sorteia prêmio", "aposta pode ser feita na zona rural"),
     ).toEqual([]);

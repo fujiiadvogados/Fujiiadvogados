@@ -122,7 +122,7 @@ describe("chat-ai", () => {
   it("texto-base traz os dados do escritório e as áreas", () => {
     const p = buildSystemPrompt();
     expect(p).toContain("+55 (65) 99234-8575");
-    expect(p).toContain("Direito Médico e da Saúde");
+    expect(p).toContain("Direito da Saúde");
     expect(p).toContain("OAB/MT");
   });
 });

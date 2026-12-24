@@ -13,7 +13,7 @@ export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
       { title: "Biblioteca Jurídica Fujii — Análises, jurisprudência e teses" },
-      { name: "description", content: "Análises jurídicas aprofundadas da Fujii Advocacia: fundamentação legal, jurisprudência, controvérsias e consequências práticas em oito áreas do Direito." },
+      { name: "description", content: "Análises jurídicas aprofundadas da Fujii Advocacia: fundamentação legal, jurisprudência, controvérsias e consequências práticas em nove áreas do Direito." },
       { property: "og:title", content: "Biblioteca Jurídica Fujii" },
       { property: "og:description", content: "Análises jurídicas aprofundadas, jurisprudência, súmulas e teses 2026/2027." },
       { property: "og:type", content: "website" },
@@ -55,7 +55,7 @@ function Index() {
 
       <RadarPanel />
       <div className="mt-16" />
-      {!articles.length && <p className="max-w-6xl mx-auto px-5 pb-8 text-muted-foreground">As análises das oito áreas estão em revisão editorial antes da publicação.</p>}
+      {!articles.length && <p className="max-w-6xl mx-auto px-5 pb-8 text-muted-foreground">As análises das nove áreas estão em revisão editorial antes da publicação.</p>}
       <section className="mx-auto grid max-w-6xl items-start gap-8 px-5 md:grid-cols-[1.6fr_1fr]">
         {featured && <ArticleCard article={featured} large />}
         <div className="space-y-6">
