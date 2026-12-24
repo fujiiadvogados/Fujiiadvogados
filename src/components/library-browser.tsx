@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ArrowUpRight, Gavel, Scale, Search, X } from "lucide-react";
 
-import { areas, type Article } from "@/lib/content";
+import { areas, retiredAreas, type Article } from "@/lib/content";
 import {
   getTopic,
   searchLaws,
@@ -75,7 +75,7 @@ export function LibraryBrowser({
     const { list, stj } = latest();
     return { radarHits: list.slice(0, 6), radarIsLatest: true, radarIsStj: stj };
   }, [radar.data, words, selectedArea, selectedTopic, kind]);
-  const areaName = areas.find((a) => a.slug === selectedArea)?.name;
+  const areaName = [...areas, ...retiredAreas].find((a) => a.slug === selectedArea)?.name;
   const laws = useMemo(
     () => searchLaws(words, selectedArea || undefined).slice(0, 6),
     [words, selectedArea],
@@ -133,6 +133,13 @@ export function LibraryBrowser({
                   {a.name}
                 </option>
               ))}
+              <optgroup label="Outros temas do blog">
+                {retiredAreas.map((a) => (
+                  <option key={a.slug} value={a.slug}>
+                    {a.name}
+                  </option>
+                ))}
+              </optgroup>
             </select>
           </label>
           <label className="text-sm">

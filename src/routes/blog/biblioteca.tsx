@@ -4,11 +4,11 @@ import { LibraryBrowser } from '@/components/library-browser';
 import { LegalConsultation } from '@/components/legal-consultation';
 import { areas } from '@/lib/content';
 import { topics } from '@/lib/library-search';
-import { publicArticles } from '@/lib/editorial.functions';
+import { publicArticlesWithRetired } from '@/lib/editorial.functions';
 
 export const Route=createFileRoute('/blog/biblioteca')({
   validateSearch:(search:Record<string,unknown>):{q?:string}=>{const q=search['q'];return typeof q==='string'&&q.trim()?{q:q.slice(0,200)}:{};},
-  loader:()=>publicArticles(),
+  loader:()=>publicArticlesWithRetired(),
   head:()=>({meta:[
     {title:'Biblioteca do Blog Fujii — Áreas, subáreas e pesquisa jurídica'},
     {name:'description',content:'Pesquise análises aprovadas, fundamentos legais, jurisprudência e súmulas nas nove áreas do Blog Fujii. Informação jurídica para cidadãos e empresas.'},

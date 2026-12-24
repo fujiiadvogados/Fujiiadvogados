@@ -6,10 +6,10 @@ import { Search } from "lucide-react";
 import { areaIcon } from "@/lib/area-icons";
 import { areas, formatDate, getArea } from "@/lib/content";
 
-import { publicArticles } from "@/lib/editorial.functions";
+import { publicArticlesWithRetired } from "@/lib/editorial.functions";
 
 export const Route = createFileRoute("/blog/")({
-  loader: () => publicArticles(),
+  loader: () => publicArticlesWithRetired(),
   head: () => ({
     meta: [
       { title: "Biblioteca Jurídica Fujii — Análises, jurisprudência e teses" },

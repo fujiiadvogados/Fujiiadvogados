@@ -1,6 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Page } from "@/components/blog-shell";
-import { formatDate, getArea, lastRevisionDate, visibleRevisions } from "@/lib/content";
+import {
+  formatDate,
+  getArea,
+  isActiveArea,
+  lastRevisionDate,
+  visibleRevisions,
+} from "@/lib/content";
 
 import { publicArticlesWithRetired } from "@/lib/editorial.functions";
 
@@ -42,9 +48,15 @@ function ArticlePage() {
   return (
     <Page>
       <article className="mx-auto max-w-3xl px-5 pt-14">
-        <Link to="/blog/area/$slug" params={{ slug: area.slug }} className="eyebrow">
-          {area.name} · {article.type}
-        </Link>
+        {isActiveArea(area.slug) ? (
+          <Link to="/blog/area/$slug" params={{ slug: area.slug }} className="eyebrow">
+            {area.name} · {article.type}
+          </Link>
+        ) : (
+          <Link to="/blog/biblioteca" className="eyebrow">
+            {area.name} · {article.type}
+          </Link>
+        )}
         <h1 className="mt-5 text-4xl md:text-6xl leading-[1.05] text-ink">{article.title}</h1>
         <p className="mt-6 text-xl text-muted-foreground font-display italic">{article.excerpt}</p>
         <p className="mt-6 text-xs text-muted-foreground">
