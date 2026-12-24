@@ -11,6 +11,8 @@ export function asArticle(row: Database['public']['Tables']['editorial_articles'
  * O blog não depende mais do banco do Lovable para exibir os artigos.
  */
 export const publicArticles = createServerFn({method:'GET'}).handler(async () => visibleArticles(showDrafts()));
+/** Inclui análises de áreas que saíram da lista, só para abrir pelo link direto. */
+export const publicArticlesWithRetired = createServerFn({method:'GET'}).handler(async () => visibleArticles(showDrafts(), undefined, true));
 export const editorialList=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async ({context})=>{
  const {data:roles}=await context.supabase.from('user_roles').select('role').eq('user_id',context.userId);
  if(!roles?.length) return {roles:[],rows:[]};

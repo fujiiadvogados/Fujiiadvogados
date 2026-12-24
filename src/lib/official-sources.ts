@@ -17,18 +17,31 @@ export const COURT_REPOSITORIES: OfficialLink[] = [
 ];
 
 export const OFFICIAL_LINKS: Record<string, OfficialLink[]> = {
-  civil: [
-    { label: "Código Civil (Lei 10.406/2002)", url: `${P}/leis/2002/l10406compilada.htm` },
+  "execucoes-fiscais": [
+    { label: "Lei de Execução Fiscal (Lei 6.830/1980)", url: `${P}/leis/l6830.htm` },
     {
-      label: "Código de Processo Civil (Lei 13.105/2015)",
-      url: `${P}/_ato2015-2018/2015/lei/l13105.htm`,
+      label: "Lei da Transação Tributária (Lei 13.988/2020)",
+      url: `${P}/_ato2019-2022/2020/lei/l13988.htm`,
     },
-    { label: "Lei do Inquilinato (Lei 8.245/1991)", url: `${P}/leis/l8245.htm` },
+    { label: "Código Tributário Nacional (Lei 5.172/1966)", url: `${P}/leis/l5172compilado.htm` },
   ],
-  trabalhista: [
-    { label: "CLT (Decreto-Lei 5.452/1943)", url: `${P}/decreto-lei/del5452.htm` },
-    { label: "Lei da Terceirização (Lei 6.019/1974)", url: `${P}/leis/l6019.htm` },
-    { label: "TST · Súmulas e orientações", url: "https://www.tst.jus.br/sumulas" },
+  bancario: [
+    { label: "Lei do Sistema Financeiro Nacional (Lei 4.595/1964)", url: `${P}/leis/l4595.htm` },
+    { label: "Lei do Crédito Consignado (Lei 10.820/2003)", url: `${P}/leis/2003/l10.820.htm` },
+    {
+      label: "Lei do Superendividamento (Lei 14.181/2021)",
+      url: `${P}/_ato2019-2022/2021/lei/l14181.htm`,
+    },
+  ],
+  aereo: [
+    {
+      label: "Código Brasileiro de Aeronáutica (Lei 7.565/1986)",
+      url: `${P}/leis/l7565compilado.htm`,
+    },
+    {
+      label: "Código de Defesa do Consumidor (Lei 8.078/1990)",
+      url: `${P}/leis/l8078compilado.htm`,
+    },
   ],
   previdenciario: [
     { label: "Lei de Benefícios (Lei 8.213/1991)", url: `${P}/leis/l8213cons.htm` },
@@ -50,7 +63,6 @@ export const OFFICIAL_LINKS: Record<string, OfficialLink[]> = {
   ],
   tributario: [
     { label: "Código Tributário Nacional (Lei 5.172/1966)", url: `${P}/leis/l5172compilado.htm` },
-    { label: "Lei de Execução Fiscal (Lei 6.830/1980)", url: `${P}/leis/l6830.htm` },
     { label: "Reforma Tributária (EC 132/2023)", url: `${P}/constituicao/emendas/emc/emc132.htm` },
   ],
   agrario: [

@@ -1,6 +1,6 @@
 /**
  * Quando o último cartão sobraria sozinho na última linha (tanto na grade de 2 colunas
- * quanto na de 3, como acontece com 7 áreas), ele passa a ocupar a linha inteira.
+ * quanto na de 3, como já aconteceu com 7 áreas), ele passa a ocupar a linha inteira.
  * Nos outros casos nada muda.
  */
 export function areaGridSpan(

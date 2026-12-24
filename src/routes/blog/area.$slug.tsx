@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { Page } from "@/components/blog-shell";
@@ -7,12 +7,13 @@ import { LibraryBrowser } from "@/components/library-browser";
 import { LegalConsultation } from "@/components/legal-consultation";
 import { AreaRadar, OfficialLinks } from "@/components/official-radar";
 import { articleInTopic, topics } from "@/lib/library-search";
-import { getArea } from "@/lib/content";
+import { getArea, isActiveArea } from "@/lib/content";
 import { publicArticles } from "@/lib/editorial.functions";
 
 export const Route = createFileRoute("/blog/area/$slug")({
   loader: async ({ params }) => {
     const area = getArea(params.slug);
+    if (area && !isActiveArea(area.slug)) throw redirect({ to: "/blog" });
     if (!area) throw notFound();
     return { area, articles: await publicArticles() };
   },

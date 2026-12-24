@@ -25,7 +25,7 @@ const SLIDES: Slide[] = [
     key: "institucional",
     eyebrow: FIRM_NAME,
     title: "Advocacia e consultoria jurídica",
-    text: "Atuação consultiva e contenciosa em sete áreas do Direito, com atendimento presencial em Cuiabá (MT) e remoto para todo o Brasil.",
+    text: "Atuação consultiva e contenciosa em nove áreas do Direito, com atendimento presencial em Cuiabá (MT) e remoto para todo o Brasil.",
     image: imgInstitucional,
     primary: { label: "Conheça nossas áreas de atuação", to: "/", hash: "areas" },
   },

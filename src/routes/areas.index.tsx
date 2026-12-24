@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/site";
 
 const TITLE = "Áreas de atuação — Fujii Advocacia & Consultoria Jurídica";
 const DESCRIPTION =
-  "Sete áreas de atuação com suas subáreas: direito tributário, agrário e do agronegócio, previdenciário, civil, do consumidor, do trabalho e médico e da saúde.";
+  "Nove áreas de atuação com suas subáreas: direito tributário e processo tributário, execuções fiscais, agrário, agronegócio, bancário, previdenciário, aéreo, saúde e consumidor.";
 
 export const Route = createFileRoute("/areas/")({
   head: () => ({
@@ -41,7 +41,7 @@ function AreasIndex() {
               Áreas de atuação
             </p>
             <h1 className="mt-3 max-w-3xl text-3xl leading-tight text-primary sm:text-4xl">
-              Sete áreas de atuação, cada uma com suas subáreas
+              Nove áreas de atuação, cada uma com suas subáreas
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground hyphens-none">
               Cada área reúne subáreas correlatas, com diagnóstico prévio e avaliação honesta das

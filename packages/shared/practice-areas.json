@@ -1,10 +1,10 @@
 [
   {
     "slug": "tributario",
-    "title": "Direito Tributário",
+    "title": "Direito Tributário e Processo Tributário",
     "commercial": "Planejamento, consultoria e defesa fiscal",
     "promise": "Orientação tributária para decisões fundamentadas e defesa técnica perante o Fisco.",
-    "description": "Atuação consultiva e contenciosa em matéria tributária para empresas, produtores rurais e pessoas físicas: planejamento, consultoria, defesa em autuações e execuções fiscais, recuperação de créditos e regularização de débitos.",
+    "description": "Atuação consultiva e contenciosa em matéria tributária para empresas, produtores rurais e pessoas físicas: planejamento, consultoria, defesa em autuações, processo administrativo fiscal, ações judiciais tributárias e recuperação de créditos.",
     "problem": "Autuações inesperadas, tributos recolhidos indevidamente e insegurança sobre o enquadramento fiscal comprometem o resultado do negócio e a tomada de decisão.",
     "solution": "Análise da documentação fiscal e contábil, identificação de riscos e de eventuais créditos, revisão do enquadramento e defesa técnica em processos administrativos e judiciais, com relatório objetivo das alternativas.",
     "faq": [
@@ -20,37 +20,118 @@
     "subareas": [
       "Planejamento tributário",
       "Consultoria tributária",
-      "Defesa em autuações fiscais",
-      "Execuções fiscais",
+      "Defesa em autuações e processo administrativo fiscal",
+      "Ações judiciais tributárias",
       "Recuperação de créditos tributários",
-      "Regularização e negociação de débitos fiscais"
+      "Reforma tributária (IBS e CBS)"
     ]
   },
   {
-    "slug": "agronegocio",
-    "title": "Direito Agrário e do Agronegócio",
-    "commercial": "Contratos, imóveis e crédito rural",
-    "promise": "Assessoria jurídica para a atividade rural, do contrato à regularização do imóvel.",
-    "description": "Assessoria ao produtor rural e às empresas do agronegócio em contratos agrários, arrendamento e parceria, regularização de imóveis rurais, questões possessórias e fundiárias, crédito rural e renegociação de dívidas.",
-    "problem": "Contratos agrários genéricos, áreas sem regularização e dívidas rurais sem estratégia de negociação expõem o patrimônio e a atividade a litígios e perdas.",
-    "solution": "Elaboração e revisão de contratos agrários, análise documental de imóveis rurais, orientação em operações de crédito rural e condução de renegociações, na via extrajudicial ou judicial.",
+    "slug": "execucoes-fiscais",
+    "title": "Execuções Fiscais",
+    "commercial": "Defesa em cobranças de dívida ativa",
+    "promise": "Defesa técnica em execuções fiscais e orientação para regularizar débitos com o Fisco.",
+    "description": "Defesa de empresas, produtores rurais e pessoas físicas em execuções fiscais e cobranças de dívida ativa da União, dos estados e dos municípios: embargos, exceção de pré-executividade, penhoras e bloqueios, redirecionamento a sócios e negociação de débitos.",
+    "problem": "Bloqueios de contas, penhora de bens e certidões negativadas podem paralisar a atividade, e prazos de defesa curtos reduzem as alternativas.",
+    "solution": "Análise da certidão de dívida ativa e do processo, verificação de prescrição, decadência e nulidades, defesa por embargos ou exceção de pré-executividade, pedido de liberação ou substituição de penhora e avaliação de transação ou parcelamento.",
+    "faq": [
+      {
+        "q": "Recebi uma citação em execução fiscal. Qual o prazo?",
+        "a": "Em regra, a defesa por embargos depende de garantia do juízo e tem prazo contado a partir dela. Cada caso precisa ser analisado logo, porque os prazos são curtos."
+      },
+      {
+        "q": "É possível desbloquear valores penhorados?",
+        "a": "Depende da origem e da natureza do valor e das circunstâncias do processo. A análise é feita caso a caso, sem promessa de resultado."
+      }
+    ],
+    "subareas": [
+      "Defesa em execuções fiscais",
+      "Embargos e exceção de pré-executividade",
+      "Penhoras e bloqueios judiciais",
+      "Redirecionamento a sócios e administradores",
+      "Prescrição e nulidades da dívida ativa",
+      "Transação e parcelamento de débitos"
+    ]
+  },
+  {
+    "slug": "agrario",
+    "title": "Direito Agrário",
+    "commercial": "Imóveis rurais, posse e regularização",
+    "promise": "Assessoria jurídica para a propriedade rural, da posse à regularização do imóvel.",
+    "description": "Assessoria a proprietários e possuidores rurais em regularização fundiária e documental, georreferenciamento e cadastros rurais, contratos agrários de arrendamento e parceria, questões possessórias, desapropriação e função social da propriedade.",
+    "problem": "Áreas sem regularização, contratos agrários genéricos e conflitos de posse expõem o patrimônio rural a litígios e limitam o acesso a crédito.",
+    "solution": "Análise documental do imóvel, orientação na regularização e nos cadastros, elaboração e revisão de contratos agrários e atuação em demandas possessórias e fundiárias, na via extrajudicial ou judicial.",
     "faq": [
       {
         "q": "Contrato de arrendamento pode ser feito em modelo padrão?",
         "a": "Modelos genéricos costumam ignorar particularidades de safra, benfeitorias e rescisão. A redação personalizada reduz o risco de conflito."
       },
       {
-        "q": "Atendem produtores fora de Mato Grosso?",
+        "q": "Atendem clientes fora de Mato Grosso?",
         "a": "Sim. O atendimento consultivo é feito por videoconferência para todo o país, com deslocamento quando o caso exigir."
       }
     ],
     "subareas": [
-      "Contratos agrários",
+      "Regularização fundiária e documental",
+      "Georreferenciamento e cadastros rurais",
       "Arrendamento e parceria rural",
-      "Regularização de imóveis rurais",
-      "Questões possessórias e fundiárias",
-      "Crédito e financiamento rural",
-      "Renegociação de dívidas rurais"
+      "Questões possessórias",
+      "Desapropriação e função social da propriedade",
+      "Contratos agrários"
+    ]
+  },
+  {
+    "slug": "agronegocio",
+    "title": "Direito do Agronegócio",
+    "commercial": "Crédito rural, contratos e dívidas do produtor",
+    "promise": "Assessoria jurídica para a atividade produtiva no campo, do contrato ao crédito.",
+    "description": "Assessoria ao produtor rural e às empresas do agronegócio em crédito rural e Cédula de Produto Rural (CPR), contratos de compra e venda de safra, renegociação de dívidas rurais, recuperação judicial do produtor e relações com cooperativas e tradings.",
+    "problem": "Dívidas rurais sem estratégia, contratos de safra mal redigidos e garantias mal estruturadas comprometem a atividade e o patrimônio do produtor.",
+    "solution": "Orientação em operações de crédito rural e CPR, revisão de contratos do agro, condução de renegociações e avaliação de alternativas como alongamento e recuperação judicial, na via extrajudicial ou judicial.",
+    "faq": [
+      {
+        "q": "É possível alongar uma dívida rural?",
+        "a": "A legislação e as normas do crédito rural preveem hipóteses de prorrogação, por exemplo em frustração de safra. A viabilidade depende do contrato e da documentação, avaliados caso a caso."
+      },
+      {
+        "q": "Atendem clientes fora de Mato Grosso?",
+        "a": "Sim. O atendimento consultivo é feito por videoconferência para todo o país, com deslocamento quando o caso exigir."
+      }
+    ],
+    "subareas": [
+      "Crédito rural e CPR",
+      "Contratos de compra e venda de safra",
+      "Renegociação e alongamento de dívidas rurais",
+      "Recuperação judicial do produtor rural",
+      "Garantias do agronegócio",
+      "Cooperativas e tradings"
+    ]
+  },
+  {
+    "slug": "bancario",
+    "title": "Direito Bancário",
+    "commercial": "Contratos bancários, juros e dívidas",
+    "promise": "Orientação e defesa em contratos e conflitos com bancos e financeiras.",
+    "description": "Atuação em contratos bancários e de financiamento: revisão de juros e encargos, empréstimos consignados, cartão de crédito, superendividamento, busca e apreensão de veículos, renegociação de dívidas e fraudes e golpes em contas e transações.",
+    "problem": "Encargos que não se reconhecem, descontos indevidos e dívidas que crescem sem controle comprometem a renda e o crédito de pessoas e empresas.",
+    "solution": "Análise do contrato e dos extratos, cálculo dos encargos, contestação administrativa, renegociação e, quando cabível, ação revisional ou de reparação, com avaliação franca das chances.",
+    "faq": [
+      {
+        "q": "Juros acima da média do mercado são sempre abusivos?",
+        "a": "Não necessariamente. A taxa média do Banco Central é parâmetro, e a abusividade depende do tipo de operação, do risco e das condições do contrato, avaliados caso a caso."
+      },
+      {
+        "q": "Fui vítima de golpe com transferência ou Pix. O banco responde?",
+        "a": "Depende das circunstâncias, como falhas de segurança do banco e a conduta do cliente. A análise do caso indica se há fundamento para pedir ressarcimento."
+      }
+    ],
+    "subareas": [
+      "Revisão de contratos e juros",
+      "Empréstimos consignados",
+      "Cartão de crédito e superendividamento",
+      "Busca e apreensão e financiamentos",
+      "Fraudes, golpes e Pix",
+      "Renegociação de dívidas bancárias"
     ]
   },
   {
@@ -81,89 +162,35 @@
     ]
   },
   {
-    "slug": "civil",
-    "title": "Direito Civil",
-    "commercial": "Contratos, família, imóveis e cobranças",
-    "promise": "Atuação consultiva e contenciosa para prevenir e resolver conflitos patrimoniais e familiares.",
-    "description": "Atuação consultiva e contenciosa em contratos e obrigações, responsabilidade civil, família, sucessões e inventários, direito imobiliário, cobranças e execuções, para pessoas e empresas.",
-    "problem": "Contratos mal redigidos, dívidas não pagas e conflitos patrimoniais costumam se agravar com o tempo, e prazos perdidos podem comprometer direitos.",
-    "solution": "Leitura do caso e dos documentos, definição da via mais adequada (acordo ou ação), medidas de urgência quando cabíveis e, na cobrança, pesquisa patrimonial para dar efetividade ao crédito.",
+    "slug": "aereo",
+    "title": "Direito Aéreo",
+    "commercial": "Voos, bagagens e direitos do passageiro",
+    "promise": "Orientação e atuação em problemas com companhias aéreas.",
+    "description": "Atuação em favor de passageiros em atrasos e cancelamentos de voos, overbooking, extravio e danos a bagagens, reembolsos e remarcações, com base no Código de Defesa do Consumidor, no Código Brasileiro de Aeronáutica e nas resoluções da ANAC.",
+    "problem": "Voos atrasados ou cancelados, bagagens extraviadas e reembolsos negados geram prejuízos e desgaste, e a assistência devida nem sempre é prestada.",
+    "solution": "Organização das provas (bilhetes, comprovantes de despesas, protocolos), reclamação na companhia e na plataforma oficial e, quando necessário, ação para reembolso e reparação dos danos comprovados.",
     "faq": [
       {
-        "q": "Vale tentar um acordo antes de entrar na Justiça?",
-        "a": "Em muitos casos, sim: a composição costuma ser mais rápida e menos custosa. A estratégia é definida após a análise dos documentos e do risco de cada caminho."
+        "q": "Todo atraso de voo gera indenização?",
+        "a": "Não. A reparação por dano moral depende da comprovação do prejuízo e das circunstâncias do caso. A assistência material e o reembolso seguem as regras da ANAC."
       },
       {
-        "q": "Como funciona a cobrança de uma dívida?",
-        "a": "Analisamos o título, buscamos a solução extrajudicial e, se necessário, ajuizamos a ação ou execução, com pesquisa de bens do devedor. Não há promessa de resultado."
+        "q": "Quais documentos devo guardar?",
+        "a": "Cartão de embarque, bilhete, comprovantes de gastos extras, protocolos de atendimento e registros do aeroporto, como o relatório de irregularidade de bagagem."
       }
     ],
     "subareas": [
-      "Contratos e obrigações",
-      "Responsabilidade civil e indenizações",
-      "Direito de Família",
-      "Sucessões e inventários",
-      "Direito Imobiliário",
-      "Cobranças e execuções"
-    ]
-  },
-  {
-    "slug": "consumidor",
-    "title": "Direito do Consumidor",
-    "commercial": "Relações de consumo, cobranças e contratos",
-    "promise": "Orientação e atuação em conflitos com fornecedores, bancos e prestadores de serviços.",
-    "description": "Atuação em relações de consumo: cobranças e negativações indevidas, contratos bancários e de financiamento, problemas com produtos e serviços e demandas envolvendo serviços essenciais.",
-    "problem": "Negativações indevidas, cobranças que não se reconhecem e contratos com cláusulas abusivas afetam o crédito, a rotina e a tranquilidade.",
-    "solution": "Análise dos documentos, notificação e contestação das cobranças, pedido de exclusão de restrições, revisão contratual e pleito de reparação quando houver dano comprovado.",
-    "faq": [
-      {
-        "q": "Preciso reclamar na empresa antes?",
-        "a": "O registro prévio da reclamação fortalece a prova, mas não é condição obrigatória para buscar a via judicial."
-      },
-      {
-        "q": "Toda cobrança indevida gera indenização?",
-        "a": "Não. A reparação depende da comprovação do dano e das circunstâncias do caso, avaliadas previamente com franqueza."
-      }
-    ],
-    "subareas": [
-      "Relações de consumo",
-      "Cobranças indevidas",
-      "Negativação indevida",
-      "Contratos bancários e de financiamento",
-      "Problemas com produtos e serviços",
-      "Demandas envolvendo serviços essenciais"
-    ]
-  },
-  {
-    "slug": "trabalhista",
-    "title": "Direito do Trabalho",
-    "commercial": "Consultoria e contencioso trabalhista",
-    "promise": "Atuação preventiva e contenciosa nas relações de trabalho, para empregados e empregadores.",
-    "description": "Atuação preventiva e contenciosa nas relações de trabalho, para empregados, empresas e produtores rurais, observadas as regras de conflito de interesses.",
-    "problem": "Contratos mal formalizados, jornadas sem controle e rescisões conduzidas sem critério geram passivos trabalhistas e disputas evitáveis.",
-    "solution": "Revisão de contratos e rotinas, orientação sobre jornada e verbas, condução de acordos e atuação em reclamações trabalhistas com estratégia definida desde o início.",
-    "faq": [
-      {
-        "q": "O escritório atende empregados e empresas?",
-        "a": "Sim, observadas as regras de impedimento e conflito de interesses. Cada demanda é analisada previamente para garantir atuação ética."
-      },
-      {
-        "q": "Vale a pena fazer acordo?",
-        "a": "Depende do risco, da prova disponível e do custo do litígio. Apresentamos o cenário de forma objetiva para que a decisão seja sua."
-      }
-    ],
-    "subareas": [
-      "Consultoria trabalhista",
-      "Reclamações e defesas trabalhistas",
-      "Verbas rescisórias",
-      "Jornada e horas extras",
-      "Assédio e discriminação no trabalho",
-      "Acidentes de trabalho e doenças ocupacionais"
+      "Atraso e cancelamento de voos",
+      "Overbooking e preterição de embarque",
+      "Extravio e danos a bagagens",
+      "Reembolsos e remarcações",
+      "Assistência material ao passageiro",
+      "Voos internacionais"
     ]
   },
   {
     "slug": "saude",
-    "title": "Direito Médico e da Saúde",
+    "title": "Direito da Saúde",
     "commercial": "Planos de saúde, acesso a tratamentos e assessoria a profissionais",
     "promise": "Orientação jurídica em questões de saúde, para pacientes, profissionais e instituições.",
     "description": "Atuação consultiva e contenciosa em Direito Médico e da Saúde: negativas e reajustes de planos de saúde, acesso a medicamentos e tratamentos pelo SUS, responsabilidade civil na área da saúde, defesa de profissionais em processos ético-profissionais e assessoria a clínicas e consultórios, observadas as regras de conflito de interesses.",
@@ -186,6 +213,33 @@
       "Defesa em processos ético-profissionais",
       "Assessoria a clínicas e consultórios",
       "Prontuário, consentimento e proteção de dados em saúde"
+    ]
+  },
+  {
+    "slug": "consumidor",
+    "title": "Direito do Consumidor",
+    "commercial": "Relações de consumo, cobranças e serviços",
+    "promise": "Orientação e atuação em conflitos com fornecedores e prestadores de serviços.",
+    "description": "Atuação em relações de consumo: cobranças e negativações indevidas, problemas com produtos e serviços, compras pela internet, telefonia e serviços essenciais como energia e água.",
+    "problem": "Negativações indevidas, cobranças que não se reconhecem e contratos com cláusulas abusivas afetam o crédito, a rotina e a tranquilidade.",
+    "solution": "Análise dos documentos, notificação e contestação das cobranças, pedido de exclusão de restrições, revisão contratual e pleito de reparação quando houver dano comprovado.",
+    "faq": [
+      {
+        "q": "Preciso reclamar na empresa antes?",
+        "a": "O registro prévio da reclamação fortalece a prova, mas não é condição obrigatória para buscar a via judicial."
+      },
+      {
+        "q": "Toda cobrança indevida gera indenização?",
+        "a": "Não. A reparação depende da comprovação do dano e das circunstâncias do caso, avaliadas previamente com franqueza."
+      }
+    ],
+    "subareas": [
+      "Relações de consumo",
+      "Cobranças indevidas",
+      "Negativação indevida",
+      "Problemas com produtos e serviços",
+      "Compras pela internet",
+      "Telefonia e serviços essenciais"
     ]
   }
 ]
