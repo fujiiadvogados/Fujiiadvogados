@@ -358,6 +358,8 @@ export function ChatAssistant() {
 
   const sendLive = async (text: string, name?: string) => {
     setSending(true);
+    // A resposta automática do CRM vem nesta mesma chamada: mostra "Digitando…" enquanto o visitante espera.
+    setThinking(true);
     try {
       const r = await client.send(token ? { text, token } : { text, ...(name ? { name } : {}) });
       for (const m of r.messages) lastSeq.current = Math.max(lastSeq.current, m.seq);
@@ -379,6 +381,7 @@ export function ChatAssistant() {
       bot(msg, { whatsapp: true });
     } finally {
       setSending(false);
+      setThinking(false);
     }
   };
 
@@ -945,7 +948,7 @@ export function ChatAssistant() {
               }
               placeholder={placeholder}
               autoComplete={step.kind === "name" || step.kind === "live-name" ? "name" : "off"}
-              className="field-sizing-content max-h-40 min-h-11 flex-1 resize-none rounded-xl border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
+              className="field-sizing-content max-h-40 min-h-11 flex-1 resize-none rounded-xl border border-input bg-background px-3 py-2.5 text-base placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
             />
             <button
               type="submit"
