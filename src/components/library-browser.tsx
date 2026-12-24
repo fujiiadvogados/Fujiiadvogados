@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Scale, Search, X } from "lucide-react";
+import { ArrowUpRight, Gavel, Scale, Search, X } from "lucide-react";
 
 import { areas, type Article } from "@/lib/content";
 import {
@@ -10,6 +10,7 @@ import {
   textMatchesTopic,
   topics,
 } from "@/lib/library-search";
+import { searchPrecedents, type Precedent } from "@/lib/precedents";
 import { radarForArea, radarMatchesKind, searchRadar, type RadarItem } from "@/lib/radar";
 import { indexText, searchWords } from "@/lib/text";
 import { ArticleCard } from "./blog-shell";
@@ -78,6 +79,16 @@ export function LibraryBrowser({
   const laws = useMemo(
     () => searchLaws(words, selectedArea || undefined).slice(0, 6),
     [words, selectedArea],
+  );
+  const precedentHits = useMemo(
+    () =>
+      searchPrecedents({
+        words,
+        area: selectedArea || undefined,
+        topic: selectedTopic || undefined,
+        kind,
+      }),
+    [words, selectedArea, selectedTopic, kind],
   );
   const areaTopics = topics.filter((t) => t.area === selectedArea);
   const filtered = Boolean(query || kind || selectedArea !== area || selectedTopic !== topic);
@@ -218,7 +229,7 @@ export function LibraryBrowser({
             </p>
             <p className="mt-1 text-muted-foreground">
               As análises são publicadas depois da revisão do Dr. Domingos. Enquanto isso, veja
-              abaixo as novidades oficiais e a legislação.
+              abaixo súmulas, teses, novidades oficiais e a legislação.
             </p>
             {suggestions.length > 0 && (
               <div className="mt-6">
@@ -234,8 +245,40 @@ export function LibraryBrowser({
         )}
       </section>
 
+      {kind !== "Análise" && (
+        <section aria-labelledby="lib-precedentes">
+          <SectionTitle id="lib-precedentes" step={2} count={precedentHits.length}>
+            Súmulas, teses e decisões do STF e do STJ
+          </SectionTitle>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Texto oficial do enunciado ou da tese, com link para a fonte do tribunal. Súmulas
+            vinculantes e teses de repercussão geral ou de recursos repetitivos aparecem primeiro.
+          </p>
+          {precedentHits.length > 0 ? (
+            <ul className="mt-4 grid gap-4 lg:grid-cols-2">
+              {precedentHits.slice(0, 8).map((p) => (
+                <li key={p.id}>
+                  <PrecedentCard item={p} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-4 text-sm text-muted-foreground">
+              Nenhuma súmula ou tese da seleção do escritório tem essas palavras. Tente outra
+              palavra ou limpe os filtros.
+            </p>
+          )}
+          {precedentHits.length > 8 && (
+            <p className="mt-3 text-sm text-muted-foreground">
+              Mostrando 8 de {precedentHits.length}. Escolha uma subárea ou pesquise para ver os
+              demais.
+            </p>
+          )}
+        </section>
+      )}
+
       <section aria-labelledby="lib-novidades">
-        <SectionTitle id="lib-novidades" step={2} count={radarHits.length}>
+        <SectionTitle id="lib-novidades" step={3} count={radarHits.length}>
           Novidades oficiais
         </SectionTitle>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -266,7 +309,7 @@ export function LibraryBrowser({
 
       {withLaws && laws.length > 0 && (
         <section aria-labelledby="lib-leis">
-          <SectionTitle id="lib-leis" step={3} count={laws.length}>
+          <SectionTitle id="lib-leis" step={4} count={laws.length}>
             Legislação oficial
           </SectionTitle>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -296,6 +339,62 @@ export function LibraryBrowser({
         </section>
       )}
     </div>
+  );
+}
+
+const KIND_LABEL: Record<Precedent["kind"], string> = {
+  Súmula: "Súmula",
+  "Súmula vinculante": "Súmula vinculante",
+  Tese: "Tese vinculante",
+};
+
+function formatDate(iso?: string) {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-");
+  return `${d}/${m}/${y}`;
+}
+
+function PrecedentCard({ item }: { item: Precedent }) {
+  const date = formatDate(item.date);
+  return (
+    <article className="flex h-full flex-col rounded-xl border border-border bg-card p-5 shadow-sm">
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <span className="rounded-full bg-gold/15 px-2.5 py-1 font-medium text-gold-deep">
+          {KIND_LABEL[item.kind]}
+        </span>
+        <span className="font-medium text-ink">{item.court}</span>
+        {date && <span className="text-muted-foreground">· julgado em {date}</span>}
+      </div>
+      <h3 className="mt-3 flex items-start gap-2 text-lg text-ink">
+        <Gavel aria-hidden className="mt-1 size-4 shrink-0 text-gold-deep" />
+        <span>
+          {item.label}
+          {item.case && (
+            <span className="block font-sans text-xs font-normal text-muted-foreground">
+              {item.case}
+            </span>
+          )}
+        </span>
+      </h3>
+      <blockquote className="mt-3 border-l-2 border-gold/60 pl-3 text-sm leading-relaxed text-ink">
+        “{item.text}”
+      </blockquote>
+      {item.facts && (
+        <p className="mt-3 text-sm text-muted-foreground">
+          <span className="font-medium text-ink">Caso concreto: </span>
+          {item.facts}
+        </p>
+      )}
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-gold-deep hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        Ver no site do {item.court}
+        <ArrowUpRight aria-hidden className="size-4" />
+      </a>
+    </article>
   );
 }
 
