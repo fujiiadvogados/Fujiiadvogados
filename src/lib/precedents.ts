@@ -1,0 +1,478 @@
+import { getArea } from "./content";
+import { countMatches, indexText } from "./text";
+
+/**
+ * Súmulas, teses e decisões do STF e do STJ por área.
+ *
+ * Regra editorial: o texto de cada item é o enunciado ou a tese OFICIAL, copiado
+ * literalmente da fonte do tribunal (link em `url`). Não resumir, não reescrever e
+ * não incluir precedente sem conferir a redação vigente. Súmula cancelada ou
+ * alterada não entra. Inclusões passam pela revisão do Dr. Domingos.
+ */
+export type PrecedentKind = "Súmula" | "Súmula vinculante" | "Tese";
+
+export type Precedent = {
+  id: string;
+  court: "STF" | "STJ";
+  kind: PrecedentKind;
+  /** Identificação curta, ex.: "Súmula 297" ou "Tema 69 da repercussão geral". */
+  label: string;
+  /** Processo paradigma, quando houver. */
+  case?: string;
+  /** Enunciado ou tese oficial, literal. */
+  text: string;
+  /** Resumo do caso concreto, tirado da ementa oficial. */
+  facts?: string;
+  /** Data do julgamento (AAAA-MM-DD). */
+  date?: string;
+  url: string;
+  /** Áreas do site; a primeira é a principal. */
+  areas: string[];
+  /** Subárea (slug de library-search), na área principal. */
+  topic?: string;
+};
+
+const stjSumula = (n: number) => `https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=${n}`;
+const stjTema = (n: number) =>
+  `https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=${n}&cod_tema_final=${n}`;
+const stfInteiroTeor = (id: number) =>
+  `https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=${id}`;
+const stfSumula = (id: number) =>
+  `https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=${id}`;
+
+export const precedents: Precedent[] = [
+  // Tributário e Processo Tributário
+  {
+    id: "stf-tema-69",
+    court: "STF",
+    kind: "Tese",
+    label: "Tema 69 da repercussão geral",
+    case: "RE 574.706",
+    text: "O ICMS não compõe a base de cálculo para a incidência do PIS e da Cofins.",
+    facts:
+      "O Plenário excluiu o ICMS da base do PIS e da Cofins. Nos embargos de declaração (RE 574.706 ED, j. 13/05/2021), o STF modulou os efeitos da decisão.",
+    date: "2017-03-15",
+    url: stfInteiroTeor(13709550),
+    areas: ["tributario"],
+    topic: "tributos-e-creditos",
+  },
+  {
+    id: "stf-sv-8",
+    court: "STF",
+    kind: "Súmula vinculante",
+    label: "Súmula Vinculante 8",
+    text: "São inconstitucionais o parágrafo único do artigo 5º do Decreto-Lei nº 1.569/1977 e os artigos 45 e 46 da Lei nº 8.212/1991, que tratam de prescrição e decadência de crédito tributário.",
+    url: stfSumula(1209),
+    areas: ["tributario", "execucoes-fiscais"],
+    topic: "tributos-e-creditos",
+  },
+  {
+    id: "stj-tema-1125",
+    court: "STJ",
+    kind: "Tese",
+    label: "Tema 1125 dos repetitivos",
+    case: "REsp 1.896.678 e REsp 1.958.265",
+    text: "O ICMS-ST não compõe a base de cálculo da Contribuição ao PIS e da COFINS devidas pelo contribuinte substituído no regime de substituição tributária progressiva.",
+    url: stjTema(1125),
+    areas: ["tributario"],
+    topic: "tributos-e-creditos",
+  },
+  {
+    id: "stj-tema-1372",
+    court: "STJ",
+    kind: "Tese",
+    label: "Tema 1372 dos repetitivos",
+    case: "REsp 2.174.178, REsp 2.181.166 e REsp 2.191.532",
+    text: "O ICMS-DIFAL (Diferencial de Alíquotas do Imposto sobre a Circulação de Mercadorias e Serviços) não compõe a base de cálculo da Contribuição ao PIS e da COFINS.",
+    url: stjTema(1372),
+    areas: ["tributario"],
+    topic: "tributos-e-creditos",
+  },
+  {
+    id: "stj-sumula-213",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 213",
+    text: "O mandado de segurança constitui ação adequada para a declaração do direito à compensação tributária.",
+    date: "1998-09-23",
+    url: stjSumula(213),
+    areas: ["tributario"],
+    topic: "planejamento-e-defesa-fiscal",
+  },
+  {
+    id: "stj-sumula-460",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 460",
+    text: "É incabível o mandado de segurança para convalidar a compensação tributária realizada pelo contribuinte.",
+    date: "2010-08-25",
+    url: stjSumula(460),
+    areas: ["tributario"],
+    topic: "planejamento-e-defesa-fiscal",
+  },
+  {
+    id: "stj-sumula-461",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 461",
+    text: "O contribuinte pode optar por receber, por meio de precatório ou por compensação, o indébito tributário certificado por sentença declaratória transitada em julgado.",
+    date: "2010-08-25",
+    url: stjSumula(461),
+    areas: ["tributario"],
+    topic: "tributos-e-creditos",
+  },
+
+  // Execuções Fiscais
+  {
+    id: "stj-sumula-435",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 435",
+    text: "Presume-se dissolvida irregularmente a empresa que deixar de funcionar no seu domicílio fiscal, sem comunicação aos órgãos competentes, legitimando o redirecionamento da execução fiscal para o sócio-gerente.",
+    date: "2010-04-14",
+    url: stjSumula(435),
+    areas: ["execucoes-fiscais"],
+    topic: "execucao-fiscal",
+  },
+  {
+    id: "stj-tema-981",
+    court: "STJ",
+    kind: "Tese",
+    label: "Tema 981 dos repetitivos",
+    case: "REsp 1.643.944, REsp 1.645.281 e REsp 1.645.333",
+    text: "O redirecionamento da execução fiscal, quando fundado na dissolução irregular da pessoa jurídica executada ou na presunção de sua ocorrência, pode ser autorizado contra o sócio ou o terceiro não sócio, com poderes de administração na data em que configurada ou presumida a dissolução irregular, ainda que não tenha exercido poderes de gerência quando ocorrido o fato gerador do tributo não adimplido, conforme art. 135, III, do CTN.",
+    date: "2022-05-25",
+    url: stjTema(981),
+    areas: ["execucoes-fiscais"],
+    topic: "execucao-fiscal",
+  },
+  {
+    id: "stj-sumula-393",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 393",
+    text: "A exceção de pré-executividade é admissível na execução fiscal relativamente às matérias conhecíveis de ofício que não demandem dilação probatória.",
+    date: "2009-09-23",
+    url: stjSumula(393),
+    areas: ["execucoes-fiscais"],
+    topic: "defesas-na-execucao-fiscal",
+  },
+  {
+    id: "stj-tema-961",
+    court: "STJ",
+    kind: "Tese",
+    label: "Tema 961 dos repetitivos",
+    case: "REsp 1.358.837, REsp 1.764.349 e REsp 1.764.405",
+    text: "Observado o princípio da causalidade, é cabível a fixação de honorários advocatícios, em exceção de pré-executividade, quando o sócio é excluído do polo passivo da execução fiscal, que não é extinta.",
+    date: "2021-03-10",
+    url: stjTema(961),
+    areas: ["execucoes-fiscais"],
+    topic: "defesas-na-execucao-fiscal",
+  },
+  {
+    id: "stj-sumula-392",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 392",
+    text: "A Fazenda Pública pode substituir a certidão de dívida ativa (CDA) até a prolação da sentença de embargos, quando se tratar de correção de erro material ou formal, vedada a modificação do sujeito passivo da execução.",
+    date: "2009-09-23",
+    url: stjSumula(392),
+    areas: ["execucoes-fiscais"],
+    topic: "defesas-na-execucao-fiscal",
+  },
+  {
+    id: "stj-sumula-314",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 314",
+    text: "Em execução fiscal, não localizados bens penhoráveis, suspende-se o processo por um ano, findo o qual se inicia o prazo da prescrição qüinqüenal intercorrente.",
+    date: "2005-12-12",
+    url: stjSumula(314),
+    areas: ["execucoes-fiscais"],
+    topic: "defesas-na-execucao-fiscal",
+  },
+
+  // Agrário
+  {
+    id: "stj-sumula-354",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 354",
+    text: "A invasão do imóvel é causa de suspensão do processo expropriatório para fins de reforma agrária.",
+    date: "2008-06-25",
+    url: stjSumula(354),
+    areas: ["agrario"],
+    topic: "propriedade-rural",
+  },
+  {
+    id: "stj-sumula-637",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 637",
+    text: "O ente público detém legitimidade e interesse para intervir, incidentalmente, na ação possessória entre particulares, podendo deduzir qualquer matéria defensiva, inclusive, se for o caso, o domínio.",
+    date: "2019-11-06",
+    url: stjSumula(637),
+    areas: ["agrario"],
+    topic: "regularizacao-fundiaria",
+  },
+  {
+    id: "stj-sumula-619",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 619",
+    text: "A ocupação indevida de bem público configura mera detenção, de natureza precária, insuscetível de retenção ou indenização por acessões e benfeitorias.",
+    date: "2018-10-24",
+    url: stjSumula(619),
+    areas: ["agrario"],
+    topic: "regularizacao-fundiaria",
+  },
+
+  // Agronegócio
+  {
+    id: "stj-sumula-298",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 298",
+    text: "O alongamento de dívida originada de crédito rural não constitui faculdade da instituição financeira, mas, direito do devedor nos termos da lei.",
+    date: "2004-10-18",
+    url: stjSumula(298),
+    areas: ["agronegocio", "bancario"],
+    topic: "renegociacao-dividas-rurais",
+  },
+  {
+    id: "stj-sumula-93",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 93",
+    text: "A legislação sobre cédulas de crédito rural, comercial e industrial admite o pacto de capitalização de juros.",
+    date: "1993-10-27",
+    url: stjSumula(93),
+    areas: ["agronegocio", "bancario"],
+    topic: "credito-e-cpr",
+  },
+
+  // Bancário
+  {
+    id: "stj-sumula-297",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 297",
+    text: "O Código de Defesa do Consumidor é aplicável às instituições financeiras.",
+    date: "2004-05-12",
+    url: stjSumula(297),
+    areas: ["bancario", "consumidor"],
+    topic: "contratos-bancarios",
+  },
+  {
+    id: "stj-sumula-479",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 479",
+    text: "As instituições financeiras respondem objetivamente pelos danos gerados por fortuito interno relativo a fraudes e delitos praticados por terceiros no âmbito de operações bancárias.",
+    date: "2012-06-27",
+    url: stjSumula(479),
+    areas: ["bancario", "consumidor"],
+    topic: "golpes-e-fraudes",
+  },
+  {
+    id: "stj-sumula-382",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 382",
+    text: "A estipulação de juros remuneratórios superiores a 12% ao ano, por si só, não indica abusividade.",
+    date: "2009-05-27",
+    url: stjSumula(382),
+    areas: ["bancario"],
+    topic: "contratos-bancarios",
+  },
+  {
+    id: "stj-sumula-530",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 530",
+    text: "Nos contratos bancários, na impossibilidade de comprovar a taxa de juros efetivamente contratada - por ausência de pactuação ou pela falta de juntada do instrumento aos autos -, aplica-se a taxa média de mercado, divulgada pelo Bacen, praticada nas operações da mesma espécie, salvo se a taxa cobrada for mais vantajosa para o devedor.",
+    date: "2015-05-13",
+    url: stjSumula(530),
+    areas: ["bancario"],
+    topic: "contratos-bancarios",
+  },
+
+  // Previdenciário
+  {
+    id: "stj-sumula-149",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 149",
+    text: "A prova exclusivamente testemunhal não basta a comprovação da atividade rurícola, para efeito da obtenção de benefício previdenciário.",
+    date: "1995-12-07",
+    url: stjSumula(149),
+    areas: ["previdenciario"],
+    topic: "aposentadorias-e-revisoes",
+  },
+  {
+    id: "stj-sumula-577",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 577",
+    text: "É possível reconhecer o tempo de serviço rural anterior ao documento mais antigo apresentado, desde que amparado em convincente prova testemunhal colhida sob o contraditório.",
+    date: "2016-06-22",
+    url: stjSumula(577),
+    areas: ["previdenciario"],
+    topic: "aposentadorias-e-revisoes",
+  },
+  {
+    id: "stj-sumula-340",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 340",
+    text: "A lei aplicável à concessão de pensão previdenciária por morte é aquela vigente na data do óbito do segurado.",
+    date: "2007-06-27",
+    url: stjSumula(340),
+    areas: ["previdenciario"],
+    topic: "pensao-por-morte",
+  },
+
+  // Aéreo
+  {
+    id: "stf-tema-210",
+    court: "STF",
+    kind: "Tese",
+    label: "Tema 210 da repercussão geral",
+    case: "RE 636.331",
+    text: "Nos termos do art. 178 da Constituição da República, as normas e os tratados internacionais limitadores da responsabilidade das transportadoras aéreas de passageiros, especialmente as Convenções de Varsóvia e Montreal, têm prevalência em relação ao Código de Defesa do Consumidor. O presente entendimento não se aplica às hipóteses de danos extrapatrimoniais.",
+    facts:
+      "Extravio de bagagem em voo internacional: a indenização por dano material, fixada acima do limite da Convenção de Varsóvia, foi reduzida ao patamar da legislação internacional. A parte final da tese foi incluída no julgamento do ARE 766.618 ED (30/11/2023).",
+    date: "2017-05-25",
+    url: stfInteiroTeor(14028416),
+    areas: ["aereo", "consumidor"],
+    topic: "bagagem-e-reembolso",
+  },
+  {
+    id: "stf-tema-1240",
+    court: "STF",
+    kind: "Tese",
+    label: "Tema 1240 da repercussão geral",
+    case: "RE 1.394.401",
+    text: "Não se aplicam as Convenções de Varsóvia e Montreal às hipóteses de danos extrapatrimoniais decorrentes de contrato de transporte aéreo internacional.",
+    facts:
+      "O STF manteve a decisão de origem: os limites das convenções, definidos no Tema 210, valem só para a indenização por danos materiais, e não para o dano moral em voo internacional.",
+    date: "2022-12-15",
+    url: stfInteiroTeor(765953143),
+    areas: ["aereo", "consumidor"],
+    topic: "atrasos-e-cancelamentos",
+  },
+
+  // Saúde
+  {
+    id: "stj-sumula-608",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 608",
+    text: "Aplica-se o Código de Defesa do Consumidor aos contratos de plano de saúde, salvo os administrados por entidades de autogestão.",
+    date: "2018-04-11",
+    url: stjSumula(608),
+    areas: ["saude", "consumidor"],
+    topic: "planos-de-saude",
+  },
+  {
+    id: "stj-sumula-302",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 302",
+    text: "É abusiva a cláusula contratual de plano de saúde que limita no tempo a internação hospitalar do segurado.",
+    date: "2004-10-18",
+    url: stjSumula(302),
+    areas: ["saude"],
+    topic: "planos-de-saude",
+  },
+  {
+    id: "stj-sumula-597",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 597",
+    text: "A cláusula contratual de plano de saúde que prevê carência para utilização dos serviços de assistência médica nas situações de emergência ou de urgência é considerada abusiva se ultrapassado o prazo máximo de 24 horas contado da data da contratação.",
+    date: "2017-11-08",
+    url: stjSumula(597),
+    areas: ["saude"],
+    topic: "planos-de-saude",
+  },
+  {
+    id: "stf-sv-61",
+    court: "STF",
+    kind: "Súmula vinculante",
+    label: "Súmula Vinculante 61",
+    text: "A concessão judicial de medicamento registrado na ANVISA, mas não incorporado às listas de dispensação do Sistema Único de Saúde, deve observar as teses firmadas no julgamento do Tema 6 da Repercussão Geral (RE 566.471).",
+    url: stfSumula(9296),
+    areas: ["saude"],
+    topic: "sus-e-medicamentos",
+  },
+
+  // Consumidor
+  {
+    id: "stj-sumula-385",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 385",
+    text: "Da anotação irregular em cadastro de proteção ao crédito, não cabe indenização por dano moral, quando preexistente legítima inscrição, ressalvado o direito ao cancelamento.",
+    date: "2009-05-27",
+    url: stjSumula(385),
+    areas: ["consumidor"],
+    topic: "cobranca-e-negativacao",
+  },
+  {
+    id: "stj-sumula-359",
+    court: "STJ",
+    kind: "Súmula",
+    label: "Súmula 359",
+    text: "Cabe ao órgão mantenedor do Cadastro de Proteção ao Crédito a notificação do devedor antes de proceder à inscrição.",
+    date: "2008-08-13",
+    url: stjSumula(359),
+    areas: ["consumidor"],
+    topic: "cobranca-e-negativacao",
+  },
+];
+
+/** O item atende ao filtro de tipo da biblioteca? Todo precedente é jurisprudência. */
+export function precedentMatchesKind(p: Precedent, kind?: string): boolean {
+  if (!kind || kind === "Jurisprudência") return true;
+  if (kind === "Súmula") return p.kind !== "Tese";
+  return kind === p.kind;
+}
+
+const INDEX = new Map(
+  precedents.map((p) => [
+    p.id,
+    indexText(
+      [
+        p.court,
+        p.kind,
+        p.label,
+        p.case ?? "",
+        p.text,
+        p.facts ?? "",
+        ...p.areas.map((a) => getArea(a)?.name ?? ""),
+      ].join(" "),
+    ),
+  ]),
+);
+
+type Filters = {
+  words: string[];
+  area?: string | undefined;
+  topic?: string | undefined;
+  kind?: string | undefined;
+};
+
+/**
+ * Precedentes da biblioteca: filtra por área, subárea e tipo; com busca, só os que têm
+ * todas as palavras. Vinculantes (súmula vinculante e teses) primeiro, depois súmulas.
+ */
+export function searchPrecedents({ words, area, topic, kind }: Filters): Precedent[] {
+  const weight = (p: Precedent) => (p.kind === "Súmula vinculante" ? 0 : p.kind === "Tese" ? 1 : 2);
+  return precedents
+    .filter((p) => !area || p.areas.includes(area))
+    .filter((p) => !topic || p.topic === topic)
+    .filter((p) => precedentMatchesKind(p, kind))
+    .filter((p) => !words.length || countMatches(INDEX.get(p.id) ?? "", words) === words.length)
+    .sort((a, b) => weight(a) - weight(b));
+}
