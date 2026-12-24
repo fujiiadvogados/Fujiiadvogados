@@ -5,7 +5,7 @@ import { Page } from "@/components/blog-shell";
 import { AreaHero } from "@/components/area-hero";
 import { LibraryBrowser } from "@/components/library-browser";
 import { LegalConsultation } from "@/components/legal-consultation";
-import { AreaRadar, OfficialLinks } from "@/components/official-radar";
+import { OfficialLinks } from "@/components/official-radar";
 import { articleInTopic, topics } from "@/lib/library-search";
 import { getArea, isActiveArea } from "@/lib/content";
 import { publicArticles } from "@/lib/editorial.functions";
@@ -67,9 +67,8 @@ function AreaPage() {
             );
           })}
         </div>
-        <AreaRadar area={area.slug} />
         <div className="mt-12">
-          <LibraryBrowser articles={articles} area={area.slug} />
+          <LibraryBrowser articles={articles} area={area.slug} withLaws={false} />
         </div>
         <OfficialLinks area={area.slug} />
       </section>
