@@ -66,8 +66,9 @@ export const areas: Area[] = [
 ];
 
 /**
- * Áreas que saíram da lista (Civil e Trabalho). Não aparecem em menus, filtros nem listas;
- * ficam aqui só para que os links antigos das análises dessas áreas continuem abrindo.
+ * Temas só do blog (Civil e Trabalho), por decisão do Dr. Domingos (2026-12-24): as análises
+ * aparecem na lista do blog, na biblioteca (pesquisa e filtro "Outros temas do blog") e no
+ * sitemap, mas ficam fora das áreas do site (menus, carrossel, páginas /areas e home).
  */
 export const retiredAreas: Area[] = [
   {
@@ -252,6 +253,10 @@ export const articles: Article[] = [
     slug: "prescricao-responsabilidade-contratual-extracontratual",
     officialSources: [
       {
+        label: "Planalto · Código Civil (arts. 205 e 206)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+      },
+      {
         label: "STJ · Prazo na responsabilidade contratual",
         url: "https://scon.stj.jus.br/SCON/GetInteiroTeorDoAcordao?dt_publicacao=27%2F01%2F2023&num_registro=202200342084",
       },
@@ -425,6 +430,10 @@ export const articles: Article[] = [
     status: "publicado",
     slug: "terceirizacao-sumula-331-tst",
     officialSources: [
+      {
+        label: "Planalto · Lei 6.019/1974 (art. 5º-A, §5º)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l6019.htm",
+      },
       {
         label: "STF · Tema 1.118",
         url: "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=1118",

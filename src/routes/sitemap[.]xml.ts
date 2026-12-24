@@ -28,7 +28,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: "0.8",
           })),
           // Só artigos publicados (rascunhos nunca entram no sitemap).
-          ...visibleArticles(false).map((article) => ({
+          ...visibleArticles(false, undefined, true).map((article) => ({
             path: `/blog/artigo/${article.slug}`,
             changefreq: "monthly" as const,
             priority: "0.6",
