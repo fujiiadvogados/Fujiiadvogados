@@ -76,6 +76,7 @@ describe("Radar oficial", () => {
   it("ignores loose mentions in the summary and ambiguous words", () => {
     expect(classifyAreas("Governo confirma atrações para a posse de Lula")).toEqual([]);
     expect(classifyAreas("Banco de dados do governo sai do ar")).not.toContain("bancario");
+    expect(classifyAreas("Rodoviária do Rio prevê 860 mil passageiros")).not.toContain("aereo");
     expect(
       classifyAreas("Mega-Sena sorteia prêmio", "aposta pode ser feita na zona rural"),
     ).toEqual([]);

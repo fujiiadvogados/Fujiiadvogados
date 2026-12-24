@@ -137,7 +137,6 @@ export const AREA_KEYWORDS: Record<string, string[]> = {
     "transporte aereo",
     "voo",
     "voos",
-    "passageir",
     "bagagem",
     "bagagens",
     "overbooking",
