@@ -70,6 +70,22 @@ export function createWebchatClient(fetchImpl: FetchLike = fetch, baseUrl = CRM_
   const auth = (token?: string | null): Record<string, string> =>
     token ? { Authorization: `Bearer ${token}` } : {};
 
+  /**
+   * A equipe pode apagar a conversa no CRM; o token salvo neste navegador deixa de valer (401, recusado antes de
+   * gravar). Nesse caso reenvia uma única vez sem o token: a mensagem abre uma conversa nova e volta com token novo.
+   */
+  const withFreshConversation = async <T>(
+    token: string | null | undefined,
+    post: (token?: string | null) => Promise<T>,
+  ): Promise<T> => {
+    try {
+      return await post(token);
+    } catch (err) {
+      if (token && err instanceof WebchatError && err.status === 401) return post(null);
+      throw err;
+    }
+  };
+
   return {
     /** O CRM está com o chat do site ligado e aceita arquivos? Qualquer falha conta como desligado. */
     async status(): Promise<WebchatStatus> {
@@ -101,19 +117,21 @@ export function createWebchatClient(fetchImpl: FetchLike = fetch, baseUrl = CRM_
      * O corpo é o próprio arquivo; o nome vai no cabeçalho X-File-Name (codificado).
      */
     upload(input: { file: Blob; name: string; token?: string | null }) {
-      return call<{ token?: string; assistant?: "crm"; messages: LiveMessage[] }>(
-        "/attachment",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": input.file.type || "application/octet-stream",
-            "X-File-Name": encodeURIComponent(input.name.slice(0, 150)),
-            ...auth(input.token),
+      return withFreshConversation(input.token, (current) =>
+        call<{ token?: string; assistant?: "crm"; messages: LiveMessage[] }>(
+          "/attachment",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": input.file.type || "application/octet-stream",
+              "X-File-Name": encodeURIComponent(input.name.slice(0, 150)),
+              ...auth(current),
+            },
+            body: input.file,
           },
-          body: input.file,
-        },
-        fetchImpl,
-        baseUrl,
+          fetchImpl,
+          baseUrl,
+        ),
       );
     },
 
@@ -121,15 +139,17 @@ export function createWebchatClient(fetchImpl: FetchLike = fetch, baseUrl = CRM_
     send(input: { text: string; name?: string; consent?: boolean; token?: string | null }) {
       const { token, ...body } = input;
       // assistant: "crm" = a IA do CRM atende esta conversa (roteiro central, ADR-0021); o site não chama a IA dele.
-      return call<{ token?: string; assistant?: "crm"; messages: LiveMessage[] }>(
-        "/message",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json", ...auth(token) },
-          body: JSON.stringify(body),
-        },
-        fetchImpl,
-        baseUrl,
+      return withFreshConversation(token, (current) =>
+        call<{ token?: string; assistant?: "crm"; messages: LiveMessage[] }>(
+          "/message",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json", ...auth(current) },
+            body: JSON.stringify(body),
+          },
+          fetchImpl,
+          baseUrl,
+        ),
       );
     },
 
