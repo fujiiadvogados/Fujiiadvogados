@@ -36,6 +36,31 @@ export type RadarResult = {
  * ("milho$" não casa com "milhões"). Tudo é comparado sem acentos.
  */
 export const AREA_KEYWORDS: Record<string, string[]> = {
+  // Temas só do blog (Civil e Trabalho): aparecem no radar do blog, nunca nas páginas do site.
+  civil: [
+    "codigo civil",
+    "responsabilidade civil",
+    "usucapiao",
+    "inventario",
+    "heranca",
+    "testamento",
+    "divorcio",
+    "pensao alimenticia",
+    "condominio",
+    "inquilinato",
+  ],
+  trabalhista: [
+    "trabalhista",
+    "trabalhistas",
+    "clt",
+    "justica do trabalho",
+    "tst",
+    "fgts",
+    "terceirizacao",
+    "reforma trabalhista",
+    "acidente de trabalho",
+    "convencao coletiva",
+  ],
   tributario: [
     "tribut",
     "imposto",

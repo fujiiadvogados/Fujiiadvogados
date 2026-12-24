@@ -2,7 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { Page } from '@/components/blog-shell';
 import { LibraryBrowser } from '@/components/library-browser';
 import { LegalConsultation } from '@/components/legal-consultation';
-import { areas } from '@/lib/blog-meta';
+import { blogAreas } from '@/lib/blog-meta';
 import { topics } from '@/lib/library-search';
 import { breadcrumbJsonLd, pageHead, publicPageHeaders } from '@/lib/seo';
 import { publicArticlesWithRetired } from '@/lib/editorial.functions';
@@ -20,6 +20,6 @@ export const Route=createFileRoute('/blog/biblioteca')({
 });
 function Library(){const articles=Route.useLoaderData();const {q}=Route.useSearch();return <Page>
   <section className="mx-auto max-w-5xl px-5 pt-12 pb-12"><p className="eyebrow">Blog Fujii · Acervo</p><h1 className="mt-4 text-5xl md:text-6xl leading-tight">Biblioteca jurídica</h1><div className="gold-rule my-8 w-20"/><LibraryBrowser articles={articles} initialQuery={q??''}/></section>
-  <section className="border-y border-border"><div className="mx-auto max-w-5xl px-5 py-12"><p className="eyebrow">Índice temático</p><h2 className="mt-3 text-4xl">Áreas e subáreas</h2><div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">{areas.map(a=><div key={a.slug} className="border-t border-border pt-5"><Link to="/blog/area/$slug" params={{slug:a.slug}} className="font-display text-3xl text-ink">{a.name}</Link><ul className="mt-4 space-y-3">{topics.filter(t=>t.area===a.slug).map(t=><li key={t.slug}><Link to="/blog/subarea/$slug" params={{slug:t.slug}} className="text-sm text-gold-deep underline underline-offset-4">{t.name}</Link></li>)}</ul></div>)}</div></div></section>
+  <section className="border-y border-border"><div className="mx-auto max-w-5xl px-5 py-12"><p className="eyebrow">Índice temático</p><h2 className="mt-3 text-4xl">Áreas e subáreas</h2><div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">{blogAreas.map(a=><div key={a.slug} className="border-t border-border pt-5"><Link to="/blog/area/$slug" params={{slug:a.slug}} className="font-display text-3xl text-ink">{a.name}</Link><ul className="mt-4 space-y-3">{topics.filter(t=>t.area===a.slug).map(t=><li key={t.slug}><Link to="/blog/subarea/$slug" params={{slug:t.slug}} className="text-sm text-gold-deep underline underline-offset-4">{t.name}</Link></li>)}</ul></div>)}</div></div></section>
   <LegalConsultation articles={articles}/>
 </Page>;}

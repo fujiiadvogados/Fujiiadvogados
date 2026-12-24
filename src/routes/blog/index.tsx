@@ -4,7 +4,7 @@ import { LegalConsultation } from "@/components/legal-consultation";
 import { AreaLatest, RadarPanel, RadarStatus } from "@/components/official-radar";
 import { Search } from "lucide-react";
 import { areaIcon } from "@/lib/area-icons";
-import { areas, formatDate, getArea } from "@/lib/blog-meta";
+import { blogAreas, formatDate, getArea } from "@/lib/blog-meta";
 
 import { breadcrumbJsonLd, pageHead, publicPageHeaders, withFeed } from "@/lib/seo";
 import { publicArticlesWithRetired } from "@/lib/editorial.functions";
@@ -85,7 +85,7 @@ function Index() {
         <p className="eyebrow">Áreas de atuação</p>
         <h2 className="mt-3 text-4xl text-ink">Áreas analisadas</h2>
         <div className="mt-10 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4 border border-border">
-          {areas.map((a) => {
+          {blogAreas.map((a) => {
             const Icon = areaIcon(a.slug);
             return (
             <Link key={a.slug} to="/blog/area/$slug" params={{ slug: a.slug }} className="group bg-background p-6 hover:bg-secondary transition-colors">

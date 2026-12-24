@@ -27,16 +27,18 @@ describe("Published library search", () => {
     ).toEqual(["agronegocio"]));
   it("does not substitute suggestions for an empty approved library", () =>
     expect(searchLibrary([], { query: "ICMS" })).toEqual([]));
-  it("covers all nine areas with subareas", () =>
+  it("covers the nine areas and the blog-only themes with subareas", () =>
     expect([...new Set(topics.map((t) => t.area))].sort()).toEqual([
       "aereo",
       "agrario",
       "agronegocio",
       "bancario",
+      "civil",
       "consumidor",
       "execucoes-fiscais",
       "previdenciario",
       "saude",
+      "trabalhista",
       "tributario",
     ]));
   it('finds "plano de saude" without accent, plural or stopwords', () => {

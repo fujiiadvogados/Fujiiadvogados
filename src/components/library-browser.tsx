@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ArrowUpRight, Gavel, Scale, Search, X } from "lucide-react";
 
-import { areas, retiredAreas, type Article } from "@/lib/blog-meta";
+import { areas, blogAreas, retiredAreas, type Article } from "@/lib/blog-meta";
 import {
   getTopic,
   searchLaws,
@@ -75,7 +75,7 @@ export function LibraryBrowser({
     const { list, stj } = latest();
     return { radarHits: list.slice(0, 6), radarIsLatest: true, radarIsStj: stj };
   }, [radar.data, words, selectedArea, selectedTopic, kind]);
-  const areaName = [...areas, ...retiredAreas].find((a) => a.slug === selectedArea)?.name;
+  const areaName = blogAreas.find((a) => a.slug === selectedArea)?.name;
   const laws = useMemo(
     () => searchLaws(words, selectedArea || undefined).slice(0, 6),
     [words, selectedArea],
@@ -186,7 +186,7 @@ export function LibraryBrowser({
                   {t.name}
                 </button>
               ))
-            : areas.map((a) => (
+            : blogAreas.map((a) => (
                 <button
                   key={a.slug}
                   type="button"
@@ -332,7 +332,7 @@ export function LibraryBrowser({
                   <span className="flex-1">
                     <span className="text-ink">{l.label}</span>
                     <span className="mt-1 block text-xs text-muted-foreground">
-                      {areas.find((a) => a.slug === l.area)?.name} · Planalto
+                      {blogAreas.find((a) => a.slug === l.area)?.name} · Planalto
                     </span>
                   </span>
                   <ArrowUpRight
