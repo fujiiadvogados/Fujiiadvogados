@@ -1,12 +1,8 @@
 name: Build e publicar public_html
 
-# A cada push na main, gera o site estático e atualiza a pasta public_html
-# (que a Hostinger sincroniza via webhook). Também pode ser disparado manualmente.
+# Desligado do push na main por decisão do Dr. Domingos (2026-12-24): o site é publicado pela
+# Vercel e a Hostinger não é mais usada. Só roda se for disparado manualmente na aba Actions.
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "public_html/**"
   workflow_dispatch:
 
 permissions:
