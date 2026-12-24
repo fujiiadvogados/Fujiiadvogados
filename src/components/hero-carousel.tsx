@@ -6,7 +6,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react
 import { AREAS } from "@/lib/areas";
 import { FIRM_NAME } from "@/lib/site";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import imgInstitucional from "@/assets/area-execucoes.jpg";
+import imgInstitucional from "@/assets/hero-institucional.jpg";
 
 const AUTOPLAY_MS = 7000;
 

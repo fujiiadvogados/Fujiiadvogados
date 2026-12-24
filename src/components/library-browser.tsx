@@ -1,18 +1,19 @@
 import { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { ArrowUpRight, Scale, Search, X } from "lucide-react";
 
 import { areas, type Article } from "@/lib/content";
 import {
   getTopic,
+  searchLaws,
   searchLibrary,
   suggestLibrary,
   textMatchesTopic,
   topics,
 } from "@/lib/library-search";
-import { radarMatchesKind, searchRadar } from "@/lib/radar";
+import { radarForArea, radarMatchesKind, searchRadar } from "@/lib/radar";
 import { indexText, searchWords } from "@/lib/text";
 import { ArticleCard } from "./blog-shell";
-import { RadarCard, useRadar } from "./official-radar";
+import { legalItems, RadarCard, useRadar } from "./official-radar";
 import { Button } from "./ui/button";
 
 const KINDS = ["Análise", "Jurisprudência", "Súmula", "Tese"] as const;
@@ -44,13 +45,23 @@ export function LibraryBrowser({
     : suggestLibrary(articles, { ...filters, area: "", topic: "", kind: "" });
   const words = useMemo(() => searchWords(query), [query]);
   // As novidades oficiais seguem os mesmos filtros de área, subárea e tipo das análises.
+  // Sem palavra digitada, mostra as mais recentes (da área escolhida, ou de todas).
   const radarHits = useMemo(() => {
     const t = selectedTopic ? getTopic(selectedTopic) : undefined;
-    return searchRadar(radar.data?.items ?? [], words, selectedArea || undefined)
+    const items = radar.data?.items ?? [];
+    const base = words.length
+      ? searchRadar(items, words, selectedArea || undefined)
+      : radarForArea(legalItems(items), selectedArea || undefined);
+    return base
       .filter((i) => radarMatchesKind(i, kind))
       .filter((i) => !t || textMatchesTopic(indexText(i.title), t))
       .slice(0, 6);
   }, [radar.data, words, selectedArea, selectedTopic, kind]);
+  const laws = useMemo(
+    () => searchLaws(words, selectedArea || undefined).slice(0, 6),
+    [words, selectedArea],
+  );
+  const areaTopics = topics.filter((t) => t.area === selectedArea);
   const filtered = Boolean(query || kind || selectedArea !== area || selectedTopic !== topic);
 
   function reset() {
@@ -122,12 +133,40 @@ export function LibraryBrowser({
             </select>
           </label>
         </div>
+        <div className="flex flex-wrap gap-2" aria-label="Atalhos de pesquisa">
+          {selectedArea
+            ? areaTopics.map((t) => (
+                <button
+                  key={t.slug}
+                  type="button"
+                  aria-pressed={selectedTopic === t.slug}
+                  onClick={() => setTopic(selectedTopic === t.slug ? "" : t.slug)}
+                  className={`rounded-full border px-3 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    selectedTopic === t.slug
+                      ? "border-gold bg-gold/15 text-ink"
+                      : "border-border bg-background text-muted-foreground hover:border-gold/60 hover:text-ink"
+                  }`}
+                >
+                  {t.name}
+                </button>
+              ))
+            : areas.map((a) => (
+                <button
+                  key={a.slug}
+                  type="button"
+                  onClick={() => setArea(a.slug)}
+                  className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-gold/60 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {a.short}
+                </button>
+              ))}
+        </div>
         <div className="flex items-center justify-between gap-3">
           <p aria-live="polite" className="text-sm text-muted-foreground">
             {list.length} {list.length === 1 ? "análise encontrada" : "análises encontradas"}
-            {words.length > 0 &&
-              radarHits.length > 0 &&
+            {radarHits.length > 0 &&
               ` · ${radarHits.length} ${radarHits.length === 1 ? "novidade oficial" : "novidades oficiais"}`}
+            {laws.length > 0 && ` · ${laws.length} ${laws.length === 1 ? "lei" : "leis"}`}
           </p>
           {filtered && (
             <Button variant="ghost" size="sm" onClick={reset}>
@@ -175,14 +214,47 @@ export function LibraryBrowser({
         </div>
       )}
 
-      {words.length > 0 && radarHits.length > 0 && (
+      {radarHits.length > 0 && (
         <div>
-          <p className="text-sm font-medium">Nas fontes oficiais</p>
+          <p className="text-sm font-medium">
+            {words.length
+              ? "Nas fontes oficiais"
+              : `Novidades oficiais${selectedArea ? " da área" : ""}, atualizadas automaticamente`}
+          </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {radarHits.map((i) => (
               <RadarCard key={i.url} item={i} />
             ))}
           </div>
+        </div>
+      )}
+      {laws.length > 0 && (
+        <div>
+          <p className="text-sm font-medium">Legislação oficial</p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {laws.map((l) => (
+              <li key={`${l.area}-${l.url}`}>
+                <a
+                  href={l.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-sm transition-colors hover:border-gold/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <Scale aria-hidden className="mt-0.5 size-4 shrink-0 text-gold-deep" />
+                  <span className="flex-1">
+                    <span className="text-ink">{l.label}</span>
+                    <span className="mt-1 block text-xs text-muted-foreground">
+                      {areas.find((a) => a.slug === l.area)?.name} · Planalto
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    aria-hidden
+                    className="size-4 shrink-0 text-muted-foreground group-hover:text-gold-deep"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </div>
