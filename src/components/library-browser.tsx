@@ -10,7 +10,7 @@ import {
   textMatchesTopic,
   topics,
 } from "@/lib/library-search";
-import { radarForArea, radarMatchesKind, searchRadar } from "@/lib/radar";
+import { radarForArea, radarMatchesKind, searchRadar, type RadarItem } from "@/lib/radar";
 import { indexText, searchWords } from "@/lib/text";
 import { ArticleCard } from "./blog-shell";
 import { legalItems, RadarCard, useRadar } from "./official-radar";
@@ -26,8 +26,11 @@ export function LibraryBrowser({
   area = "",
   topic = "",
   initialQuery = "",
+  withLaws = true,
 }: {
   articles: Article[];
+  /** Mostra a legislação oficial (as páginas de área já têm a lista completa abaixo). */
+  withLaws?: boolean;
   area?: string;
   topic?: string;
   initialQuery?: string;
@@ -40,23 +43,38 @@ export function LibraryBrowser({
 
   const filters = { query, area: selectedArea, topic: selectedTopic, kind };
   const list = searchLibrary(articles, filters);
+  // Sugestões só da mesma área (quando escolhida), para não mostrar assunto sem relação.
   const suggestions = list.length
     ? []
-    : suggestLibrary(articles, { ...filters, area: "", topic: "", kind: "" });
+    : suggestLibrary(articles, { ...filters, topic: "", kind: "" });
   const words = useMemo(() => searchWords(query), [query]);
   // As novidades oficiais seguem os mesmos filtros de área, subárea e tipo das análises.
   // Sem palavra digitada, mostra as mais recentes (da área escolhida, ou de todas).
-  const radarHits = useMemo(() => {
+  // Se a busca não acha nada nas fontes oficiais, mostra as novidades mais recentes da área.
+  const { radarHits, radarIsLatest, radarIsStj } = useMemo(() => {
     const t = selectedTopic ? getTopic(selectedTopic) : undefined;
     const items = radar.data?.items ?? [];
-    const base = words.length
-      ? searchRadar(items, words, selectedArea || undefined)
-      : radarForArea(legalItems(items), selectedArea || undefined);
-    return base
-      .filter((i) => radarMatchesKind(i, kind))
-      .filter((i) => !t || textMatchesTopic(indexText(i.title), t))
-      .slice(0, 6);
+    const refine = (list: RadarItem[]) =>
+      list
+        .filter((i) => radarMatchesKind(i, kind))
+        .filter((i) => !t || textMatchesTopic(indexText(i.title), t));
+    const latest = () => {
+      const area = selectedArea || undefined;
+      const inTopic = refine(radarForArea(legalItems(items), area));
+      if (inTopic.length) return { list: inTopic, stj: false };
+      const inArea = radarForArea(legalItems(items), area).filter((i) => radarMatchesKind(i, kind));
+      // Área sem notícia recente: mostra os últimos informativos de jurisprudência do STJ.
+      return inArea.length
+        ? { list: inArea, stj: false }
+        : { list: radarForArea(items.filter((i) => i.kind === "Jurisprudência")), stj: true };
+    };
+    const found = words.length ? refine(searchRadar(items, words, selectedArea || undefined)) : [];
+    if (found.length)
+      return { radarHits: found.slice(0, 6), radarIsLatest: false, radarIsStj: false };
+    const { list, stj } = latest();
+    return { radarHits: list.slice(0, 6), radarIsLatest: true, radarIsStj: stj };
   }, [radar.data, words, selectedArea, selectedTopic, kind]);
+  const areaName = areas.find((a) => a.slug === selectedArea)?.name;
   const laws = useMemo(
     () => searchLaws(words, selectedArea || undefined).slice(0, 6),
     [words, selectedArea],
@@ -165,8 +183,12 @@ export function LibraryBrowser({
           <p aria-live="polite" className="text-sm text-muted-foreground">
             {list.length} {list.length === 1 ? "análise encontrada" : "análises encontradas"}
             {radarHits.length > 0 &&
-              ` · ${radarHits.length} ${radarHits.length === 1 ? "novidade oficial" : "novidades oficiais"}`}
-            {laws.length > 0 && ` · ${laws.length} ${laws.length === 1 ? "lei" : "leis"}`}
+              ` · ${radarHits.length} ${radarHits.length === 1 ? "novidade oficial" : "novidades oficiais"}${
+                radarIsLatest && words.length ? " recentes" : ""
+              }`}
+            {withLaws &&
+              laws.length > 0 &&
+              ` · ${laws.length} ${laws.length === 1 ? "lei" : "leis"}`}
           </p>
           {filtered && (
             <Button variant="ghost" size="sm" onClick={reset}>
@@ -177,60 +199,76 @@ export function LibraryBrowser({
         </div>
       </div>
 
-      {list.length > 0 && (
-        <div className="grid gap-10 sm:grid-cols-2">
-          {list.map((a) => (
-            <ArticleCard key={a.slug} article={a} />
-          ))}
-        </div>
-      )}
-
-      {!list.length && (
-        <div className="rounded-2xl border border-dashed border-border p-6">
-          <p className="text-ink">
-            {articles.length
-              ? "Ainda não há análise do escritório publicada com esses filtros."
-              : "As análises aguardam revisão editorial do Dr. Domingos."}
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Novas análises são publicadas após revisão. Veja abaixo as novidades oficiais e a
-            legislação da área.
-          </p>
-          {suggestions.length > 0 && (
-            <div className="mt-6">
-              <p className="text-sm font-medium">Talvez você procure:</p>
-              <div className="mt-4 grid gap-8 sm:grid-cols-2">
-                {suggestions.slice(0, 4).map((a) => (
-                  <ArticleCard key={a.slug} article={a} />
-                ))}
+      <section aria-labelledby="lib-analises">
+        <SectionTitle id="lib-analises" step={1} count={list.length}>
+          Análises do escritório
+        </SectionTitle>
+        {list.length > 0 ? (
+          <div className="mt-6 grid gap-10 sm:grid-cols-2">
+            {list.map((a) => (
+              <ArticleCard key={a.slug} article={a} />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-4 rounded-xl border border-dashed border-border p-5 text-sm">
+            <p className="text-ink">
+              {articles.length
+                ? `Ainda não há análise do escritório publicada${areaName ? ` em ${areaName}` : ""} com essa pesquisa.`
+                : "As análises aguardam revisão editorial do Dr. Domingos."}
+            </p>
+            <p className="mt-1 text-muted-foreground">
+              As análises são publicadas depois da revisão do Dr. Domingos. Enquanto isso, veja
+              abaixo as novidades oficiais e a legislação.
+            </p>
+            {suggestions.length > 0 && (
+              <div className="mt-6">
+                <p className="font-medium">Análises próximas do que você buscou:</p>
+                <div className="mt-4 grid gap-8 sm:grid-cols-2">
+                  {suggestions.slice(0, 2).map((a) => (
+                    <ArticleCard key={a.slug} article={a} />
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
-          {filtered && (
-            <Button variant="outline" size="sm" className="mt-6" onClick={reset}>
-              Limpar filtros
-            </Button>
-          )}
-        </div>
-      )}
+            )}
+          </div>
+        )}
+      </section>
 
-      {radarHits.length > 0 && (
-        <div>
-          <p className="text-sm font-medium">
-            {words.length
-              ? "Nas fontes oficiais"
-              : `Novidades oficiais${selectedArea ? " da área" : ""}, atualizadas automaticamente`}
-          </p>
+      <section aria-labelledby="lib-novidades">
+        <SectionTitle id="lib-novidades" step={2} count={radarHits.length}>
+          Novidades oficiais
+        </SectionTitle>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {radarIsStj
+            ? "Sem notícia recente desta área. Veja os últimos informativos de jurisprudência do STJ, atualizados automaticamente."
+            : radarIsLatest
+              ? `Mais recentes${areaName ? ` de ${areaName}` : ""}, atualizadas automaticamente a cada 30 minutos (STJ, Câmara, Senado e Agência Brasil).`
+              : "Publicações oficiais que contêm as palavras pesquisadas."}
+          {radarIsLatest &&
+            !radarIsStj &&
+            words.length > 0 &&
+            " Nenhuma trazia exatamente as palavras pesquisadas."}
+        </p>
+        {radar.isPending ? (
+          <p className="mt-4 text-sm text-muted-foreground">Carregando novidades oficiais…</p>
+        ) : radarHits.length > 0 ? (
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {radarHits.map((i) => (
               <RadarCard key={i.url} item={i} />
             ))}
           </div>
-        </div>
-      )}
-      {laws.length > 0 && (
-        <div>
-          <p className="text-sm font-medium">Legislação oficial</p>
+        ) : (
+          <p className="mt-4 text-sm text-muted-foreground">
+            Nenhuma novidade oficial desta área nos últimos dias.
+          </p>
+        )}
+      </section>
+
+      {withLaws && laws.length > 0 && (
+        <section aria-labelledby="lib-leis">
+          <SectionTitle id="lib-leis" step={3} count={laws.length}>
+            Legislação oficial
+          </SectionTitle>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {laws.map((l) => (
               <li key={`${l.area}-${l.url}`}>
@@ -255,8 +293,30 @@ export function LibraryBrowser({
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       )}
     </div>
+  );
+}
+
+function SectionTitle({
+  id,
+  step,
+  count,
+  children,
+}: {
+  id: string;
+  step: number;
+  count: number;
+  children: string;
+}) {
+  return (
+    <h2 id={id} className="flex items-baseline gap-3 border-t border-border pt-6 text-2xl text-ink">
+      <span aria-hidden className="font-sans text-sm text-gold-deep">
+        {step}.
+      </span>
+      {children}
+      <span className="font-sans text-sm text-muted-foreground">({count})</span>
+    </h2>
   );
 }

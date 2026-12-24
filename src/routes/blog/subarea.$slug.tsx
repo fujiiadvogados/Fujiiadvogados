@@ -4,7 +4,7 @@ import { Page } from "@/components/blog-shell";
 import { AreaHero } from "@/components/area-hero";
 import { LibraryBrowser } from "@/components/library-browser";
 import { LegalConsultation } from "@/components/legal-consultation";
-import { AreaRadar, OfficialLinks } from "@/components/official-radar";
+import { OfficialLinks } from "@/components/official-radar";
 import { getArea } from "@/lib/content";
 import { getTopic } from "@/lib/library-search";
 import { publicArticles } from "@/lib/editorial.functions";
@@ -53,8 +53,7 @@ function Subarea() {
         description={`Análises do escritório, novidades oficiais e legislação sobre ${topic.name.toLowerCase()}.`}
       />
       <section className="mx-auto max-w-5xl px-5 py-12">
-        <LibraryBrowser articles={articles} area={area.slug} topic={topic.slug} />
-        <AreaRadar area={area.slug} topic={topic.slug} />
+        <LibraryBrowser articles={articles} area={area.slug} topic={topic.slug} withLaws={false} />
         <OfficialLinks area={area.slug} />
       </section>
       <LegalConsultation articles={articles} />
