@@ -592,8 +592,8 @@ export const articles: Article[] = [
     ],
   },
   {
-    // Rascunho preparado a pedido do Dr. Domingos (2026-12-24): aguarda revisão antes de publicar.
-    status: "rascunho",
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
     slug: "redirecionamento-execucao-fiscal-socio-tema-981",
     topics: ["execucao-fiscal", "defesas-na-execucao-fiscal"],
     officialSources: [
@@ -685,8 +685,8 @@ export const articles: Article[] = [
     ],
   },
   {
-    // Rascunho preparado a pedido do Dr. Domingos (2026-12-24): aguarda revisão antes de publicar.
-    status: "rascunho",
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
     slug: "voo-internacional-dano-moral-temas-210-1240-stf",
     topics: ["bagagem-e-reembolso", "atrasos-e-cancelamentos"],
     officialSources: [
@@ -758,8 +758,8 @@ export const articles: Article[] = [
     ],
   },
   {
-    // Rascunho preparado a pedido do Dr. Domingos (2026-12-24): aguarda revisão antes de publicar.
-    status: "rascunho",
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
     slug: "icms-st-difal-base-pis-cofins-temas-1125-1372",
     topics: ["tributos-e-creditos"],
     officialSources: [
@@ -838,8 +838,8 @@ export const articles: Article[] = [
     ],
   },
   {
-    // Rascunho preparado a pedido do Dr. Domingos (2026-12-24): aguarda revisão antes de publicar.
-    status: "rascunho",
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
     slug: "posse-bem-publico-terra-rural-sumulas-619-637",
     topics: ["regularizacao-fundiaria", "propriedade-rural"],
     officialSources: [
@@ -918,8 +918,8 @@ export const articles: Article[] = [
     ],
   },
   {
-    // Rascunho preparado a pedido do Dr. Domingos (2026-12-24): aguarda revisão antes de publicar.
-    status: "rascunho",
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
     slug: "alongamento-divida-rural-capitalizacao-sumulas-298-93",
     topics: ["renegociacao-dividas-rurais", "credito-e-cpr"],
     officialSources: [
@@ -980,8 +980,8 @@ export const articles: Article[] = [
     ],
   },
   {
-    // Rascunho preparado a pedido do Dr. Domingos (2026-12-24): aguarda revisão antes de publicar.
-    status: "rascunho",
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
     slug: "golpes-fraudes-bancarias-sumula-479",
     topics: ["golpes-e-fraudes"],
     officialSources: [
@@ -1044,8 +1044,8 @@ export const articles: Article[] = [
     ],
   },
   {
-    // Rascunho preparado a pedido do Dr. Domingos (2026-12-24): aguarda revisão antes de publicar.
-    status: "rascunho",
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
     slug: "aposentadoria-rural-prova-sumulas-149-577",
     topics: ["aposentadorias-e-revisoes"],
     officialSources: [
@@ -1102,8 +1102,8 @@ export const articles: Article[] = [
     ],
   },
   {
-    // Rascunho preparado a pedido do Dr. Domingos (2026-12-24): aguarda revisão antes de publicar.
-    status: "rascunho",
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
     slug: "plano-saude-carencia-urgencia-internacao-sumulas-597-302",
     topics: ["planos-de-saude"],
     officialSources: [
@@ -1171,8 +1171,8 @@ export const articles: Article[] = [
     ],
   },
   {
-    // Rascunho preparado a pedido do Dr. Domingos (2026-12-24): aguarda revisão antes de publicar.
-    status: "rascunho",
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
     slug: "negativacao-indevida-dano-moral-sumulas-359-385",
     topics: ["cobranca-e-negativacao"],
     officialSources: [
