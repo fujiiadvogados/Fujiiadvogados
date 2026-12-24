@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { Page } from "@/components/blog-shell";
@@ -7,17 +7,16 @@ import { LibraryBrowser } from "@/components/library-browser";
 import { LegalConsultation } from "@/components/legal-consultation";
 import { OfficialLinks } from "@/components/official-radar";
 import { articleInTopic, topics } from "@/lib/library-search";
-import { getArea, isActiveArea } from "@/lib/blog-meta";
+import { getArea } from "@/lib/blog-meta";
 import { areaShareImage } from "@/lib/areas";
 import { breadcrumbJsonLd, pageHead, publicPageHeaders } from "@/lib/seo";
-import { publicArticles } from "@/lib/editorial.functions";
+import { publicArticlesWithRetired } from "@/lib/editorial.functions";
 
 export const Route = createFileRoute("/blog/area/$slug")({
   loader: async ({ params }) => {
     const area = getArea(params.slug);
-    if (area && !isActiveArea(area.slug)) throw redirect({ to: "/blog" });
     if (!area) throw notFound();
-    return { area, articles: await publicArticles() };
+    return { area, articles: await publicArticlesWithRetired() };
   },
   headers: publicPageHeaders,
   head: ({ loaderData }) => {

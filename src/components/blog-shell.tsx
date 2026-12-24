@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant";
-import { areas, formatDate, getArea, type Article } from "@/lib/blog-meta";
+import { blogAreas, formatDate, getArea, type Article } from "@/lib/blog-meta";
 import { areaIcon } from "@/lib/area-icons";
 
 /** Navegação própria do blog, exibida logo abaixo do cabeçalho do site. */
@@ -28,7 +28,7 @@ export function BlogNav() {
           Biblioteca
         </Link>
         <span aria-hidden className="h-4 w-px shrink-0 bg-border" />
-        {areas.map((a) => {
+        {blogAreas.map((a) => {
           const Icon = areaIcon(a.slug);
           return (
             <Link

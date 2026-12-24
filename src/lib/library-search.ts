@@ -182,6 +182,65 @@ export const topics: Topic[] = [
     ],
   },
 
+  // Temas só do blog (Civil e Trabalho), fora das áreas do site.
+  {
+    slug: "responsabilidade-civil",
+    area: "civil",
+    name: "Responsabilidade civil e dano moral",
+    terms: [
+      "responsabilidade civil",
+      "dano moral",
+      "dano material",
+      "dano estético",
+      "indenização",
+      "prescrição",
+      "juros moratórios",
+    ],
+  },
+  {
+    slug: "contratos-civis",
+    area: "civil",
+    name: "Contratos, obrigações e locação",
+    terms: ["contrato", "inadimplemento", "obrigação", "locação", "inquilinato", "aluguel"],
+  },
+  {
+    slug: "personalidade-e-sucessao",
+    area: "civil",
+    name: "Imagem, honra e herdeiros",
+    terms: ["imagem", "honra", "herdeiros", "falecimento", "herança", "pessoa jurídica"],
+  },
+  {
+    slug: "terceirizacao-e-vinculo",
+    area: "trabalhista",
+    name: "Terceirização e vínculo de emprego",
+    terms: [
+      "terceirização",
+      "terceirizada",
+      "tomador",
+      "vínculo",
+      "pejotização",
+      "responsabilidade subsidiária",
+    ],
+  },
+  {
+    slug: "negociacao-coletiva",
+    area: "trabalhista",
+    name: "Negociação coletiva e sindicatos",
+    terms: [
+      "convenção coletiva",
+      "acordo coletivo",
+      "norma coletiva",
+      "negociado",
+      "sindicato",
+      "contribuição confederativa",
+    ],
+  },
+  {
+    slug: "acidente-fgts-competencia",
+    area: "trabalhista",
+    name: "Acidente de trabalho, FGTS e competência",
+    terms: ["acidente de trabalho", "fgts", "pis", "competência", "justiça do trabalho"],
+  },
   {
     slug: "planos-de-saude",
     area: "saude",

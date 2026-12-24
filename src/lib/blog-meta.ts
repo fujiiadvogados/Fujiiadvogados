@@ -71,9 +71,9 @@ export const areas: Area[] = [
 ];
 
 /**
- * Temas só do blog (Civil e Trabalho), por decisão do Dr. Domingos (2026-12-24): as análises
- * aparecem na lista do blog, na biblioteca (pesquisa e filtro "Outros temas do blog") e no
- * sitemap, mas ficam fora das áreas do site (menus, carrossel, páginas /areas e home).
+ * Temas só do blog (Civil e Trabalho), por decisão do Dr. Domingos (2026-12-24): no blog são
+ * áreas completas (página /blog/area, subáreas, súmulas e teses, radar, biblioteca e sitemap),
+ * mas ficam fora das áreas do site (menus, carrossel, páginas /areas e home do site).
  */
 export const retiredAreas: Area[] = [
   {
@@ -128,6 +128,9 @@ export type Article = {
   /** Subáreas do blog (slugs de src/lib/library-search.ts) a que a análise pertence. */
   topics?: string[];
 };
+
+/** Todas as áreas do blog: as 9 do site e, depois, os temas só do blog (Civil e Trabalho). */
+export const blogAreas: Area[] = [...areas, ...retiredAreas];
 
 export const getArea = (slug: string) =>
   areas.find((a) => a.slug === slug) ?? retiredAreas.find((a) => a.slug === slug);

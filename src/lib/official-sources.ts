@@ -17,6 +17,25 @@ export const COURT_REPOSITORIES: OfficialLink[] = [
 ];
 
 export const OFFICIAL_LINKS: Record<string, OfficialLink[]> = {
+  // Temas só do blog (Civil e Trabalho).
+  civil: [
+    { label: "Código Civil (Lei 10.406/2002)", url: `${P}/leis/2002/l10406compilada.htm` },
+    { label: "Lei do Inquilinato (Lei 8.245/1991)", url: `${P}/leis/l8245.htm` },
+  ],
+  trabalhista: [
+    {
+      label: "Consolidação das Leis do Trabalho (Decreto-Lei 5.452/1943)",
+      url: `${P}/decreto-lei/del5452compilado.htm`,
+    },
+    {
+      label: "Reforma Trabalhista (Lei 13.467/2017)",
+      url: `${P}/_ato2015-2018/2017/lei/l13467.htm`,
+    },
+    {
+      label: "Lei da Terceirização e do Trabalho Temporário (Lei 6.019/1974)",
+      url: `${P}/leis/l6019.htm`,
+    },
+  ],
   "execucoes-fiscais": [
     { label: "Lei de Execução Fiscal (Lei 6.830/1980)", url: `${P}/leis/l6830.htm` },
     {

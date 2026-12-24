@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { AREAS } from "@/lib/areas";
-import { areas as blogAreas, lastRevisionDate } from "@/lib/blog-meta";
+import { blogAreas, lastRevisionDate } from "@/lib/blog-meta";
 import { visibleArticles } from "@/lib/content";
 import { articleInTopic, topics } from "@/lib/library-search";
 import { SITE_URL } from "@/lib/site";

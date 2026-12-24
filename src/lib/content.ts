@@ -129,6 +129,7 @@ export const articles: Article[] = [
   {
     status: "publicado",
     slug: "prescricao-responsabilidade-contratual-extracontratual",
+    topics: ["responsabilidade-civil", "contratos-civis"],
     officialSources: [
       {
         label: "Planalto · Código Civil (arts. 205 e 206)",
@@ -307,6 +308,7 @@ export const articles: Article[] = [
   {
     status: "publicado",
     slug: "terceirizacao-sumula-331-tst",
+    topics: ["terceirizacao-e-vinculo"],
     officialSources: [
       {
         label: "Planalto · Lei 6.019/1974 (art. 5º-A, §5º)",
@@ -1114,6 +1116,159 @@ export const articles: Article[] = [
           "Emitir o relatório completo nos cadastros (Serasa, SPC, Boa Vista) e ver todas as anotações e datas.",
           "Reunir comprovantes de pagamento ou provas de que a dívida não existe.",
           "Guardar o contato com a empresa credora e os protocolos.",
+        ],
+      },
+    ],
+  },
+  {
+    // Publicação automática: conteúdo conferido em fonte oficial (decisão do Dr. Domingos em 2026-12-24).
+    status: "publicado",
+    slug: "dano-moral-cumulacao-juros-correcao-herdeiros-sumulas-stj",
+    topics: ["responsabilidade-civil", "personalidade-e-sucessao"],
+    officialSources: [
+      {
+        label: "STJ · Súmula 37",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=37",
+      },
+      {
+        label: "STJ · Súmula 54",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=54",
+      },
+      {
+        label: "STJ · Súmula 362",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=362",
+      },
+      {
+        label: "STJ · Súmula 642",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=642",
+      },
+      {
+        label: "Planalto · Código Civil",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+      },
+    ],
+    area: "civil",
+    title:
+      "Indenização por dano moral: o que o STJ já pacificou sobre cumulação, juros, correção e herdeiros",
+    excerpt:
+      "Dano material e moral podem ser pedidos juntos, os juros contam do evento danoso no ilícito extracontratual e os herdeiros podem seguir com a ação. Veja as súmulas do STJ.",
+    date: "2026-12-24",
+    readMinutes: 6,
+    type: "Análise",
+    references: [
+      "STJ, Súmula 37",
+      "STJ, Súmula 54",
+      "STJ, Súmula 362",
+      "STJ, Súmula 387",
+      "STJ, Súmula 227",
+      "STJ, Súmula 642",
+    ],
+    sections: [
+      {
+        heading: "Danos diferentes podem ser pedidos juntos",
+        paragraphs: [
+          "Um mesmo fato pode causar prejuízo financeiro e sofrimento. O STJ admite pedir as duas indenizações no mesmo processo, e também somar o dano estético ao dano moral (Súmula 387: “É lícita a cumulação das indenizações de dano estético e dano moral.”).",
+          "A empresa também pode ser indenizada por abalo à sua reputação: “A pessoa jurídica pode sofrer dano moral.” (Súmula 227).",
+        ],
+        quote:
+          "São cumuláveis as indenizações por dano material e dano moral oriundos do mesmo fato.",
+      },
+      {
+        heading: "Juros e correção monetária",
+        paragraphs: [
+          "Quando não há contrato entre as partes (responsabilidade extracontratual), a Súmula 54 diz: “Os juros moratórios fluem a partir do evento danoso, em caso de responsabilidade extracontratual.”",
+          "Já a correção do valor do dano moral começa quando o juiz fixa a indenização. É a Súmula 362: “A correção monetária do valor da indenização do dano moral incide desde a data do arbitramento.”",
+        ],
+      },
+      {
+        heading: "Quando a vítima falece",
+        paragraphs: [
+          "O direito à indenização não se perde com a morte do titular. A Súmula 642 é expressa:",
+        ],
+        quote:
+          "O direito à indenização por danos morais transmite-se com o falecimento do titular, possuindo os herdeiros da vítima legitimidade ativa para ajuizar ou prosseguir a ação indenizatória.",
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: [
+          "As súmulas resolvem pontos de cálculo e de legitimidade, mas o valor da indenização depende das provas de cada caso. Também é preciso observar o prazo de prescrição, explicado na análise sobre três ou dez anos.",
+        ],
+        bullets: [
+          "Separar no pedido o que é dano material, dano moral e dano estético.",
+          "Guardar a data do fato: ela pode marcar o início dos juros.",
+          "Se a vítima faleceu, reunir os documentos dos herdeiros para propor ou continuar a ação.",
+        ],
+      },
+    ],
+  },
+  {
+    // Publicação automática: conteúdo conferido em fonte oficial (decisão do Dr. Domingos em 2026-12-24).
+    status: "publicado",
+    slug: "negociado-sobre-legislado-tema-1046-stf",
+    topics: ["negociacao-coletiva"],
+    officialSources: [
+      {
+        label: "STF · ARE 1.121.633 (Tema 1.046)",
+        url: "https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=767270315",
+      },
+      {
+        label: "STF · ADPF 381",
+        url: "https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=767270491",
+      },
+      {
+        label: "Planalto · CLT (arts. 611-A e 611-B)",
+        url: "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      },
+      {
+        label: "Planalto · Lei 13.467/2017 (Reforma Trabalhista)",
+        url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13467.htm",
+      },
+    ],
+    area: "trabalhista",
+    title:
+      "Negociado sobre o legislado: o que a convenção coletiva pode mudar, segundo o Tema 1.046 do STF",
+    excerpt:
+      "O STF validou acordos e convenções que limitam direitos trabalhistas, desde que respeitados os direitos absolutamente indisponíveis. Entenda o alcance e os limites.",
+    date: "2026-12-24",
+    readMinutes: 6,
+    type: "Análise",
+    references: [
+      "CLT, arts. 611-A e 611-B (Lei 13.467/2017)",
+      "STF, ARE 1.121.633 (Tema 1.046, 2022)",
+      "STF, ADPF 381 (2022)",
+      "STF, Súmula Vinculante 40",
+    ],
+    sections: [
+      {
+        heading: "Fundamentação legal",
+        paragraphs: [
+          "A Reforma Trabalhista (Lei 13.467/2017) incluiu na CLT o art. 611-A, que lista temas em que a convenção ou o acordo coletivo prevalece sobre a lei, e o art. 611-B, que lista o que não pode ser suprimido ou reduzido por negociação coletiva.",
+        ],
+      },
+      {
+        heading: "A tese do STF",
+        paragraphs: [
+          "Em 2 de junho de 2022, no ARE 1.121.633, o Plenário fixou por unanimidade a tese do Tema 1.046 da repercussão geral (no mérito, ficaram vencidos os Ministros Edson Fachin e Rosa Weber):",
+        ],
+        quote:
+          "São constitucionais os acordos e as convenções coletivos que, ao considerarem a adequação setorial negociada, pactuam limitações ou afastamentos de direitos trabalhistas, independentemente da explicitação especificada de vantagens compensatórias, desde que respeitados os direitos absolutamente indisponíveis.",
+      },
+      {
+        heading: "Os limites",
+        paragraphs: [
+          "A tese não autoriza qualquer cláusula. O limite são os direitos absolutamente indisponíveis, e o próprio STF já aplicou essa fronteira: na ADPF 381, julgada em 2022, considerou inadmissível afastar por negociação coletiva o controle do horário de trabalho de motoristas profissionais empregados no período anterior à Lei 12.619/2012.",
+          "No campo sindical, a Súmula Vinculante 40 continua valendo: “A contribuição confederativa de que trata o art. 8º, IV, da Constituição Federal, só é exigível dos filiados ao sindicato respectivo.”",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: [
+          "Para empresas e trabalhadores, a norma coletiva ganhou força, mas cada cláusula precisa ser lida à luz dos arts. 611-A e 611-B da CLT.",
+        ],
+        bullets: [
+          "Conferir a convenção ou o acordo coletivo vigente da categoria e o período de validade.",
+          "Verificar se a cláusula trata de tema permitido (art. 611-A) ou proibido (art. 611-B).",
+          "Guardar recibos, controles de jornada e comunicações do sindicato.",
         ],
       },
     ],

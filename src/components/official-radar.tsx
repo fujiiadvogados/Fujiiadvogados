@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ExternalLink, Radio } from "lucide-react";
 
-import { areas } from "@/lib/blog-meta";
+import { blogAreas } from "@/lib/blog-meta";
 import { areaIcon } from "@/lib/area-icons";
 import { getTopic, textMatchesTopic } from "@/lib/library-search";
 import { radarForArea, type RadarItem, type RadarResult } from "@/lib/radar";
@@ -212,7 +212,7 @@ export function RadarPanel() {
         aria-label="Filtrar por área"
         className="mt-6 flex gap-2 overflow-x-auto pb-2"
       >
-        {[{ slug: "", short: "Todas" }, ...areas].map((a) => {
+        {[{ slug: "", short: "Todas" }, ...blogAreas].map((a) => {
           const Icon = a.slug ? areaIcon(a.slug) : Radio;
           const active = area === a.slug;
           return (

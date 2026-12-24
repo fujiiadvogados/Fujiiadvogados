@@ -9,7 +9,7 @@ import { getArea } from "@/lib/blog-meta";
 import { getTopic } from "@/lib/library-search";
 import { areaShareImage } from "@/lib/areas";
 import { breadcrumbJsonLd, pageHead, publicPageHeaders } from "@/lib/seo";
-import { publicArticles } from "@/lib/editorial.functions";
+import { publicArticlesWithRetired } from "@/lib/editorial.functions";
 
 export const Route = createFileRoute("/blog/subarea/$slug")({
   loader: async ({ params }) => {
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/blog/subarea/$slug")({
     if (!topic) throw notFound();
     const area = getArea(topic.area);
     if (!area) throw notFound();
-    return { topic, area, articles: await publicArticles() };
+    return { topic, area, articles: await publicArticlesWithRetired() };
   },
   headers: publicPageHeaders,
   head: ({ loaderData }) => {

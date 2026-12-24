@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { areas } from "@/lib/content";
+import { blogAreas } from "@/lib/blog-meta";
 import { getTopic } from "@/lib/library-search";
 import { precedentMatchesKind, precedents, searchPrecedents } from "@/lib/precedents";
 import { searchWords } from "@/lib/text";
 
 describe("catálogo de precedentes", () => {
-  it("cobre as 9 áreas com pelo menos 2 itens cada", () => {
-    for (const a of areas) {
+  it("cobre as 9 áreas e os temas só do blog com pelo menos 2 itens cada", () => {
+    for (const a of blogAreas) {
       expect(
         precedents.filter((p) => p.areas.includes(a.slug)).length,
         a.slug,
@@ -15,8 +15,8 @@ describe("catálogo de precedentes", () => {
     }
   });
 
-  it("usa só áreas ativas, subáreas da área principal e links oficiais", () => {
-    const slugs = new Set(areas.map((a) => a.slug));
+  it("usa só áreas do blog, subáreas da área principal e links oficiais", () => {
+    const slugs = new Set(blogAreas.map((a) => a.slug));
     const ids = new Set<string>();
     for (const p of precedents) {
       expect(ids.has(p.id), p.id).toBe(false);
@@ -43,6 +43,15 @@ describe("catálogo de precedentes", () => {
       searchPrecedents({ words: searchWords("ICMS"), area: "tributario" }).length,
     ).toBeGreaterThanOrEqual(3);
     expect(searchPrecedents({ words: [], area: "bancario", kind: "Tese" })).toEqual([]);
+    expect(
+      searchPrecedents({
+        words: searchWords("acordos convenções"),
+        area: "trabalhista",
+      }).map((p) => p.id),
+    ).toContain("stf-tema-1046");
+    expect(
+      searchPrecedents({ words: [], area: "civil", topic: "personalidade-e-sucessao" }).length,
+    ).toBe(3);
   });
 
   it("vinculantes primeiro e tipo Análise não mostra precedentes", () => {
