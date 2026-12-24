@@ -112,12 +112,6 @@ const sizeLabel = (bytes: number) => `${Math.floor(bytes / 1048576)} MB`;
 const POLL_OPEN_MS = 5000;
 const POLL_CLOSED_MS = 30000;
 
-const MENU: { label: string; action: Action }[] = [
-  { label: "Atendimento", action: { kind: "attend" } },
-  { label: "Agendamento", action: { kind: "schedule" } },
-  { label: "Conversar com a equipe", action: { kind: "live" } },
-];
-
 const ATTEND = `Fale agora com a nossa equipe pelo WhatsApp ${PHONE_LABEL}. Atendemos ${OFFICE_HOURS.charAt(0).toLowerCase()}${OFFICE_HOURS.slice(1)}`;
 
 /** Botões flutuantes (WhatsApp e Chat): pílula com ícone e rótulo, mesmo tamanho nos dois. */
@@ -128,9 +122,9 @@ const chipClass =
   "inline-flex min-h-10 items-center rounded-full border border-primary/20 bg-card px-3.5 py-1.5 text-left text-sm text-primary transition-colors duration-200 hover:border-gold hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
 /**
- * Chat de atendimento: botões flutuantes no canto inferior direito (WhatsApp e chat). O chat tem três
- * opções: atendimento pelo WhatsApp, agendamento (mensagem pronta para WhatsApp ou e-mail) e conversa
- * com a equipe pela central do CRM (quando o CRM está ligado; senão, encaminha ao WhatsApp).
+ * Chat de atendimento: botões flutuantes no canto inferior direito (WhatsApp e chat). Sem atalhos:
+ * o visitante escreve direto no campo de mensagem. Agendamento e WhatsApp seguem disponíveis
+ * quando a própria conversa pede (por exemplo, "quero marcar um horário").
  */
 export function ChatAssistant() {
   const [open, setOpen] = useState(false);
@@ -623,8 +617,6 @@ export function ChatAssistant() {
   };
 
   const last = messages.at(-1);
-  // A conversa começou quando o visitante já escreveu ou escolheu algo.
-  const conversationStarted = messages.some((m) => m.from === "user");
   const placeholder =
     step.kind === "live"
       ? "Mensagem para a equipe"
@@ -871,9 +863,9 @@ export function ChatAssistant() {
                 <button
                   type="button"
                   className={chipClass}
-                  onClick={() => choose("Voltar ao menu", { kind: "menu" })}
+                  onClick={() => choose("Voltar", { kind: "menu" })}
                 >
-                  Voltar ao menu
+                  Voltar
                 </button>
               </div>
             )}
@@ -882,21 +874,6 @@ export function ChatAssistant() {
                 <button type="button" className={chipClass} onClick={skipSummary}>
                   Pular
                 </button>
-              </div>
-            )}
-            {/* Menu só antes da primeira mensagem do visitante: depois, a conversa ocupa o espaço. */}
-            {step.kind === "idle" && !conversationStarted && last?.from === "bot" && !thinking && (
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Opções">
-                {MENU.map((o) => (
-                  <button
-                    key={o.label}
-                    type="button"
-                    className={chipClass}
-                    onClick={() => choose(o.label, o.action)}
-                  >
-                    {o.label}
-                  </button>
-                ))}
               </div>
             )}
           </div>
