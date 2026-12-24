@@ -4,13 +4,13 @@ import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant";
-import { areas, formatDate, getArea, type Article } from "@/lib/content";
+import { areas, formatDate, getArea, type Article } from "@/lib/blog-meta";
 import { areaIcon } from "@/lib/area-icons";
 
 /** Navegação própria do blog, exibida logo abaixo do cabeçalho do site. */
 export function BlogNav() {
   return (
-    <div className="border-b border-border bg-background">
+    <nav aria-label="Navegação do blog" className="border-b border-border bg-background">
       <div className="mx-auto flex max-w-6xl items-center gap-6 overflow-x-auto px-5 py-3 text-xs uppercase tracking-[0.18em]">
         <Link
           to="/blog"
@@ -44,7 +44,7 @@ export function BlogNav() {
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 }
 
@@ -56,7 +56,7 @@ function BlogNotice() {
           Conteúdo de caráter informativo e acadêmico. Não substitui a consulta a um advogado para a
           análise do caso concreto.
         </p>
-        <Link className="shrink-0 underline hover:text-foreground" to="/blog/admin">
+        <Link className="shrink-0 underline hover:text-foreground" to="/blog/admin" rel="nofollow">
           Administração editorial
         </Link>
       </div>

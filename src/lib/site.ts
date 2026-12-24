@@ -1,4 +1,5 @@
-export const SITE_URL = "https://fujiiadvogados.com.br";
+/** Endereço oficial com www: o domínio sem www redireciona para ele na Vercel. */
+export const SITE_URL = "https://www.fujiiadvogados.com.br";
 
 /** Número oficial (WhatsApp e telefone): código do país + DDD + número, só dígitos. */
 export const PHONE_E164_DIGITS = "5565992348575";
@@ -56,7 +57,7 @@ export const SOCIAL = {
   facebook: "https://www.facebook.com/fujiiadvogados",
   instagram: "https://www.instagram.com/fujiiadvogados/",
   tiktok: "https://www.tiktok.com/@fujii.advogados",
-  blog: "https://fujiiadvogados.com.br/blog",
+  blog: `${SITE_URL}/blog`,
 };
 
 export const SOCIAL_HANDLES = {

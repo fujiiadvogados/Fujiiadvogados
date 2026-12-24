@@ -1,4 +1,4 @@
-import { getArea, type Article } from "./content";
+import { getArea, type Article } from "./blog-meta";
 import { OFFICIAL_LINKS, type OfficialLink } from "./official-sources";
 import { countMatches, indexText, searchWords } from "./text";
 

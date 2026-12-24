@@ -1,7 +1,15 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Page } from "@/components/blog-shell";
-import { formatDate, getArea, lastRevisionDate, visibleRevisions } from "@/lib/content";
+import {
+  formatDate,
+  getArea,
+  isActiveArea,
+  lastRevisionDate,
+  visibleRevisions,
+} from "@/lib/blog-meta";
 
+import { areaShareImage } from "@/lib/areas";
+import { blogPostingJsonLd, breadcrumbJsonLd, pageHead, publicPageHeaders } from "@/lib/seo";
 import { publicArticlesWithRetired } from "@/lib/editorial.functions";
 
 export const Route = createFileRoute("/blog/artigo/$slug")({
@@ -12,25 +20,46 @@ export const Route = createFileRoute("/blog/artigo/$slug")({
     if (!area) throw notFound();
     return { article, area };
   },
+  headers: publicPageHeaders,
   head: ({ loaderData }) => {
-    const t = loaderData ? `${loaderData.article.title} | Fujii` : "Artigo não encontrado";
-    const d = loaderData?.article.excerpt ?? "";
-    return {
-      meta: [
-        { title: t },
-        { name: "description", content: d },
-        { property: "og:title", content: t },
-        { property: "og:description", content: d },
-        { property: "og:type", content: "article" },
-        ...(loaderData?.article
-          ? [{ property: "article:published_time", content: loaderData.article.date }]
-          : []),
-        ...(loaderData?.article && lastRevisionDate(loaderData.article)
-          ? [{ property: "article:modified_time", content: lastRevisionDate(loaderData.article)! }]
-          : []),
-        { name: "twitter:card", content: "summary" },
+    if (!loaderData) {
+      return {
+        meta: [{ title: "Artigo não encontrado | Fujii" }, { name: "robots", content: "noindex" }],
+      };
+    }
+    const { article, area } = loaderData;
+    const path = `/blog/artigo/${article.slug}`;
+    const image = areaShareImage(area.slug);
+    const modified = lastRevisionDate(article);
+    return pageHead({
+      title: `${article.title} | Fujii`,
+      description: article.excerpt,
+      path,
+      image,
+      type: "article",
+      publishedTime: article.date,
+      ...(modified ? { modifiedTime: modified } : {}),
+      jsonLd: [
+        blogPostingJsonLd({
+          title: article.title,
+          description: article.excerpt,
+          path,
+          image,
+          section: area.name,
+          published: article.date,
+          modified,
+        }),
+        breadcrumbJsonLd([
+          { name: "Início", path: "/" },
+          { name: "Blog", path: "/blog" },
+          // As áreas que saíram da lista (Civil e Trabalho) não têm mais página própria.
+          ...(isActiveArea(area.slug)
+            ? [{ name: area.name, path: `/blog/area/${area.slug}` }]
+            : []),
+          { name: article.title, path },
+        ]),
       ],
-    };
+    });
   },
   component: ArticlePage,
 });

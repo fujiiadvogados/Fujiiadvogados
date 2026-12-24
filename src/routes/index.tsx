@@ -15,71 +15,29 @@ import { SocialLinks } from "@/components/social-links";
 import { LocationMap } from "@/components/location-map";
 import { AREAS } from "@/lib/areas";
 import {
-  ADDRESS,
   EMAIL,
   EXTERNAL_LINK,
   FIRM_NAME,
-  MAPS_LINK,
-  OFFICE_COORDS,
-  PHONE_E164_DIGITS,
   PHONE_HREF,
   PHONE_LABEL,
-  SITE_URL,
-  SOCIAL,
   WHATSAPP_LINK,
 } from "@/lib/site";
+import { homeArticles } from "@/lib/editorial.functions";
+import { firmJsonLd, pageHead, publicPageHeaders, websiteJsonLd } from "@/lib/seo";
 import { WhatsappIcon } from "@/components/brand-icons";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Fujii Advocacia & Consultoria Jurídica" },
-      {
-        name: "description",
-        content:
-          "Advocacia e consultoria jurídica em direito tributário e processo tributário, execuções fiscais, agrário, agronegócio, bancário, previdenciário, aéreo, saúde e consumidor. Atendimento presencial e remoto.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:title", content: "Fujii Advocacia & Consultoria Jurídica" },
-      {
-        property: "og:description",
-        content:
-          "Assessoria jurídica estratégica em tributário e processo tributário, execuções fiscais, agrário, agronegócio, bancário, previdenciário, aéreo, saúde e consumidor.",
-      },
-      { property: "og:url", content: `${SITE_URL}/` },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "LegalService",
-          name: "Fujii Advocacia & Consultoria Jurídica",
-          description: "Advocacia e Consultoria Jurídica",
-          url: SITE_URL,
-          telephone: `+${PHONE_E164_DIGITS}`,
-          email: EMAIL,
-          areaServed: "BR",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: `${ADDRESS.street} — ${ADDRESS.neighborhood}`,
-            addressLocality: ADDRESS.city,
-            addressRegion: ADDRESS.stateCode,
-            addressCountry: ADDRESS.countryCode,
-          },
-          geo: {
-            "@type": "GeoCoordinates",
-            latitude: OFFICE_COORDS.lat,
-            longitude: OFFICE_COORDS.lng,
-          },
-          hasMap: MAPS_LINK,
-          sameAs: [SOCIAL.facebook, SOCIAL.instagram, SOCIAL.tiktok],
-        }),
-      },
-    ],
-  }),
+  loader: () => homeArticles().catch(() => []),
+  staleTime: Infinity,
+  headers: publicPageHeaders,
+  head: () =>
+    pageHead({
+      title: "Fujii Advocacia & Consultoria Jurídica | Advogado em Cuiabá (MT)",
+      description:
+        "Advocacia e consultoria em Cuiabá (MT) e remoto: tributário, execuções fiscais, agrário, agronegócio, bancário, previdenciário, aéreo, saúde e consumidor.",
+      path: "/",
+      jsonLd: [firmJsonLd(), websiteJsonLd()],
+    }),
   component: Index,
 });
 
@@ -102,11 +60,12 @@ const TRUST = [
 ];
 
 function Index() {
+  const latest = Route.useLoaderData();
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <SiteHeader />
 
-      <main className="flex-1">
+      <main id="conteudo" className="flex-1">
         <HeroCarousel />
 
         {/* Áreas */}
@@ -153,7 +112,11 @@ function Index() {
               maxDeg={8}
               className="mx-auto w-full max-w-[24rem] sm:max-w-[30rem] md:max-w-[34rem]"
             >
-              <BrandMark alt={FIRM_NAME} className="h-auto w-full" />
+              <BrandMark
+                alt={FIRM_NAME}
+                className="h-auto w-full"
+                sizes="(min-width: 768px) 34rem, 90vw"
+              />
             </Tilt>
 
             <div>
@@ -224,7 +187,7 @@ function Index() {
           </div>
         </section>
 
-        <HomeLibrary />
+        <HomeLibrary latest={latest} />
 
         <LocationMap />
 

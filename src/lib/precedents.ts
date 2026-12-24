@@ -1,4 +1,4 @@
-import { getArea } from "./content";
+import { getArea } from "./blog-meta";
 import { countMatches, indexText } from "./text";
 
 /**

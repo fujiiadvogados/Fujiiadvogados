@@ -41,7 +41,11 @@ export function SiteFooter() {
             >
               {/* Versão em dourado claro da marca: contraste adequado sobre o azul-marinho */}
               <Tilt maxDeg={3}>
-                <BrandMark variant="logo-reverse" className="h-auto w-full" />
+                <BrandMark
+                  variant="logo-reverse"
+                  className="h-auto w-full"
+                  sizes="(min-width: 640px) 26rem, 17rem"
+                />
               </Tilt>
             </Link>
             <div>

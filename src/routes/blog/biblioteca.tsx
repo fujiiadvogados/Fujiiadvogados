@@ -2,20 +2,21 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { Page } from '@/components/blog-shell';
 import { LibraryBrowser } from '@/components/library-browser';
 import { LegalConsultation } from '@/components/legal-consultation';
-import { areas } from '@/lib/content';
+import { areas } from '@/lib/blog-meta';
 import { topics } from '@/lib/library-search';
+import { breadcrumbJsonLd, pageHead, publicPageHeaders } from '@/lib/seo';
 import { publicArticles } from '@/lib/editorial.functions';
 
 export const Route=createFileRoute('/blog/biblioteca')({
   validateSearch:(search:Record<string,unknown>):{q?:string}=>{const q=search['q'];return typeof q==='string'&&q.trim()?{q:q.slice(0,200)}:{};},
   loader:()=>publicArticles(),
-  head:()=>({meta:[
-    {title:'Biblioteca do Blog Fujii — Áreas, subáreas e pesquisa jurídica'},
-    {name:'description',content:'Pesquise análises aprovadas, fundamentos legais, jurisprudência e súmulas nas nove áreas do Blog Fujii. Informação jurídica para cidadãos e empresas.'},
-    {property:'og:title',content:'Biblioteca do Blog Fujii — Pesquisa jurídica'},
-    {property:'og:description',content:'Áreas, subáreas, jurisprudência e análises aprovadas para cidadãos e empresas.'},
-    {property:'og:type',content:'website'},{name:'twitter:card',content:'summary'},
-  ]}),component:Library,
+  headers:publicPageHeaders,
+  head:()=>pageHead({
+    title:'Biblioteca do Blog Fujii — Áreas, subáreas e pesquisa jurídica',
+    description:'Pesquise análises, fundamentos legais, jurisprudência e súmulas nas nove áreas do Blog Fujii. Informação jurídica para cidadãos e empresas.',
+    path:'/blog/biblioteca',
+    jsonLd:[breadcrumbJsonLd([{name:'Início',path:'/'},{name:'Blog',path:'/blog'},{name:'Biblioteca',path:'/blog/biblioteca'}])],
+  }),component:Library,
 });
 function Library(){const articles=Route.useLoaderData();const {q}=Route.useSearch();return <Page>
   <section className="mx-auto max-w-5xl px-5 pt-12 pb-12"><p className="eyebrow">Blog Fujii · Acervo</p><h1 className="mt-4 text-5xl md:text-6xl leading-tight">Biblioteca jurídica</h1><div className="gold-rule my-8 w-20"/><LibraryBrowser articles={articles} initialQuery={q??''}/></section>

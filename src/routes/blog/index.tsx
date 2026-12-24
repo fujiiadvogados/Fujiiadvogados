@@ -4,22 +4,22 @@ import { LegalConsultation } from "@/components/legal-consultation";
 import { AreaLatest, RadarPanel, RadarStatus } from "@/components/official-radar";
 import { Search } from "lucide-react";
 import { areaIcon } from "@/lib/area-icons";
-import { areas, formatDate, getArea } from "@/lib/content";
+import { areas, formatDate, getArea } from "@/lib/blog-meta";
 
+import { breadcrumbJsonLd, pageHead, publicPageHeaders, withFeed } from "@/lib/seo";
 import { publicArticles } from "@/lib/editorial.functions";
 
 export const Route = createFileRoute("/blog/")({
   loader: () => publicArticles(),
-  head: () => ({
-    meta: [
-      { title: "Biblioteca Jurídica Fujii — Análises, jurisprudência e teses" },
-      { name: "description", content: "Análises jurídicas aprofundadas da Fujii Advocacia: fundamentação legal, jurisprudência, controvérsias e consequências práticas em nove áreas do Direito." },
-      { property: "og:title", content: "Biblioteca Jurídica Fujii" },
-      { property: "og:description", content: "Análises jurídicas aprofundadas, jurisprudência, súmulas e teses 2026/2027." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  headers: publicPageHeaders,
+  head: () =>
+    withFeed(pageHead({
+      title: "Biblioteca Jurídica Fujii — Análises, jurisprudência e teses",
+      description:
+        "Análises jurídicas da Fujii Advocacia: fundamentação legal, jurisprudência, controvérsias e consequências práticas em nove áreas do Direito.",
+      path: "/blog",
+      jsonLd: [breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Blog", path: "/blog" }])],
+    })),
   component: Index,
 });
 

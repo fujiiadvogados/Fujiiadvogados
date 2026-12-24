@@ -4,25 +4,15 @@ import { ShieldCheck, Scale, MessageSquare } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant";
-import { SITE_URL } from "@/lib/site";
+import { pageHead, publicPageHeaders } from "@/lib/seo";
 
 const TITLE = "Ética, Moral e Valores — Fujii Advocacia & Consultoria Jurídica";
 const DESCRIPTION =
   "Nosso pacto de integridade: sigilo profissional, prevenção de conflito de interesses, compliance anticorrupção, comunicação clara e honorários justos conforme a OAB.";
 
 export const Route = createFileRoute("/etica")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: `${SITE_URL}/etica` },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/etica` }],
-  }),
+  headers: publicPageHeaders,
+  head: () => pageHead({ title: TITLE, description: DESCRIPTION, path: "/etica" }),
   component: Etica,
 });
 
@@ -64,7 +54,7 @@ function Etica() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader />
 
-      <main className="flex-1">
+      <main id="conteudo" className="flex-1">
         <section className="relative overflow-hidden border-b border-border">
           <div className="pointer-events-none absolute inset-0 bg-[image:var(--gradient-halo)]" />
           <div className="relative mx-auto w-full max-w-[80rem] px-[5vw] py-16 sm:px-8 sm:py-20 xl:px-12">

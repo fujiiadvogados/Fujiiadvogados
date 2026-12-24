@@ -6,7 +6,8 @@ import { BrandMark } from "@/components/brand-mark";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant";
 import { WhatsappIcon } from "@/components/brand-icons";
-import { SITE_URL, WHATSAPP_LINK } from "@/lib/site";
+import { pageHead, publicPageHeaders } from "@/lib/seo";
+import { WHATSAPP_LINK } from "@/lib/site";
 import { AREAS } from "@/lib/areas";
 
 const TITLE = "Quem Somos — Fujii Advocacia & Consultoria Jurídica";
@@ -14,18 +15,8 @@ const DESCRIPTION =
   "Missão, visão, valores e propósito da Fujii Advocacia & Consultoria Jurídica: trabalho técnico, linguagem clara, sigilo profissional e proximidade humana em Cuiabá (MT) e em todo o Brasil.";
 
 export const Route = createFileRoute("/quem-somos")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: `${SITE_URL}/quem-somos` },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/quem-somos` }],
-  }),
+  headers: publicPageHeaders,
+  head: () => pageHead({ title: TITLE, description: DESCRIPTION, path: "/quem-somos" }),
   component: QuemSomos,
 });
 
@@ -59,7 +50,7 @@ function QuemSomos() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader />
 
-      <main className="flex-1">
+      <main id="conteudo" className="flex-1">
         <section className="relative overflow-hidden border-b border-border">
           <div className="pointer-events-none absolute inset-0 bg-[image:var(--gradient-halo)]" />
           <div className="relative mx-auto w-full max-w-[80rem] px-[5vw] py-16 sm:px-8 sm:py-20 xl:px-12">
@@ -92,7 +83,7 @@ function QuemSomos() {
 
         <section className="border-y border-border bg-[image:var(--gradient-veil)] py-16 sm:py-20">
           <div className="mx-auto grid w-full max-w-[80rem] items-center gap-10 px-[5vw] sm:px-8 md:grid-cols-2 xl:px-12">
-            <BrandMark className="mx-auto h-auto w-full max-w-[11rem]" />
+            <BrandMark className="mx-auto h-auto w-full max-w-[11rem]" sizes="11rem" />
             <div>
               <p className="text-xs tracking-[0.28em] text-muted-foreground uppercase">
                 Como trabalhamos

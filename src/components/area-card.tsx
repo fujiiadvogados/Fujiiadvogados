@@ -17,18 +17,33 @@ type AreaCardProps = {
    * a partir de 768 px fica na horizontal, para não deixar espaço vazio ao lado.
    */
   wide?: boolean;
+  /** Cartão visível ao abrir a página: a foto carrega na hora, sem esperar a rolagem. */
+  eager?: boolean;
   className?: string;
 };
 
-export function AreaCard({ area, variant = "full", wide = false, className = "" }: AreaCardProps) {
+export function AreaCard({
+  area,
+  variant = "full",
+  wide = false,
+  eager = false,
+  className = "",
+}: AreaCardProps) {
   return wide ? (
-    <WideAreaCard area={area} variant={variant} className={className} />
+    <WideAreaCard area={area} variant={variant} eager={eager} className={className} />
   ) : (
-    <GridAreaCard area={area} variant={variant} className={className} />
+    <GridAreaCard area={area} variant={variant} eager={eager} className={className} />
   );
 }
 
-type PartProps = { area: Area; variant: "compact" | "full"; className: string };
+type PartProps = {
+  area: Area;
+  variant: "compact" | "full";
+  eager: boolean;
+  className: string;
+};
+
+const PHOTO_SIZES = "(min-width: 1024px) 26rem, (min-width: 640px) 50vw, 90vw";
 
 function CardTitle({ area }: { area: Area }) {
   const Icon = areaIcon(area.slug);
@@ -96,7 +111,7 @@ function AreaLink({ area }: { area: Area }) {
  * da mesma linha e o espaço livre não se acumula num ponto só do cartão.
  * A grade-mãe precisa de `areaCardRows(variant)` linhas por cartão (ver area-grid.ts).
  */
-function GridAreaCard({ area, variant, className }: PartProps) {
+function GridAreaCard({ area, variant, eager, className }: PartProps) {
   const isCompact = variant === "compact";
   return (
     <article
@@ -108,8 +123,11 @@ function GridAreaCard({ area, variant, className }: PartProps) {
       {!isCompact && (
         <img
           src={area.image}
+          srcSet={area.imageSrcSet}
+          sizes={PHOTO_SIZES}
           alt=""
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "auto"}
           decoding="async"
           width={1200}
           height={800}
@@ -142,7 +160,7 @@ function GridAreaCard({ area, variant, className }: PartProps) {
 }
 
 /** Cartão que fecha a grade ocupando a linha inteira, na horizontal a partir de 768 px. */
-function WideAreaCard({ area, variant, className }: PartProps) {
+function WideAreaCard({ area, variant, eager, className }: PartProps) {
   const isCompact = variant === "compact";
   return (
     <article
@@ -152,8 +170,11 @@ function WideAreaCard({ area, variant, className }: PartProps) {
       {!isCompact && (
         <img
           src={area.image}
+          srcSet={area.imageSrcSet}
+          sizes={PHOTO_SIZES}
           alt=""
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "auto"}
           decoding="async"
           width={1200}
           height={800}

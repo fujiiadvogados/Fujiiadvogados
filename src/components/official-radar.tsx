@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ExternalLink, Radio } from "lucide-react";
 
-import { areas } from "@/lib/content";
+import { areas } from "@/lib/blog-meta";
 import { areaIcon } from "@/lib/area-icons";
 import { getTopic, textMatchesTopic } from "@/lib/library-search";
 import { radarForArea, type RadarItem, type RadarResult } from "@/lib/radar";

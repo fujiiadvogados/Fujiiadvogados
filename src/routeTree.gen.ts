@@ -21,6 +21,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogAuthenticatedRouteRouteImport } from './routes/blog/_authenticated/route'
 import { Route as BlogBibliotecaRouteImport } from './routes/blog/biblioteca'
 import { Route as BlogResetPasswordRouteImport } from './routes/blog/reset-password'
+import { Route as BlogRssDotxmlRouteImport } from './routes/blog/rss[.]xml'
 import { Route as ApiPublicConsultaRouteImport } from './routes/api.public.consulta'
 import { Route as ApiPublicRadarRouteImport } from './routes/api.public.radar'
 import { Route as ApiPublicVerificarFontesRouteImport } from './routes/api.public.verificar-fontes'
@@ -92,6 +93,11 @@ const BlogResetPasswordRoute = BlogResetPasswordRouteImport.update({
   path: '/blog/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogRssDotxmlRoute = BlogRssDotxmlRouteImport.update({
+  id: '/blog/rss.xml',
+  path: '/blog/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicConsultaRoute = ApiPublicConsultaRouteImport.update({
   id: '/api/public/consulta',
   path: '/api/public/consulta',
@@ -156,6 +162,7 @@ export interface FileRoutesByFullPath {
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/biblioteca': typeof BlogBibliotecaRoute
   '/blog/reset-password': typeof BlogResetPasswordRoute
+  '/blog/rss.xml': typeof BlogRssDotxmlRoute
   '/areas/': typeof AreasIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
@@ -180,6 +187,7 @@ export interface FileRoutesByTo {
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/biblioteca': typeof BlogBibliotecaRoute
   '/blog/reset-password': typeof BlogResetPasswordRoute
+  '/blog/rss.xml': typeof BlogRssDotxmlRoute
   '/areas': typeof AreasIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
   '/api/public/radar': typeof ApiPublicRadarRoute
@@ -204,6 +212,7 @@ export interface FileRoutesById {
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/biblioteca': typeof BlogBibliotecaRoute
   '/blog/reset-password': typeof BlogResetPasswordRoute
+  '/blog/rss.xml': typeof BlogRssDotxmlRoute
   '/areas/': typeof AreasIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
     | '/areas/$slug'
     | '/blog/biblioteca'
     | '/blog/reset-password'
+    | '/blog/rss.xml'
     | '/areas/'
     | '/blog/'
     | '/api/public/consulta'
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
     | '/areas/$slug'
     | '/blog/biblioteca'
     | '/blog/reset-password'
+    | '/blog/rss.xml'
     | '/areas'
     | '/api/public/consulta'
     | '/api/public/radar'
@@ -277,6 +288,7 @@ export interface FileRouteTypes {
     | '/areas/$slug'
     | '/blog/biblioteca'
     | '/blog/reset-password'
+    | '/blog/rss.xml'
     | '/areas/'
     | '/blog/'
     | '/api/public/consulta'
@@ -302,6 +314,7 @@ export interface RootRouteChildren {
   AreasSlugRoute: typeof AreasSlugRoute
   BlogBibliotecaRoute: typeof BlogBibliotecaRoute
   BlogResetPasswordRoute: typeof BlogResetPasswordRoute
+  BlogRssDotxmlRoute: typeof BlogRssDotxmlRoute
   AreasIndexRoute: typeof AreasIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ApiPublicConsultaRoute: typeof ApiPublicConsultaRoute
@@ -398,6 +411,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/reset-password'
       fullPath: '/blog/reset-password'
       preLoaderRoute: typeof BlogResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/rss.xml': {
+      id: '/blog/rss.xml'
+      path: '/blog/rss.xml'
+      fullPath: '/blog/rss.xml'
+      preLoaderRoute: typeof BlogRssDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/consulta': {
@@ -500,6 +520,7 @@ const rootRouteChildren: RootRouteChildren = {
   AreasSlugRoute: AreasSlugRoute,
   BlogBibliotecaRoute: BlogBibliotecaRoute,
   BlogResetPasswordRoute: BlogResetPasswordRoute,
+  BlogRssDotxmlRoute: BlogRssDotxmlRoute,
   AreasIndexRoute: AreasIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   ApiPublicConsultaRoute: ApiPublicConsultaRoute,

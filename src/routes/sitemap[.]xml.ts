@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { AREAS } from "@/lib/areas";
-import { lastRevisionDate, visibleArticles } from "@/lib/content";
-
-const BASE_URL = "https://fujiiadvogados.com.br";
+import { areas as blogAreas, lastRevisionDate } from "@/lib/blog-meta";
+import { visibleArticles } from "@/lib/content";
+import { articleInTopic, topics } from "@/lib/library-search";
+import { SITE_URL } from "@/lib/site";
 
 interface SitemapEntry {
   path: string;
@@ -16,6 +17,8 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
+        // Só artigos publicados (rascunhos nunca entram no sitemap).
+        const articles = visibleArticles(false);
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/areas", changefreq: "weekly", priority: "0.9" },
@@ -27,8 +30,21 @@ export const Route = createFileRoute("/sitemap.xml")({
             changefreq: "monthly" as const,
             priority: "0.8",
           })),
-          // Só artigos publicados (rascunhos nunca entram no sitemap).
-          ...visibleArticles(false).map((article) => ({
+          { path: "/blog/biblioteca", changefreq: "weekly", priority: "0.6" },
+          ...blogAreas.map((area) => ({
+            path: `/blog/area/${area.slug}`,
+            changefreq: "weekly" as const,
+            priority: "0.6",
+          })),
+          // Subáreas sem nenhuma análise ficam de fora: teriam pouco conteúdo próprio para o Google.
+          ...topics
+            .filter((topic) => articles.some((article) => articleInTopic(article, topic)))
+            .map((topic) => ({
+              path: `/blog/subarea/${topic.slug}`,
+              changefreq: "weekly" as const,
+              priority: "0.5",
+            })),
+          ...articles.map((article) => ({
             path: `/blog/artigo/${article.slug}`,
             changefreq: "monthly" as const,
             priority: "0.6",
@@ -39,7 +55,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls = entries.map((e) =>
           [
             `  <url>`,
-            `    <loc>${BASE_URL}${e.path}</loc>`,
+            `    <loc>${SITE_URL}${e.path}</loc>`,
             e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
