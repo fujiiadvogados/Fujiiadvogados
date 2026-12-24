@@ -3,12 +3,12 @@ import practiceAreas from "../../packages/shared/practice-areas.json";
 import imgPrevidenciario from "@/assets/area-previdenciario.jpg";
 import imgTributario from "@/assets/area-tributario.jpg";
 import imgExecucoes from "@/assets/area-execucoes.jpg";
-import imgAgrario from "@/assets/area-agronegocio.jpg";
-import imgAgronegocio from "@/assets/area-credito-rural.jpg";
-import imgBancario from "@/assets/area-consumidor.jpg";
+import imgAgrario from "@/assets/area-credito-rural.jpg";
+import imgAgronegocio from "@/assets/area-agronegocio.jpg";
+import imgBancario from "@/assets/area-bancario.jpg";
 import imgAereo from "@/assets/area-aereo.jpg";
 import imgSaude from "@/assets/area-medico.jpg";
-import imgConsumidor from "@/assets/area-concessionarias.jpg";
+import imgConsumidor from "@/assets/area-consumidor.jpg";
 
 export type Faq = { q: string; a: string };
 

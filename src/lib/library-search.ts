@@ -1,4 +1,5 @@
 import { getArea, type Article } from "./content";
+import { OFFICIAL_LINKS, type OfficialLink } from "./official-sources";
 import { countMatches, indexText, searchWords } from "./text";
 
 export { normalizeSearch } from "./text";
@@ -295,4 +296,32 @@ export function suggestLibrary(articles: Article[], filters: Filters): Article[]
     .filter((r) => r.score > 0)
     .sort((x, y) => y.score - x.score)
     .map((r) => r.a);
+}
+
+export type LawHit = OfficialLink & { area: string };
+
+const LAW_INDEX: { law: LawHit; text: string }[] = Object.entries(OFFICIAL_LINKS).flatMap(
+  ([area, links]) => {
+    // A lei também é encontrada pelo nome da área e pelos assuntos das subáreas.
+    const context = [
+      getArea(area)?.name ?? "",
+      ...topics.filter((t) => t.area === area).flatMap((t) => [t.name, ...t.terms]),
+    ].join(" ");
+    return links.map((l) => ({ law: { ...l, area }, text: indexText(`${l.label} ${context}`) }));
+  },
+);
+
+/**
+ * Leis oficiais para a pesquisa da biblioteca: com área escolhida e sem busca, as leis
+ * da área; com busca, as que têm todas as palavras (no nome da lei ou nos assuntos da área).
+ * O nome da lei conta mais na ordem.
+ */
+export function searchLaws(words: string[], area?: string): LawHit[] {
+  const pool = LAW_INDEX.filter((l) => !area || l.law.area === area);
+  if (!words.length) return area ? pool.map((l) => l.law) : [];
+  return pool
+    .filter((l) => countMatches(l.text, words) === words.length)
+    .map((l) => ({ law: l.law, score: countMatches(indexText(l.law.label), words) }))
+    .sort((a, b) => b.score - a.score)
+    .map((l) => l.law);
 }
