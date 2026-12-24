@@ -591,6 +591,172 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    // Rascunho preparado a pedido do Dr. Domingos (2026-12-24): aguarda revisão antes de publicar.
+    status: "rascunho",
+    slug: "redirecionamento-execucao-fiscal-socio-tema-981",
+    topics: ["execucao-fiscal", "defesas-na-execucao-fiscal"],
+    officialSources: [
+      {
+        label: "STJ · Tema 981 dos repetitivos",
+        url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=981&cod_tema_final=981",
+      },
+      {
+        label: "STJ · Súmula 435",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=435",
+      },
+      {
+        label: "STJ · Súmula 393",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=393",
+      },
+      {
+        label: "STJ · Tema 961 dos repetitivos",
+        url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=961&cod_tema_final=961",
+      },
+      {
+        label: "Código Tributário Nacional (Lei 5.172/1966)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm",
+      },
+      {
+        label: "Lei de Execução Fiscal (Lei 6.830/1980)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l6830.htm",
+      },
+    ],
+    area: "execucoes-fiscais",
+    title:
+      "Execução fiscal contra o sócio: quando o redirecionamento é possível e como se defender",
+    excerpt:
+      "O que dizem a Súmula 435 e o Tema 981 do STJ sobre a cobrança da dívida da empresa no CPF do sócio ou administrador, e quais defesas o STJ admite.",
+    date: "2026-12-24",
+    readMinutes: 7,
+    type: "Análise",
+    references: [
+      "CTN, art. 135, III",
+      "Lei 6.830/1980",
+      "STJ, Súmula 430",
+      "STJ, Súmula 435",
+      "STJ, Tema 981 (REsp 1.643.944, j. 25/05/2022)",
+      "STJ, Súmula 393",
+      "STJ, Tema 961 (REsp 1.358.837, j. 10/03/2021)",
+      "STJ, Súmula 392",
+      "STJ, Súmula 314",
+    ],
+    sections: [
+      {
+        heading: "Fundamentação legal",
+        paragraphs: [
+          "A regra é que a dívida tributária da empresa é cobrada da própria empresa. O art. 135, III, do Código Tributário Nacional abre a exceção: diretores, gerentes ou representantes de pessoas jurídicas de direito privado respondem pessoalmente pelos créditos resultantes de atos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos. A Súmula 430 do STJ confirma: “O inadimplemento da obrigação tributária pela sociedade não gera, por si só, a responsabilidade solidária do sócio-gerente.”",
+        ],
+      },
+      {
+        heading: "Jurisprudência",
+        paragraphs: [
+          "Para o STJ, encerrar as atividades sem comunicar o Fisco é infração que autoriza o redirecionamento. A Súmula 435 diz:",
+        ],
+        quote:
+          "Presume-se dissolvida irregularmente a empresa que deixar de funcionar no seu domicílio fiscal, sem comunicação aos órgãos competentes, legitimando o redirecionamento da execução fiscal para o sócio-gerente.",
+      },
+      {
+        heading: "Quem pode ser incluído: o Tema 981",
+        paragraphs: [
+          "Em 25/05/2022, a Primeira Seção do STJ definiu, em recurso repetitivo, que o critério é quem administrava a empresa quando ela foi dissolvida irregularmente, e não quem administrava na data do fato gerador: “O redirecionamento da execução fiscal, quando fundado na dissolução irregular da pessoa jurídica executada ou na presunção de sua ocorrência, pode ser autorizado contra o sócio ou o terceiro não sócio, com poderes de administração na data em que configurada ou presumida a dissolução irregular, ainda que não tenha exercido poderes de gerência quando ocorrido o fato gerador do tributo não adimplido, conforme art. 135, III, do CTN.”",
+          "Na prática, quem saiu da administração antes da dissolução irregular tem argumento forte para pedir a exclusão do polo passivo, e quem assumiu depois pode ser incluído mesmo que a dívida seja anterior.",
+        ],
+      },
+      {
+        heading: "Defesas admitidas pelo STJ",
+        paragraphs: [
+          "A Súmula 393 admite a exceção de pré-executividade na execução fiscal “relativamente às matérias conhecíveis de ofício que não demandem dilação probatória”, como ilegitimidade evidente ou prescrição demonstrada por documentos. Se o sócio for excluído do processo por essa via, o Tema 961 garante honorários: “Observado o princípio da causalidade, é cabível a fixação de honorários advocatícios, em exceção de pré-executividade, quando o sócio é excluído do polo passivo da execução fiscal, que não é extinta.”",
+          "A Súmula 392 limita as correções da certidão de dívida ativa: a Fazenda pode substituí-la até a sentença dos embargos para corrigir erro material ou formal, mas é “vedada a modificação do sujeito passivo da execução”. E a Súmula 314 trata da demora: sem bens penhoráveis, o processo fica suspenso por um ano, e depois começa a correr a prescrição intercorrente de cinco anos.",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: [
+          "Cada caso depende das datas e dos documentos. Antes de escolher a defesa, vale reunir:",
+        ],
+        bullets: [
+          "Contrato social e todas as alterações, com as datas de entrada e saída da administração.",
+          "Comprovantes de que a empresa comunicou ao Fisco a mudança de endereço ou o encerramento, se houve.",
+          "A certidão de dívida ativa e a certidão do oficial de justiça que apontou a empresa como não localizada.",
+          "O histórico do processo, para verificar períodos de suspensão e possível prescrição.",
+        ],
+      },
+    ],
+  },
+  {
+    // Rascunho preparado a pedido do Dr. Domingos (2026-12-24): aguarda revisão antes de publicar.
+    status: "rascunho",
+    slug: "voo-internacional-dano-moral-temas-210-1240-stf",
+    topics: ["bagagem-e-reembolso", "atrasos-e-cancelamentos"],
+    officialSources: [
+      {
+        label: "STF · Tema 210 (RE 636.331)",
+        url: "https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=14028416",
+      },
+      {
+        label: "STF · Tema 1240 (RE 1.394.401)",
+        url: "https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=765953143",
+      },
+      {
+        label: "Código de Defesa do Consumidor (Lei 8.078/1990)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+      },
+      {
+        label: "Código Brasileiro de Aeronáutica (Lei 7.565/1986)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l7565compilado.htm",
+      },
+    ],
+    area: "aereo",
+    title: "Voo internacional com problema: o que vale para bagagem e o que vale para dano moral",
+    excerpt:
+      "O STF separou as regras: no dano material, prevalecem os limites das Convenções de Varsóvia e Montreal; no dano moral, não. Entenda os Temas 210 e 1240.",
+    date: "2026-12-24",
+    readMinutes: 6,
+    type: "Análise",
+    references: [
+      "Constituição Federal, art. 178",
+      "Código de Defesa do Consumidor (Lei 8.078/1990)",
+      "Convenções de Varsóvia (1929) e de Montreal (1999)",
+      "STF, Tema 210 (RE 636.331, j. 25/05/2017)",
+      "STF, Tema 1240 (RE 1.394.401, j. 15/12/2022)",
+      "STF, ARE 766.618 ED (j. 30/11/2023)",
+    ],
+    sections: [
+      {
+        heading: "Fundamentação legal",
+        paragraphs: [
+          "O art. 178 da Constituição manda observar, no transporte internacional, os acordos firmados pela União. As Convenções de Varsóvia e de Montreal, das quais o Brasil é parte, limitam o valor da indenização devida pelas companhias aéreas. Já o Código de Defesa do Consumidor prevê a reparação integral dos danos. O conflito entre essas normas chegou ao STF.",
+        ],
+      },
+      {
+        heading: "Dano material: prevalecem as convenções (Tema 210)",
+        paragraphs: [
+          "Em 25/05/2017, no RE 636.331, o STF julgou um caso de extravio de bagagem em voo internacional. A indenização por dano material, fixada acima do limite da Convenção de Varsóvia, foi reduzida ao patamar da legislação internacional. A tese, com a redação ajustada em 30/11/2023 (ARE 766.618 ED), é esta:",
+        ],
+        quote:
+          "Nos termos do art. 178 da Constituição da República, as normas e os tratados internacionais limitadores da responsabilidade das transportadoras aéreas de passageiros, especialmente as Convenções de Varsóvia e Montreal, têm prevalência em relação ao Código de Defesa do Consumidor. O presente entendimento não se aplica às hipóteses de danos extrapatrimoniais.",
+      },
+      {
+        heading: "Dano moral: as convenções não se aplicam (Tema 1240)",
+        paragraphs: [
+          "Em 15/12/2022, no RE 1.394.401, o STF reafirmou que os limites do Tema 210 valem só para a indenização por danos materiais e fixou a tese: “Não se aplicam as Convenções de Varsóvia e Montreal às hipóteses de danos extrapatrimoniais decorrentes de contrato de transporte aéreo internacional.” Assim, o dano moral por atraso, cancelamento ou extravio em voo internacional segue o Código de Defesa do Consumidor, sem o teto das convenções.",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: [
+          "O valor do dano moral depende das provas do caso concreto. Para não perder direitos, guarde:",
+        ],
+        bullets: [
+          "Cartão de embarque, bilhete e comprovantes de compra.",
+          "O registro de irregularidade de bagagem (RIB ou PIR) feito no aeroporto.",
+          "Comunicações da companhia sobre atraso ou cancelamento, e notas de despesas extras (alimentação, hotel, transporte, roupas).",
+          "Declaração especial de valor da bagagem, se foi feita no embarque.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const draftArticles = [...articles].sort((a, b) => b.date.localeCompare(a.date));
