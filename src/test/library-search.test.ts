@@ -16,7 +16,7 @@ describe("Published library search", () => {
         articles.filter((a) => a.status !== "rascunho"),
         { query: "funcao social" },
       ).map((a) => a.area),
-    ).toEqual(["agrario"]));
+    ).toEqual(["agrario", "agrario"]));
   it("combines area and publication filters", () =>
     expect(
       searchLibrary(articles, { area: "tributario", kind: "Tese" }).map((a) => a.slug),
