@@ -536,8 +536,8 @@ export const articles: Article[] = [
     ],
   },
   {
-    // Rascunho: aparece só nas prévias da Vercel até a revisão do Dr. Domingos.
-    status: "rascunho",
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
     slug: "rol-ans-cobertura-fora-do-rol-adi-7265",
     topics: ["planos-de-saude"],
     officialSources: [
@@ -554,7 +554,7 @@ export const articles: Article[] = [
     title: "Rol da ANS e cobertura fora da lista: os critérios fixados pelo STF na ADI 7.265",
     excerpt:
       "Quando o plano de saúde deve custear tratamento que não está no rol da ANS, e o que o paciente precisa demonstrar.",
-    date: "2026-12-12",
+    date: "2026-12-24",
     readMinutes: 8,
     type: "Jurisprudência",
     references: ["Lei 9.656/1998, art. 10, §§12 e 13", "Lei 14.454/2022", "STF, ADI 7.265 (2025)"],
