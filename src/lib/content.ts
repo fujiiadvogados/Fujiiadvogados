@@ -592,8 +592,8 @@ export const articles: Article[] = [
     ],
   },
   {
-    // Rascunho preparado a pedido do Dr. Domingos (2026-12-24): aguarda revisão antes de publicar.
-    status: "rascunho",
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
     slug: "redirecionamento-execucao-fiscal-socio-tema-981",
     topics: ["execucao-fiscal", "defesas-na-execucao-fiscal"],
     officialSources: [
@@ -685,8 +685,8 @@ export const articles: Article[] = [
     ],
   },
   {
-    // Rascunho preparado a pedido do Dr. Domingos (2026-12-24): aguarda revisão antes de publicar.
-    status: "rascunho",
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
     slug: "voo-internacional-dano-moral-temas-210-1240-stf",
     topics: ["bagagem-e-reembolso", "atrasos-e-cancelamentos"],
     officialSources: [
@@ -753,6 +753,480 @@ export const articles: Article[] = [
           "O registro de irregularidade de bagagem (RIB ou PIR) feito no aeroporto.",
           "Comunicações da companhia sobre atraso ou cancelamento, e notas de despesas extras (alimentação, hotel, transporte, roupas).",
           "Declaração especial de valor da bagagem, se foi feita no embarque.",
+        ],
+      },
+    ],
+  },
+  {
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
+    slug: "icms-st-difal-base-pis-cofins-temas-1125-1372",
+    topics: ["tributos-e-creditos"],
+    officialSources: [
+      {
+        label: "STJ · Tema 1125 dos repetitivos",
+        url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=1125&cod_tema_final=1125",
+      },
+      {
+        label: "STJ · Tema 1372 dos repetitivos",
+        url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=1372&cod_tema_final=1372",
+      },
+      {
+        label: "STJ · Súmula 213",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=213",
+      },
+      {
+        label: "STJ · Súmula 461",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=461",
+      },
+      {
+        label: "Código Tributário Nacional (Lei 5.172/1966)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm",
+      },
+    ],
+    area: "tributario",
+    title:
+      "ICMS-ST e ICMS-DIFAL fora da base do PIS/Cofins: o que decidiu o STJ nos Temas 1125 e 1372",
+    excerpt:
+      "Depois do Tema 69 do STF, o STJ estendeu a lógica ao ICMS-ST do contribuinte substituído e ao ICMS-DIFAL. Veja as teses e como recuperar valores.",
+    date: "2026-12-24",
+    readMinutes: 6,
+    type: "Análise",
+    references: [
+      "STF, Tema 69 (RE 574.706)",
+      "STJ, Tema 1125 (REsp 1.896.678 e REsp 1.958.265)",
+      "STJ, Tema 1372 (REsp 2.174.178, REsp 2.181.166 e REsp 2.191.532)",
+      "STJ, Súmula 213",
+      "STJ, Súmula 461",
+    ],
+    sections: [
+      {
+        heading: "Ponto de partida: o Tema 69",
+        paragraphs: [
+          "Em 2017, no RE 574.706 (Tema 69), o STF fixou que “O ICMS não compõe a base de cálculo para a incidência do PIS e da Cofins.” A partir daí, os contribuintes passaram a discutir outras parcelas do ICMS embutidas na receita.",
+        ],
+      },
+      {
+        heading: "ICMS-ST do contribuinte substituído (Tema 1125)",
+        paragraphs: [
+          "Na substituição tributária progressiva, o ICMS é recolhido antes, por outro elemento da cadeia, e repassado no preço. O STJ, em recurso repetitivo, decidiu a favor do contribuinte substituído:",
+        ],
+        quote:
+          "O ICMS-ST não compõe a base de cálculo da Contribuição ao PIS e da COFINS devidas pelo contribuinte substituído no regime de substituição tributária progressiva.",
+      },
+      {
+        heading: "ICMS-DIFAL (Tema 1372)",
+        paragraphs: [
+          "Mais recentemente, a Primeira Seção do STJ aplicou o mesmo raciocínio ao diferencial de alíquotas: “O ICMS-DIFAL (Diferencial de Alíquotas do Imposto sobre a Circulação de Mercadorias e Serviços) não compõe a base de cálculo da Contribuição ao PIS e da COFINS.” Recomenda-se acompanhar o andamento do tema na página oficial do STJ, inclusive quanto a eventual recurso ao STF.",
+        ],
+      },
+      {
+        heading: "Como recuperar o que foi pago a mais",
+        paragraphs: [
+          "A Súmula 213 do STJ diz que “O mandado de segurança constitui ação adequada para a declaração do direito à compensação tributária.” E a Súmula 461 permite escolher a forma de receber: “O contribuinte pode optar por receber, por meio de precatório ou por compensação, o indébito tributário certificado por sentença declaratória transitada em julgado.”",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: ["Antes de pedir a restituição ou compensação, vale levantar:"],
+        bullets: [
+          "Os regimes de apuração do PIS e da Cofins nos últimos cinco anos.",
+          "As notas fiscais com ICMS-ST ou DIFAL destacado ou embutido no preço.",
+          "Se já existe ação judicial ou pedido administrativo sobre o tema, para evitar duplicidade.",
+        ],
+      },
+    ],
+  },
+  {
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
+    slug: "posse-bem-publico-terra-rural-sumulas-619-637",
+    topics: ["regularizacao-fundiaria", "propriedade-rural"],
+    officialSources: [
+      {
+        label: "STJ · Súmula 619",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=619",
+      },
+      {
+        label: "STJ · Súmula 637",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=637",
+      },
+      {
+        label: "STJ · Súmula 354",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=354",
+      },
+      {
+        label: "Lei da Reforma Agrária (Lei 8.629/1993)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l8629.htm",
+      },
+      {
+        label: "Estatuto da Terra (Lei 4.504/1964)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l4504.htm",
+      },
+    ],
+    area: "agrario",
+    title:
+      "Posse em terra pública e conflitos possessórios: o que dizem as Súmulas 619, 637 e 354 do STJ",
+    excerpt:
+      "Quem ocupa área pública não tem posse, e sim detenção. Entenda os efeitos para benfeitorias, ações possessórias e desapropriação para reforma agrária.",
+    date: "2026-12-24",
+    readMinutes: 6,
+    type: "Análise",
+    references: [
+      "Código Civil, art. 102",
+      "Lei 8.629/1993",
+      "STJ, Súmula 619",
+      "STJ, Súmula 637",
+      "STJ, Súmula 354",
+    ],
+    sections: [
+      {
+        heading: "Fundamentação legal",
+        paragraphs: [
+          "O Código Civil, no art. 102, estabelece que os bens públicos não estão sujeitos a usucapião. Por isso, a ocupação de terra pública, inclusive devoluta ou de assentamento, não gera os mesmos direitos da posse sobre área particular.",
+        ],
+      },
+      {
+        heading: "Ocupação de bem público é detenção",
+        paragraphs: ["A Corte Especial do STJ resumiu o entendimento na Súmula 619:"],
+        quote:
+          "A ocupação indevida de bem público configura mera detenção, de natureza precária, insuscetível de retenção ou indenização por acessões e benfeitorias.",
+      },
+      {
+        heading: "O ente público pode entrar na disputa entre particulares",
+        paragraphs: [
+          "Quando dois particulares disputam a posse de uma área que pode ser pública, a Súmula 637 permite a intervenção do Estado: “O ente público detém legitimidade e interesse para intervir, incidentalmente, na ação possessória entre particulares, podendo deduzir qualquer matéria defensiva, inclusive, se for o caso, o domínio.”",
+        ],
+      },
+      {
+        heading: "Invasão e desapropriação para reforma agrária",
+        paragraphs: [
+          "No caso de imóvel particular, a Súmula 354 protege o proprietário cuja área foi ocupada: “A invasão do imóvel é causa de suspensão do processo expropriatório para fins de reforma agrária.”",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: [
+          "Em qualquer conflito sobre terra rural, a primeira pergunta é se a área é pública ou particular. Vale reunir:",
+        ],
+        bullets: [
+          "Matrícula e cadeia dominial do imóvel no cartório de registro.",
+          "CCIR, CAR e georreferenciamento, quando houver.",
+          "Registro de ocorrências e fotografias, em caso de invasão.",
+        ],
+      },
+    ],
+  },
+  {
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
+    slug: "alongamento-divida-rural-capitalizacao-sumulas-298-93",
+    topics: ["renegociacao-dividas-rurais", "credito-e-cpr"],
+    officialSources: [
+      {
+        label: "STJ · Súmula 298",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=298",
+      },
+      {
+        label: "STJ · Súmula 93",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=93",
+      },
+      {
+        label: "Cédula de Produto Rural (Lei 8.929/1994)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l8929.htm",
+      },
+      {
+        label: "Lei do Agro (Lei 13.986/2020)",
+        url: "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l13986.htm",
+      },
+    ],
+    area: "agronegocio",
+    title:
+      "Dívida de crédito rural: alongamento é direito do produtor (Súmula 298) e os juros da cédula (Súmula 93)",
+    excerpt:
+      "O banco não pode simplesmente recusar o alongamento previsto em lei. Veja o que o STJ diz sobre renegociação e capitalização de juros nas cédulas rurais.",
+    date: "2026-12-24",
+    readMinutes: 5,
+    type: "Análise",
+    references: [
+      "Decreto-Lei 167/1967 (cédulas de crédito rural)",
+      "STJ, Súmula 298",
+      "STJ, Súmula 93",
+    ],
+    sections: [
+      {
+        heading: "Alongamento: direito do devedor",
+        paragraphs: [
+          "Quando a lei prevê o alongamento ou a prorrogação de dívidas rurais e o produtor preenche os requisitos, o banco não pode tratar o pedido como favor. A Súmula 298 do STJ é direta:",
+        ],
+        quote:
+          "O alongamento de dívida originada de crédito rural não constitui faculdade da instituição financeira, mas, direito do devedor nos termos da lei.",
+      },
+      {
+        heading: "Capitalização de juros nas cédulas",
+        paragraphs: [
+          "Por outro lado, a Súmula 93 admite a capitalização de juros nas cédulas: “A legislação sobre cédulas de crédito rural, comercial e industrial admite o pacto de capitalização de juros.” O ponto de discussão, então, passa a ser se a capitalização foi efetivamente pactuada no título e se os encargos seguem as regras do crédito rural.",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: ["Em renegociação de dívida rural, vale organizar:"],
+        bullets: [
+          "As cédulas e aditivos, com as cláusulas de juros e encargos.",
+          "Provas da frustração de safra ou da queda de renda que justificam o pedido (laudos, notas, decretos de emergência).",
+          "O pedido de prorrogação feito ao banco, por escrito, e a resposta recebida.",
+        ],
+      },
+    ],
+  },
+  {
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
+    slug: "golpes-fraudes-bancarias-sumula-479",
+    topics: ["golpes-e-fraudes"],
+    officialSources: [
+      {
+        label: "STJ · Súmula 479",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=479",
+      },
+      {
+        label: "STJ · Súmula 297",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=297",
+      },
+      {
+        label: "Código de Defesa do Consumidor (Lei 8.078/1990)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+      },
+      {
+        label: "Lei do Sistema Financeiro Nacional (Lei 4.595/1964)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l4595.htm",
+      },
+    ],
+    area: "bancario",
+    title: "Golpes e fraudes bancárias: quando o banco responde pelo prejuízo (Súmula 479 do STJ)",
+    excerpt:
+      "Fraude praticada por terceiros dentro das operações do banco é risco da atividade. Entenda a Súmula 479 e o que fazer logo após o golpe.",
+    date: "2026-12-24",
+    readMinutes: 5,
+    type: "Análise",
+    references: ["Código de Defesa do Consumidor, art. 14", "STJ, Súmula 297", "STJ, Súmula 479"],
+    sections: [
+      {
+        heading: "Fundamentação legal",
+        paragraphs: [
+          "A Súmula 297 do STJ afirma que “O Código de Defesa do Consumidor é aplicável às instituições financeiras.” Pelo art. 14 do CDC, o fornecedor de serviços responde, independentemente de culpa, pelos danos causados por defeitos na prestação do serviço.",
+        ],
+      },
+      {
+        heading: "Fraude de terceiros é risco do banco",
+        paragraphs: [
+          "O STJ entende que fraudes dentro das operações bancárias fazem parte do risco do negócio (fortuito interno). A Súmula 479 diz:",
+        ],
+        quote:
+          "As instituições financeiras respondem objetivamente pelos danos gerados por fortuito interno relativo a fraudes e delitos praticados por terceiros no âmbito de operações bancárias.",
+      },
+      {
+        heading: "Limites",
+        paragraphs: [
+          "A responsabilidade não é automática em todo caso. A discussão costuma girar em torno de a fraude ter ocorrido dentro dos sistemas e serviços do banco, ou de a operação fugir do perfil do cliente sem que o banco a bloqueasse. Cada caso depende das provas.",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: ["Logo depois do golpe:"],
+        bullets: [
+          "Avisar o banco imediatamente e anotar o protocolo.",
+          "Registrar boletim de ocorrência.",
+          "Guardar extratos, mensagens, prints e comprovantes das transações contestadas.",
+          "Pedir por escrito a contestação das operações e o bloqueio dos valores.",
+        ],
+      },
+    ],
+  },
+  {
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
+    slug: "aposentadoria-rural-prova-sumulas-149-577",
+    topics: ["aposentadorias-e-revisoes"],
+    officialSources: [
+      {
+        label: "STJ · Súmula 149",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=149",
+      },
+      {
+        label: "STJ · Súmula 577",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=577",
+      },
+      {
+        label: "Lei de Benefícios (Lei 8.213/1991)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+      },
+    ],
+    area: "previdenciario",
+    title: "Aposentadoria do trabalhador rural: como provar o tempo de trabalho no campo",
+    excerpt:
+      "Só testemunhas não bastam, mas o tempo anterior ao documento mais antigo pode ser reconhecido. Entenda as Súmulas 149 e 577 do STJ.",
+    date: "2026-12-24",
+    readMinutes: 5,
+    type: "Análise",
+    references: ["Lei 8.213/1991, art. 55, §3º", "STJ, Súmula 149", "STJ, Súmula 577"],
+    sections: [
+      {
+        heading: "Fundamentação legal",
+        paragraphs: [
+          "A Lei 8.213/1991, no art. 55, §3º, exige início de prova material para comprovar tempo de serviço e não admite prova exclusivamente testemunhal, salvo força maior ou caso fortuito.",
+        ],
+      },
+      {
+        heading: "Testemunha sozinha não basta",
+        paragraphs: ["O STJ consolidou a regra na Súmula 149:"],
+        quote:
+          "A prova exclusivamente testemunhal não basta a comprovação da atividade rurícola, para efeito da obtenção de benefício previdenciário.",
+      },
+      {
+        heading: "Mas o documento não precisa cobrir todo o período",
+        paragraphs: [
+          "A Súmula 577 permite ampliar o período com testemunhas: “É possível reconhecer o tempo de serviço rural anterior ao documento mais antigo apresentado, desde que amparado em convincente prova testemunhal colhida sob o contraditório.”",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: ["Documentos que costumam servir como início de prova material:"],
+        bullets: [
+          "Notas de venda da produção, contratos de arrendamento ou parceria.",
+          "Certidões de casamento, nascimento dos filhos ou alistamento com a profissão de lavrador.",
+          "Cadastro no sindicato rural, ITR, CCIR ou declarações do INCRA.",
+          "Fichas de posto de saúde ou de matrícula escolar com endereço rural.",
+        ],
+      },
+    ],
+  },
+  {
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
+    slug: "plano-saude-carencia-urgencia-internacao-sumulas-597-302",
+    topics: ["planos-de-saude"],
+    officialSources: [
+      {
+        label: "STJ · Súmula 597",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=597",
+      },
+      {
+        label: "STJ · Súmula 302",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=302",
+      },
+      {
+        label: "STJ · Súmula 608",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=608",
+      },
+      {
+        label: "Lei dos Planos de Saúde (Lei 9.656/1998)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l9656.htm",
+      },
+    ],
+    area: "saude",
+    title:
+      "Plano de saúde em urgência e internação: carência de 24 horas e internação sem limite de tempo",
+    excerpt:
+      "O que o STJ diz sobre carência em emergências, limite de dias de internação e aplicação do CDC aos planos de saúde.",
+    date: "2026-12-24",
+    readMinutes: 5,
+    type: "Análise",
+    references: [
+      "Lei 9.656/1998, arts. 12 e 35-C",
+      "STJ, Súmula 608",
+      "STJ, Súmula 597",
+      "STJ, Súmula 302",
+    ],
+    sections: [
+      {
+        heading: "Fundamentação legal",
+        paragraphs: [
+          "A Lei 9.656/1998 fixa prazos máximos de carência e torna obrigatória a cobertura dos atendimentos de urgência e emergência. A Súmula 608 do STJ acrescenta que “Aplica-se o Código de Defesa do Consumidor aos contratos de plano de saúde, salvo os administrados por entidades de autogestão.”",
+        ],
+      },
+      {
+        heading: "Carência em urgência e emergência",
+        paragraphs: [
+          "Para o STJ, a carência nessas situações não pode passar de 24 horas da contratação. A Súmula 597 diz:",
+        ],
+        quote:
+          "A cláusula contratual de plano de saúde que prevê carência para utilização dos serviços de assistência médica nas situações de emergência ou de urgência é considerada abusiva se ultrapassado o prazo máximo de 24 horas contado da data da contratação.",
+      },
+      {
+        heading: "Internação sem prazo máximo",
+        paragraphs: [
+          "A Súmula 302 afasta cláusulas que encerram a internação por tempo: “É abusiva a cláusula contratual de plano de saúde que limita no tempo a internação hospitalar do segurado.”",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: ["Se o plano negar atendimento:"],
+        bullets: [
+          "Pedir a negativa por escrito, com o número do protocolo.",
+          "Guardar o relatório médico que indica a urgência ou a necessidade de continuar internado.",
+          "Verificar se o plano é de autogestão, porque nele o CDC não se aplica.",
+        ],
+      },
+    ],
+  },
+  {
+    // Publicado por aprovação do Dr. Domingos em 2026-12-24.
+    status: "publicado",
+    slug: "negativacao-indevida-dano-moral-sumulas-359-385",
+    topics: ["cobranca-e-negativacao"],
+    officialSources: [
+      {
+        label: "STJ · Súmula 359",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=359",
+      },
+      {
+        label: "STJ · Súmula 385",
+        url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=385",
+      },
+      {
+        label: "Código de Defesa do Consumidor (Lei 8.078/1990)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+      },
+    ],
+    area: "consumidor",
+    title: "Nome negativado sem aviso ou por dívida indevida: quando cabe indenização",
+    excerpt:
+      "O aviso prévio é obrigação do cadastro, e quem já tinha outra negativação legítima não recebe dano moral. Entenda as Súmulas 359 e 385 do STJ.",
+    date: "2026-12-24",
+    readMinutes: 5,
+    type: "Análise",
+    references: [
+      "Código de Defesa do Consumidor, art. 43, §2º",
+      "STJ, Súmula 359",
+      "STJ, Súmula 385",
+    ],
+    sections: [
+      {
+        heading: "Fundamentação legal",
+        paragraphs: [
+          "O art. 43, §2º, do Código de Defesa do Consumidor exige que a abertura de cadastro, ficha ou registro de dados pessoais seja comunicada por escrito ao consumidor quando não for solicitada por ele.",
+        ],
+      },
+      {
+        heading: "Quem deve avisar",
+        paragraphs: ["O STJ definiu quem tem esse dever na Súmula 359:"],
+        quote:
+          "Cabe ao órgão mantenedor do Cadastro de Proteção ao Crédito a notificação do devedor antes de proceder à inscrição.",
+      },
+      {
+        heading: "Negativação anterior afasta o dano moral",
+        paragraphs: [
+          "Se o consumidor já tinha outra inscrição legítima, a nova anotação irregular não gera indenização, mas pode ser cancelada. É o que diz a Súmula 385: “Da anotação irregular em cadastro de proteção ao crédito, não cabe indenização por dano moral, quando preexistente legítima inscrição, ressalvado o direito ao cancelamento.”",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: ["Antes de qualquer medida, vale:"],
+        bullets: [
+          "Emitir o relatório completo nos cadastros (Serasa, SPC, Boa Vista) e ver todas as anotações e datas.",
+          "Reunir comprovantes de pagamento ou provas de que a dívida não existe.",
+          "Guardar o contato com a empresa credora e os protocolos.",
         ],
       },
     ],
