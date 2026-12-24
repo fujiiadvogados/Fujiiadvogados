@@ -151,4 +151,43 @@ describe("webchat-client", () => {
       createWebchatClient(vi.fn().mockRejectedValue(new TypeError("x")), BASE).list("abc"),
     ).rejects.toBeInstanceOf(WebchatError);
   });
+
+  it("conversa apagada pela equipe (401): reenvia uma vez sem o token e devolve o token novo", async () => {
+    const gone = () => json(401, { error: { code: "unauthorized", message: "Sessão inválida" } });
+    const created = () => json(201, { token: "novo", assistant: "crm", messages: [] });
+
+    const forText = vi.fn().mockResolvedValueOnce(gone()).mockResolvedValueOnce(created());
+    const sent = await createWebchatClient(forText, BASE).send({ text: "Olá", token: "antigo" });
+    expect(sent.token).toBe("novo");
+    expect(forText).toHaveBeenCalledTimes(2);
+    expect(forText.mock.calls[0]![1].headers.Authorization).toBe("Bearer antigo");
+    expect(forText.mock.calls[1]![1].headers.Authorization).toBeUndefined();
+    expect(forText.mock.calls[1]![1].body).toBe(JSON.stringify({ text: "Olá" }));
+
+    const forFile = vi.fn().mockResolvedValueOnce(gone()).mockResolvedValueOnce(created());
+    const file = new Blob(["%PDF-1.7"], { type: "application/pdf" });
+    const up = await createWebchatClient(forFile, BASE).upload({
+      file,
+      name: "a.pdf",
+      token: "antigo",
+    });
+    expect(up.token).toBe("novo");
+    expect(forFile.mock.calls[1]![1].headers.Authorization).toBeUndefined();
+    expect(forFile.mock.calls[1]![1].body).toBe(file);
+  });
+
+  it("não reenvia em outros erros, sem token ou mais de uma vez", async () => {
+    const limited = vi.fn().mockImplementation(async () => json(429, {}));
+    await expect(
+      createWebchatClient(limited, BASE).send({ text: "Olá", token: "abc" }),
+    ).rejects.toMatchObject({ status: 429 });
+    expect(limited).toHaveBeenCalledTimes(1);
+
+    const denied = vi.fn().mockImplementation(async () => json(401, {}));
+    const client = createWebchatClient(denied, BASE);
+    await expect(client.send({ text: "Olá" })).rejects.toMatchObject({ status: 401 });
+    expect(denied).toHaveBeenCalledTimes(1);
+    await expect(client.send({ text: "Olá", token: "abc" })).rejects.toMatchObject({ status: 401 });
+    expect(denied).toHaveBeenCalledTimes(3);
+  });
 });
