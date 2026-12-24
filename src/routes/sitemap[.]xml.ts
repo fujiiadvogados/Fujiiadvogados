@@ -17,8 +17,8 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        // Só artigos publicados (rascunhos nunca entram no sitemap).
-        const articles = visibleArticles(false);
+        // Só artigos publicados (rascunhos nunca entram no sitemap), com os temas só do blog.
+        const articles = visibleArticles(false, undefined, true);
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/areas", changefreq: "weekly", priority: "0.9" },

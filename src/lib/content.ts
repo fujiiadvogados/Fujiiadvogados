@@ -131,6 +131,10 @@ export const articles: Article[] = [
     slug: "prescricao-responsabilidade-contratual-extracontratual",
     officialSources: [
       {
+        label: "Planalto · Código Civil (arts. 205 e 206)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+      },
+      {
         label: "STJ · Prazo na responsabilidade contratual",
         url: "https://scon.stj.jus.br/SCON/GetInteiroTeorDoAcordao?dt_publicacao=27%2F01%2F2023&num_registro=202200342084",
       },
@@ -304,6 +308,10 @@ export const articles: Article[] = [
     status: "publicado",
     slug: "terceirizacao-sumula-331-tst",
     officialSources: [
+      {
+        label: "Planalto · Lei 6.019/1974 (art. 5º-A, §5º)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l6019.htm",
+      },
       {
         label: "STF · Tema 1.118",
         url: "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=1118",

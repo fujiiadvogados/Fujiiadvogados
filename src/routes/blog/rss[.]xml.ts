@@ -15,7 +15,7 @@ export const Route = createFileRoute("/blog/rss.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const items = visibleArticles(false).map((article) => {
+        const items = visibleArticles(false, undefined, true).map((article) => {
           const url = absoluteUrl(`/blog/artigo/${article.slug}`);
           return [
             "    <item>",

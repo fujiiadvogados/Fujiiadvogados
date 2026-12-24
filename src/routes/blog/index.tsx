@@ -7,10 +7,10 @@ import { areaIcon } from "@/lib/area-icons";
 import { areas, formatDate, getArea } from "@/lib/blog-meta";
 
 import { breadcrumbJsonLd, pageHead, publicPageHeaders, withFeed } from "@/lib/seo";
-import { publicArticles } from "@/lib/editorial.functions";
+import { publicArticlesWithRetired } from "@/lib/editorial.functions";
 
 export const Route = createFileRoute("/blog/")({
-  loader: () => publicArticles(),
+  loader: () => publicArticlesWithRetired(),
   headers: publicPageHeaders,
   head: () =>
     withFeed(pageHead({

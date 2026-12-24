@@ -71,8 +71,9 @@ export const areas: Area[] = [
 ];
 
 /**
- * Áreas que saíram da lista (Civil e Trabalho). Não aparecem em menus, filtros nem listas;
- * ficam aqui só para que os links antigos das análises dessas áreas continuem abrindo.
+ * Temas só do blog (Civil e Trabalho), por decisão do Dr. Domingos (2026-12-24): as análises
+ * aparecem na lista do blog, na biblioteca (pesquisa e filtro "Outros temas do blog") e no
+ * sitemap, mas ficam fora das áreas do site (menus, carrossel, páginas /areas e home).
  */
 export const retiredAreas: Area[] = [
   {

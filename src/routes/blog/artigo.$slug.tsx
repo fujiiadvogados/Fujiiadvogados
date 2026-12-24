@@ -52,7 +52,7 @@ export const Route = createFileRoute("/blog/artigo/$slug")({
         breadcrumbJsonLd([
           { name: "Início", path: "/" },
           { name: "Blog", path: "/blog" },
-          // As áreas que saíram da lista (Civil e Trabalho) não têm mais página própria.
+          // Civil e Trabalho são temas só do blog e não têm página de área.
           ...(isActiveArea(area.slug)
             ? [{ name: area.name, path: `/blog/area/${area.slug}` }]
             : []),
@@ -71,9 +71,15 @@ function ArticlePage() {
   return (
     <Page>
       <article className="mx-auto max-w-3xl px-5 pt-14">
-        <Link to="/blog/area/$slug" params={{ slug: area.slug }} className="eyebrow">
-          {area.name} · {article.type}
-        </Link>
+        {isActiveArea(area.slug) ? (
+          <Link to="/blog/area/$slug" params={{ slug: area.slug }} className="eyebrow">
+            {area.name} · {article.type}
+          </Link>
+        ) : (
+          <Link to="/blog/biblioteca" className="eyebrow">
+            {area.name} · {article.type}
+          </Link>
+        )}
         <h1 className="mt-5 text-4xl md:text-6xl leading-[1.05] text-ink">{article.title}</h1>
         <p className="mt-6 text-xl text-muted-foreground font-display italic">{article.excerpt}</p>
         <p className="mt-6 text-xs text-muted-foreground">
