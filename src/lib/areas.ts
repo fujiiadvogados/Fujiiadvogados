@@ -1,14 +1,6 @@
 import practiceAreas from "../../packages/shared/practice-areas.json";
 
-import imgPrevidenciario from "@/assets/area-previdenciario.jpg";
-import imgTributario from "@/assets/area-tributario.jpg";
-import imgExecucoes from "@/assets/area-execucoes.jpg";
-import imgAgrario from "@/assets/area-credito-rural.jpg";
-import imgAgronegocio from "@/assets/area-agronegocio.jpg";
-import imgBancario from "@/assets/area-bancario.jpg";
-import imgAereo from "@/assets/area-aereo.jpg";
-import imgSaude from "@/assets/area-medico.jpg";
-import imgConsumidor from "@/assets/area-consumidor.jpg";
+import { responsiveImage } from "./images";
 
 export type Faq = { q: string; a: string };
 
@@ -22,7 +14,10 @@ export type Area = {
   text: string;
   problem: string;
   solution: string;
+  /** Foto da área (reserva), versões por largura e imagem de compartilhamento (1200x630). */
   image: string;
+  imageSrcSet: string;
+  shareImage: string;
   alt: string;
   /** Subáreas de atuação dentro da área. */
   subareas: string[];
@@ -41,30 +36,40 @@ type RawArea = {
   faq: Faq[];
 };
 
+/** Nome do arquivo em src/assets (ver scripts/gen-images.py). */
 const IMAGES: Record<string, string> = {
-  tributario: imgTributario,
-  "execucoes-fiscais": imgExecucoes,
-  agrario: imgAgrario,
-  agronegocio: imgAgronegocio,
-  bancario: imgBancario,
-  previdenciario: imgPrevidenciario,
-  aereo: imgAereo,
-  saude: imgSaude,
-  consumidor: imgConsumidor,
+  tributario: "area-tributario",
+  "execucoes-fiscais": "area-execucoes",
+  agrario: "area-credito-rural",
+  agronegocio: "area-agronegocio",
+  bancario: "area-bancario",
+  previdenciario: "area-previdenciario",
+  aereo: "area-aereo",
+  saude: "area-medico",
+  consumidor: "area-consumidor",
 };
 
-export const AREAS: Area[] = (practiceAreas as RawArea[]).map((area) => ({
-  slug: area.slug,
-  title: area.title,
-  commercial: area.commercial,
-  promise: area.promise,
-  text: area.description,
-  problem: area.problem,
-  solution: area.solution,
-  image: IMAGES[area.slug] ?? imgTributario,
-  alt: `${area.title} — Fujii Advocacia & Consultoria Jurídica`,
-  subareas: area.subareas,
-  faq: area.faq,
-}));
+export const AREAS: Area[] = (practiceAreas as RawArea[]).map((area) => {
+  const file = IMAGES[area.slug] ?? "area-tributario";
+  const photo = responsiveImage(file);
+  return {
+    slug: area.slug,
+    title: area.title,
+    commercial: area.commercial,
+    promise: area.promise,
+    text: area.description,
+    problem: area.problem,
+    solution: area.solution,
+    image: photo.src,
+    imageSrcSet: photo.srcSet,
+    shareImage: `/og/${file}.jpg`,
+    alt: `${area.title} — Fujii Advocacia & Consultoria Jurídica`,
+    subareas: area.subareas,
+    faq: area.faq,
+  };
+});
 
 export const getArea = (slug: string) => AREAS.find((a) => a.slug === slug);
+
+/** Imagem de compartilhamento da área (blog e site usam os mesmos slugs). */
+export const areaShareImage = (slug: string) => getArea(slug)?.shareImage ?? "/og/padrao.jpg";

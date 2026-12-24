@@ -5,8 +5,10 @@ import { AreaHero } from "@/components/area-hero";
 import { LibraryBrowser } from "@/components/library-browser";
 import { LegalConsultation } from "@/components/legal-consultation";
 import { OfficialLinks } from "@/components/official-radar";
-import { getArea } from "@/lib/content";
+import { getArea } from "@/lib/blog-meta";
 import { getTopic } from "@/lib/library-search";
+import { areaShareImage } from "@/lib/areas";
+import { breadcrumbJsonLd, pageHead, publicPageHeaders } from "@/lib/seo";
 import { publicArticles } from "@/lib/editorial.functions";
 
 export const Route = createFileRoute("/blog/subarea/$slug")({
@@ -17,23 +19,29 @@ export const Route = createFileRoute("/blog/subarea/$slug")({
     if (!area) throw notFound();
     return { topic, area, articles: await publicArticles() };
   },
+  headers: publicPageHeaders,
   head: ({ loaderData }) => {
-    const title = loaderData
-      ? `${loaderData.topic.name} | Blog Fujii`
-      : "Subárea não encontrada | Fujii";
-    const description = loaderData
-      ? `Análises, novidades oficiais e legislação sobre ${loaderData.topic.name.toLowerCase()}, em ${loaderData.area.name}.`
-      : "Biblioteca jurídica Fujii.";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary" },
+    if (!loaderData) {
+      return {
+        meta: [{ title: "Subárea não encontrada | Fujii" }, { name: "robots", content: "noindex" }],
+      };
+    }
+    const { topic, area } = loaderData;
+    const path = `/blog/subarea/${topic.slug}`;
+    return pageHead({
+      title: `${topic.name} | Blog Fujii`,
+      description: `Análises, novidades oficiais e legislação sobre ${topic.name.toLowerCase()}, em ${area.name}.`,
+      path,
+      image: areaShareImage(area.slug),
+      jsonLd: [
+        breadcrumbJsonLd([
+          { name: "Início", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: area.name, path: `/blog/area/${area.slug}` },
+          { name: topic.name, path },
+        ]),
       ],
-    };
+    });
   },
   component: Subarea,
 });

@@ -3,11 +3,10 @@ import { ArrowRight, Radio, Search } from "lucide-react";
 
 import { ArticleCard } from "@/components/blog-shell";
 import { areaIcon } from "@/lib/area-icons";
-import { areas, visibleArticles } from "@/lib/content";
+import { areas, type Article } from "@/lib/blog-meta";
 
 /** Seção da página inicial que leva à Biblioteca Jurídica (blog). */
-export function HomeLibrary() {
-  const latest = visibleArticles(false).slice(0, 3);
+export function HomeLibrary({ latest }: { latest: Article[] }) {
   return (
     <section aria-labelledby="home-biblioteca" className="py-16 sm:py-20">
       <div className="mx-auto w-full max-w-[80rem] px-[5vw] sm:px-8 xl:px-12">

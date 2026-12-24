@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ArrowUpRight, Gavel, Scale, Search, X } from "lucide-react";
 
-import { areas, retiredAreas, type Article } from "@/lib/content";
+import { areas, retiredAreas, type Article } from "@/lib/blog-meta";
 import {
   getTopic,
   searchLaws,

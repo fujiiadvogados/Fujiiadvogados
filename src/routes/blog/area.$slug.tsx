@@ -7,7 +7,9 @@ import { LibraryBrowser } from "@/components/library-browser";
 import { LegalConsultation } from "@/components/legal-consultation";
 import { OfficialLinks } from "@/components/official-radar";
 import { articleInTopic, topics } from "@/lib/library-search";
-import { getArea, isActiveArea } from "@/lib/content";
+import { getArea, isActiveArea } from "@/lib/blog-meta";
+import { areaShareImage } from "@/lib/areas";
+import { breadcrumbJsonLd, pageHead, publicPageHeaders } from "@/lib/seo";
 import { publicArticles } from "@/lib/editorial.functions";
 
 export const Route = createFileRoute("/blog/area/$slug")({
@@ -17,21 +19,28 @@ export const Route = createFileRoute("/blog/area/$slug")({
     if (!area) throw notFound();
     return { area, articles: await publicArticles() };
   },
+  headers: publicPageHeaders,
   head: ({ loaderData }) => {
-    const t = loaderData
-      ? `${loaderData.area.name} — Biblioteca Jurídica Fujii`
-      : "Área não encontrada";
-    const d = loaderData?.area.description ?? "";
-    return {
-      meta: [
-        { title: t },
-        { name: "description", content: d },
-        { property: "og:title", content: t },
-        { property: "og:description", content: d },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary" },
+    if (!loaderData) {
+      return {
+        meta: [{ title: "Área não encontrada | Fujii" }, { name: "robots", content: "noindex" }],
+      };
+    }
+    const { area } = loaderData;
+    const path = `/blog/area/${area.slug}`;
+    return pageHead({
+      title: `${area.name}: análises e jurisprudência | Blog Fujii`,
+      description: `Análises, jurisprudência e novidades oficiais em ${area.name}. ${area.description}`,
+      path,
+      image: areaShareImage(area.slug),
+      jsonLd: [
+        breadcrumbJsonLd([
+          { name: "Início", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: area.name, path },
+        ]),
       ],
-    };
+    });
   },
   component: AreaPage,
 });

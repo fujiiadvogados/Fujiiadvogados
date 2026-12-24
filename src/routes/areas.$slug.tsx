@@ -7,7 +7,8 @@ import { ChatAssistant } from "@/components/chat-assistant";
 import { WhatsappIcon } from "@/components/brand-icons";
 import { AREAS, getArea } from "@/lib/areas";
 import { AreaRadar, radarAreasForSite } from "@/components/official-radar";
-import { SITE_URL, areaLink } from "@/lib/site";
+import { breadcrumbJsonLd, faqJsonLd, pageHead, publicPageHeaders } from "@/lib/seo";
+import { areaLink } from "@/lib/site";
 
 export const Route = createFileRoute("/areas/$slug")({
   loader: ({ params }) => {
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/areas/$slug")({
     if (!area) throw notFound();
     return { slug: area.slug };
   },
+  headers: publicPageHeaders,
   head: ({ params }) => {
     const area = getArea(params.slug);
     if (!area) {
@@ -27,19 +29,21 @@ export const Route = createFileRoute("/areas/$slug")({
         ],
       };
     }
-    const title = `${area.commercial} — ${area.title} | Fujii Advocacia & Consultoria Jurídica`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: area.text },
-        { property: "og:title", content: title },
-        { property: "og:description", content: area.text },
-        { property: "og:type", content: "article" },
-        { property: "og:url", content: `${SITE_URL}/areas/${area.slug}` },
-        { name: "twitter:card", content: "summary_large_image" },
+    const path = `/areas/${area.slug}`;
+    return pageHead({
+      title: `${area.title} — ${area.commercial} | Fujii Advocacia`,
+      description: area.text,
+      path,
+      image: area.shareImage,
+      jsonLd: [
+        breadcrumbJsonLd([
+          { name: "Início", path: "/" },
+          { name: "Áreas de atuação", path: "/areas" },
+          { name: area.title, path },
+        ]),
+        ...(area.faq.length > 0 ? [faqJsonLd(area.faq)] : []),
       ],
-      links: [{ rel: "canonical", href: `${SITE_URL}/areas/${area.slug}` }],
-    };
+    });
   },
   notFoundComponent: AreaNotFound,
   component: AreaDetail,
@@ -49,7 +53,10 @@ function AreaNotFound() {
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[80rem] flex-1 px-[5vw] py-24 sm:px-8 xl:px-12">
+      <main
+        id="conteudo"
+        className="mx-auto w-full max-w-[80rem] flex-1 px-[5vw] py-24 sm:px-8 xl:px-12"
+      >
         <h1 className="text-3xl text-primary">Área não encontrada</h1>
         <p className="mt-4 text-muted-foreground">
           Essa página não existe ou foi movida. Veja todas as áreas de atuação.
@@ -76,7 +83,7 @@ function AreaDetail() {
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <SiteHeader />
 
-      <main className="flex-1">
+      <main id="conteudo" className="flex-1">
         <section className="relative overflow-hidden border-b border-border">
           <div className="pointer-events-none absolute inset-0 bg-[image:var(--gradient-halo)]" />
           <div className="relative mx-auto grid w-full max-w-[80rem] items-center gap-10 px-[5vw] py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] xl:px-12">
@@ -121,6 +128,9 @@ function AreaDetail() {
 
             <img
               src={area.image}
+              srcSet={area.imageSrcSet}
+              sizes="(min-width: 1024px) 36rem, 90vw"
+              fetchPriority="high"
               alt={area.alt}
               width={1200}
               height={800}

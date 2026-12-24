@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { areaIcon } from "@/lib/area-icons";
-import type { Area } from "@/lib/content";
+import type { Area } from "@/lib/blog-meta";
 
 export function AreaHero({
   area,

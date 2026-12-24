@@ -7,7 +7,6 @@ import { EXTERNAL_LINK, FIRM_NAME, NAV, WHATSAPP_LINK } from "@/lib/site";
 import { WhatsappIcon } from "@/components/brand-icons";
 import { BrandMark } from "@/components/brand-mark";
 import { Tilt } from "@/components/tilt";
-import symbol from "@/assets/logo1.png";
 
 const MENU_ID = "menu-mobile";
 const DESKTOP_MIN_WIDTH = 1280;

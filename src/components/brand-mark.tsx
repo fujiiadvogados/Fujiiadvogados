@@ -1,5 +1,4 @@
-import logo from "@/assets/brand-logo.png";
-import logoReverse from "@/assets/brand-logo-reverse.png";
+import { responsiveImage } from "@/lib/images";
 import symbol from "@/assets/brand-symbol.png";
 
 /*
@@ -9,9 +8,9 @@ import symbol from "@/assets/brand-symbol.png";
  * - symbol: apenas o escudo "DF" (257×325).
  */
 const SOURCES = {
-  logo: { src: logo, width: 1335, height: 321 },
-  "logo-reverse": { src: logoReverse, width: 1335, height: 321 },
-  symbol: { src: symbol, width: 257, height: 325 },
+  logo: { ...responsiveImage("brand-logo"), width: 1335, height: 321 },
+  "logo-reverse": { ...responsiveImage("brand-logo-reverse"), width: 1335, height: 321 },
+  symbol: { src: symbol, srcSet: undefined, width: 257, height: 325 },
 } as const;
 
 type BrandMarkProps = {
@@ -23,6 +22,8 @@ type BrandMarkProps = {
    * informe o nome do escritório quando a imagem estiver sozinha.
    */
   alt?: string;
+  /** Largura exibida (atributo sizes), para o navegador baixar o arquivo do tamanho certo. */
+  sizes?: string;
   priority?: boolean;
 };
 
@@ -30,19 +31,21 @@ export function BrandMark({
   variant = "logo",
   className = "h-12 w-auto",
   alt = "",
+  sizes = "17rem",
   priority = false,
 }: BrandMarkProps) {
-  const { src, width, height } = SOURCES[variant];
+  const { src, srcSet, width, height } = SOURCES[variant];
   return (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes : undefined}
       alt={alt}
       aria-hidden={alt ? undefined : true}
       width={width}
       height={height}
       decoding="async"
       loading={priority ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : "auto"}
       className={`block max-w-full shrink-0 object-contain ${className}`}
     />
   );

@@ -632,7 +632,10 @@ export function ChatAssistant() {
 
   return (
     <>
-      <div className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex items-center gap-3">
+      <aside
+        aria-label="Atendimento rápido"
+        className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex items-center gap-3"
+      >
         <a
           href={WHATSAPP_LINK}
           {...EXTERNAL_LINK}
@@ -670,7 +673,7 @@ export function ChatAssistant() {
             </span>
           )}
         </button>
-      </div>
+      </aside>
 
       {open && (
         <section

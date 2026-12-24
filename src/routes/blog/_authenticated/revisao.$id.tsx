@@ -6,7 +6,7 @@ import { ArrowLeft, CheckCheck, MessageSquare, Undo2 } from 'lucide-react';
 import { reviewDetails, decideReview } from '@/lib/review.functions';
 import { canDecideReview } from '@/lib/review-rules';
 import { asArticle } from '@/lib/editorial.functions';
-import { areas } from '@/lib/content';
+import { areas } from '@/lib/blog-meta';
 import type { Database } from '@/integrations/supabase/types';
 import { Button } from '@/components/ui/button';
 import { Page } from '@/components/blog-shell';

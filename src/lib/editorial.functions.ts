@@ -1,7 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
-import { areas, showDrafts, visibleArticles, type Article } from './content';
+import { areas, type Article } from './blog-meta';
+import { showDrafts, visibleArticles } from './content';
 import type { Database } from '@/integrations/supabase/types';
 export function asArticle(row: Database['public']['Tables']['editorial_articles']['Row']): Article {
  return { slug: row.slug, title: row.title, area: row.area, excerpt: row.excerpt, date: (row.published_at ?? row.updated_at).slice(0,10), readMinutes: 5, unreviewed: row.published_without_review, type: row.kind as Article['type'], references: [], sections: row.sections as unknown as Article['sections'], ...(row.sources ? {officialSources: row.sources as unknown as NonNullable<Article['officialSources']>} : {}) };
@@ -11,6 +12,8 @@ export function asArticle(row: Database['public']['Tables']['editorial_articles'
  * O blog não depende mais do banco do Lovable para exibir os artigos.
  */
 export const publicArticles = createServerFn({method:'GET'}).handler(async () => visibleArticles(showDrafts()));
+/** Só o que os cartões da página inicial mostram (sem o texto das análises, para a página ficar leve). */
+export const homeArticles = createServerFn({method:'GET'}).handler(async () => visibleArticles(false).slice(0,3).map((a): Article => ({slug:a.slug,area:a.area,title:a.title,excerpt:a.excerpt,date:a.date,readMinutes:a.readMinutes,type:a.type,references:[],sections:[]})));
 /** Inclui análises de áreas que saíram da lista, só para abrir pelo link direto. */
 export const publicArticlesWithRetired = createServerFn({method:'GET'}).handler(async () => visibleArticles(showDrafts(), undefined, true));
 export const editorialList=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async ({context})=>{

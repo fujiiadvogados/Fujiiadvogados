@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowUpRight, LoaderCircle, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import type { Article } from '@/lib/content';
+import type { Article } from '@/lib/blog-meta';
 import type { LegalAnswer } from '@/lib/legal-query';
 // Consulta com IA desligada por decisão de 2026-12-12: dependia do gateway do Lovable.
 const CONSULTA_IA_LIGADA = false;

@@ -6,9 +6,10 @@ import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react
 import { AREAS } from "@/lib/areas";
 import { FIRM_NAME } from "@/lib/site";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import imgInstitucional from "@/assets/hero-institucional.jpg";
+import { responsiveImage } from "@/lib/images";
 
 const AUTOPLAY_MS = 7000;
+const PHOTO = responsiveImage("hero-institucional");
 
 type Slide = {
   key: string;
@@ -16,6 +17,7 @@ type Slide = {
   title: string;
   text: string;
   image: string;
+  imageSrcSet: string;
   /** Rótulo e destino do botão principal. */
   primary: { label: string } & ({ to: "/"; hash: string } | { to: "/areas/$slug"; slug: string });
 };
@@ -26,7 +28,8 @@ const SLIDES: Slide[] = [
     eyebrow: FIRM_NAME,
     title: "Advocacia e consultoria jurídica",
     text: "Atuação consultiva e contenciosa em nove áreas do Direito, com atendimento presencial em Cuiabá (MT) e remoto para todo o Brasil.",
-    image: imgInstitucional,
+    image: PHOTO.src,
+    imageSrcSet: PHOTO.srcSet,
     primary: { label: "Conheça nossas áreas de atuação", to: "/", hash: "areas" },
   },
   ...AREAS.map<Slide>((a) => ({
@@ -35,6 +38,7 @@ const SLIDES: Slide[] = [
     title: a.title,
     text: a.promise,
     image: a.image,
+    imageSrcSet: a.imageSrcSet,
     primary: { label: "Conheça esta área", to: "/areas/$slug", slug: a.slug },
   })),
 ];
@@ -43,6 +47,9 @@ export function HeroCarousel() {
   const reducedMotion = usePrefersReducedMotion();
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 30 });
   const [selected, setSelected] = useState(0);
+  // Fotos já pedidas: a primeira vem no HTML; as vizinhas do slide atual entram depois que a
+  // página fica pronta. Assim o celular não baixa as dez fotos de uma vez ao abrir o site.
+  const [photos, setPhotos] = useState<ReadonlySet<number>>(() => new Set([0]));
   const [userPaused, setUserPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
 
@@ -55,7 +62,14 @@ export function HeroCarousel() {
 
   useEffect(() => {
     if (!emblaApi) return;
-    const onSelect = () => setSelected(emblaApi.selectedScrollSnap());
+    const onSelect = () => {
+      const current = emblaApi.selectedScrollSnap();
+      const count = SLIDES.length;
+      setSelected(current);
+      setPhotos(
+        (prev) => new Set([...prev, (current + count - 1) % count, current, (current + 1) % count]),
+      );
+    };
     onSelect();
     emblaApi.on("select", onSelect);
     emblaApi.on("reInit", onSelect);
@@ -117,6 +131,7 @@ export function HeroCarousel() {
               index={i}
               isActive={i === selected}
               isFirst={i === 0}
+              showPhoto={photos.has(i)}
             />
           ))}
         </div>
@@ -179,9 +194,10 @@ type HeroSlideProps = {
   index: number;
   isActive: boolean;
   isFirst: boolean;
+  showPhoto: boolean;
 };
 
-function HeroSlide({ slide, index, isActive, isFirst }: HeroSlideProps) {
+function HeroSlide({ slide, index, isActive, isFirst, showPhoto }: HeroSlideProps) {
   const Heading = isFirst ? "h1" : "h2";
   return (
     <div
@@ -191,16 +207,20 @@ function HeroSlide({ slide, index, isActive, isFirst }: HeroSlideProps) {
       inert={!isActive}
       className="relative min-w-0 shrink-0 grow-0 basis-full"
     >
-      <img
-        src={slide.image}
-        alt=""
-        width={1200}
-        height={800}
-        loading={isFirst ? "eager" : "lazy"}
-        fetchPriority={isFirst ? "high" : "auto"}
-        decoding="async"
-        className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
-      />
+      {showPhoto && (
+        <img
+          src={slide.image}
+          srcSet={slide.imageSrcSet}
+          sizes="100vw"
+          alt=""
+          width={1200}
+          height={800}
+          loading="eager"
+          fetchPriority={isFirst ? "high" : "low"}
+          decoding="async"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
+        />
+      )}
       {/* Véu azul-marinho: garante contraste do texto sobre qualquer imagem */}
       <div
         aria-hidden="true"
