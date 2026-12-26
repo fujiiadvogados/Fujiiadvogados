@@ -223,9 +223,7 @@ function AreaDetail() {
                     params={{ slug: r.slug }}
                     className="card-lift group rounded-2xl border border-border bg-card p-6"
                   >
-                    <p className="text-[0.65rem] tracking-[0.2em] text-gold-ink uppercase">
-                      {r.title}
-                    </p>
+                    <p className="text-xs tracking-[0.2em] text-gold-ink uppercase">{r.title}</p>
                     <p className="mt-2 text-lg text-primary">{r.commercial}</p>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground hyphens-none">
                       {r.promise}

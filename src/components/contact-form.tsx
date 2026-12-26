@@ -39,7 +39,7 @@ const FIELD_ORDER: ContactField[] = ["name", "email", "phone", "area", "message"
 const fieldBase =
   "peer w-full rounded-xl border bg-card px-4 pt-6 pb-2 text-base text-foreground outline-none transition-colors placeholder:text-transparent focus:border-gold focus:ring-2 focus:ring-gold/25 sm:text-sm";
 const labelClass =
-  "pointer-events-none absolute top-2 left-4 text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase";
+  "pointer-events-none absolute top-2 left-4 text-xs tracking-[0.14em] text-muted-foreground uppercase";
 
 function mailtoFrom(v: ContactValues): string {
   const area = AREAS.find((a) => a.slug === v.area)?.title ?? "Não informada";
