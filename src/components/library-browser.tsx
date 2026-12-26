@@ -20,7 +20,7 @@ import { Button } from "./ui/button";
 const KINDS = ["Análise", "Jurisprudência", "Súmula", "Tese"] as const;
 
 const selectClass =
-  "mt-2 w-full min-w-0 rounded-lg border border-input bg-card p-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "mt-2 w-full min-w-0 rounded-lg border border-input bg-card p-3 text-base pointer-fine:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export function LibraryBrowser({
   articles,
@@ -111,8 +111,8 @@ export function LibraryBrowser({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Ex.: plano de saude, ICMS, aposentadoria…"
-              className="w-full min-w-0 bg-transparent py-3 outline-none"
+              placeholder="Ex.: plano de saúde, ICMS, aposentadoria…"
+              className="w-full min-w-0 bg-transparent py-3 outline-none text-base text-ellipsis pointer-fine:text-sm"
             />
           </div>
         </label>

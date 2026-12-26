@@ -81,7 +81,7 @@ export function ArticleComments({ slug }: { slug: string }) {
               {comments.map((c) => (
                 <li key={c.id} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="font-semibold break-words text-ink [overflow-wrap:anywhere]">
+                    <span className="font-semibold text-ink [overflow-wrap:anywhere]">
                       {c.name}
                     </span>
                     <span className="rounded-full bg-secondary px-3 py-0.5 text-xs text-secondary-foreground">

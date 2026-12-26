@@ -17,7 +17,7 @@ export function AreaHero({
   const Icon = areaIcon(area.slug);
   return (
     <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-secondary/70 to-background">
-      <div className="mx-auto max-w-5xl px-5 pt-14 pb-10">
+      <div className="mx-auto max-w-6xl px-5 pt-14 pb-10">
         <div className="flex items-center gap-4">
           <span className="grid size-14 shrink-0 place-items-center rounded-2xl border border-gold/40 bg-card text-gold-deep shadow-sm">
             <Icon aria-hidden className="size-7" />

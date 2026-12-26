@@ -48,7 +48,7 @@ function Index() {
         <form action="/blog/biblioteca" method="get" role="search" className="mx-auto mt-10 flex max-w-2xl items-center gap-2 rounded-full border border-border bg-card p-2 pl-5 shadow-sm focus-within:ring-2 focus-within:ring-ring">
           <Search aria-hidden className="size-5 shrink-0 text-muted-foreground" />
           <label htmlFor="busca-blog" className="sr-only">Pesquisar na biblioteca</label>
-          <input id="busca-blog" name="q" type="search" placeholder="Pesquise: plano de saude, ICMS, aposentadoria…" className="w-full min-w-0 bg-transparent py-2 text-left outline-none" />
+          <input id="busca-blog" name="q" type="search" placeholder="Ex.: plano de saúde, ICMS, aposentadoria…" className="w-full min-w-0 text-ellipsis bg-transparent py-2 text-left outline-none" />
           <button type="submit" className="shrink-0 rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground hover:opacity-90">Pesquisar</button>
         </form>
       </section>
@@ -56,9 +56,10 @@ function Index() {
       <RadarPanel />
       <div className="mt-16" />
       {!articles.length && <p className="max-w-6xl mx-auto px-5 pb-8 text-muted-foreground">As análises das nove áreas estão em revisão editorial antes da publicação.</p>}
-      <section className="mx-auto grid max-w-6xl items-start gap-8 px-5 md:grid-cols-[1.6fr_1fr]">
+      <section className="mx-auto max-w-6xl space-y-6 px-5">
         {featured && <ArticleCard article={featured} large />}
-        <div className="space-y-6">
+        {/* No tablet são 2 colunas; o terceiro cartão ocupa a linha inteira em vez de sobrar sozinho */}
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 md:max-lg:[&>:nth-child(3)]:col-span-2">
           {side.map((a) => <ArticleCard key={a.slug} article={a} />)}
         </div>
       </section>
@@ -69,8 +70,8 @@ function Index() {
         <h2 className="mt-3 text-4xl text-ink">Últimas análises do escritório</h2>
         <div className="mt-8 divide-y divide-border border-y border-border">
           {feed.map((a) => (
-            <Link key={a.slug} to="/blog/artigo/$slug" params={{ slug: a.slug }} className="group grid gap-1 py-6 md:grid-cols-[160px_1fr] md:gap-8">
-              <time className="text-xs uppercase tracking-[0.15em] text-muted-foreground">{formatDate(a.date)}</time>
+            <Link key={a.slug} to="/blog/artigo/$slug" params={{ slug: a.slug }} className="group grid gap-1 py-6 md:grid-cols-[13rem_1fr] md:gap-8">
+              <time className="text-xs uppercase tracking-[0.1em] text-muted-foreground">{formatDate(a.date)}</time>
               <div>
                 <span className="eyebrow">{getArea(a.area)?.name} · {a.type}</span>
                 <h3 className="mt-2 text-2xl text-ink group-hover:text-gold-deep">{a.title}</h3>
