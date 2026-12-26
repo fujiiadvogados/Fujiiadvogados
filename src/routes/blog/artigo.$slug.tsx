@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Page } from "@/components/blog-shell";
 import { ArticleComments } from "@/components/article-comments";
+import { ArticleNotice, ArticleSources } from "@/components/article-footer";
 import { formatDate, getArea, lastRevisionDate, visibleRevisions } from "@/lib/blog-meta";
 
 import { areaShareImage } from "@/lib/areas";
@@ -108,25 +109,7 @@ function ArticlePage() {
           ))}
         </div>
 
-        <aside className="mt-12 border border-border bg-secondary p-6">
-          <p className="eyebrow">Referências</p>
-          <ul className="mt-3 space-y-1.5 text-sm text-secondary-foreground">
-            {article.references.map((r) => (
-              <li key={r}>— {r}</li>
-            ))}
-          </ul>
-          {article.officialSources?.map((source) => (
-            <a
-              key={source.url}
-              href={source.url}
-              target="_blank"
-              rel="noreferrer"
-              className="block mt-3 text-sm underline text-gold-deep"
-            >
-              {source.label} ↗
-            </a>
-          ))}
-        </aside>
+        <ArticleSources article={article} />
 
         {revisions.length > 0 && (
           <aside className="mt-6 border border-border p-6" aria-labelledby="historico">
@@ -150,6 +133,8 @@ function ArticlePage() {
             </ul>
           </aside>
         )}
+
+        <ArticleNotice article={article} />
 
         <ArticleComments key={article.slug} slug={article.slug} />
       </article>

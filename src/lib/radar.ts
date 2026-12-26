@@ -21,7 +21,48 @@ export type RadarItem = {
 
 export type RadarKind = "Jurisprudência" | "Notícia";
 
-export type RadarSourceStatus = { source: string; ok: boolean; count: number; error?: string };
+export type RadarSourceStatus = {
+  source: string;
+  ok: boolean;
+  count: number;
+  error?: string;
+  /** Tempo de resposta, para diagnóstico. */
+  ms?: number;
+};
+
+/** Prazo prometido ao leitor: as fontes são relidas a cada 30 minutos. */
+export const RADAR_INTERVAL_MS = 30 * 60 * 1000;
+
+/**
+ * Quando a página deve pedir o radar de novo. A CDN entrega na hora a última leitura e refaz a
+ * leitura por trás; se o que chegou já passou de 30 min, a página volta a pedir em 20 s para
+ * mostrar a leitura nova. Depois de várias tentativas seguidas, espaça para 5 min.
+ */
+export function radarRefetchDelay(
+  checkedAt: string | undefined,
+  tries: number,
+  now: number = Date.now(),
+): number {
+  const age = now - (Date.parse(checkedAt ?? "") || 0);
+  if (age < RADAR_INTERVAL_MS) return Math.max(RADAR_INTERVAL_MS - age, 20_000);
+  return tries <= 4 ? 20_000 : 5 * 60_000;
+}
+
+const SOURCE_NAMES: [string, string][] = [
+  ["stj.jus.br", "STJ"],
+  ["bcb.gov.br", "Banco Central"],
+  ["camara.leg.br", "Câmara dos Deputados"],
+  ["senado.leg.br", "Senado"],
+  ["ebc.com.br", "Agência Brasil"],
+];
+
+/** Instituições que não responderam a nenhum pedido na última leitura. */
+export function silentSources(sources: RadarSourceStatus[]): string[] {
+  return SOURCE_NAMES.filter(([host]) => {
+    const own = sources.filter((s) => new URL(s.source).hostname.endsWith(host));
+    return own.length > 0 && own.every((s) => !s.ok);
+  }).map(([, name]) => name);
+}
 
 export type RadarResult = {
   items: RadarItem[];

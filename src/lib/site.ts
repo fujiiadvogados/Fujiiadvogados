@@ -65,6 +65,8 @@ export const SOCIAL = {
   // Endereço já existente no projeto; nome informado: "Fujii Advogados" (pendente de confirmação)
   facebook: "https://www.facebook.com/fujiiadvogados",
   instagram: "https://www.instagram.com/fujiiadvogados/",
+  // O Threads usa o mesmo nome de usuário do Instagram.
+  threads: "https://www.threads.com/@fujiiadvogados",
   tiktok: "https://www.tiktok.com/@fujii.advogados",
   blog: `${SITE_URL}/blog`,
 };
@@ -72,6 +74,7 @@ export const SOCIAL = {
 export const SOCIAL_HANDLES = {
   facebook: "Fujii Advogados",
   instagram: "@fujiiadvogados",
+  threads: "@fujiiadvogados",
   tiktok: "@fujii.advogados",
 };
 

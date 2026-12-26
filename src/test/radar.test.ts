@@ -1,12 +1,14 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   classifyAreas,
   radarForArea,
   radarMatchesKind,
+  radarRefetchDelay,
   searchRadar,
+  silentSources,
   type RadarItem,
 } from "@/lib/radar";
-import { parseFeed } from "@/lib/radar.server";
+import { normalizeDate, parseFeed, readRadar } from "@/lib/radar.server";
 import { isOfficialHost } from "@/lib/radar-sources";
 import { searchWords } from "@/lib/text";
 
@@ -52,6 +54,23 @@ describe("Radar oficial", () => {
     const xml = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Tese sobre execução fiscal</title><link rel="alternate" href="https://noticias.stf.jus.br/a"/><updated>2026-12-10T00:00:00Z</updated></entry></feed>`;
     expect(parseFeed(xml, "STF")[0]?.areas).toContain("execucoes-fiscais");
   });
+  it("lê as datas em português das notícias do STJ", () => {
+    expect(normalizeDate("Sex, dez 25 2026 06:50:00")).toBe("2026-12-25T06:50:00-03:00");
+    expect(normalizeDate("Fri, 11 Dec 2026 10:00:00 GMT")).toBe("Fri, 11 Dec 2026 10:00:00 GMT");
+    expect(normalizeDate("sem data")).toBe("sem data");
+  });
+  it("mostra a ementa das normas do Banco Central e corrige o link", () => {
+    const xml = `<feed xmlns="http://www.w3.org/2005/Atom"><entry><title type="text">BC - Resolução CMN N° 5.361 de 23/12/2026</title><updated>2026-12-24T13:15:50-03:00</updated><link rel="alternate" href="https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?tipo=X&amp;numero=5361"/><content type="html"> Altera a Resolução CMN nº 4.842. </content></entry></feed>`;
+    const [item] = parseFeed(xml, "Banco Central", "Notícia", {
+      areas: ["bancario"],
+      titleWithSummary: true,
+    });
+    expect(item?.title).toContain("5.361 de 23/12/2026: Altera a Resolução CMN nº 4.842.");
+    expect(item?.url).toBe(
+      "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=X&numero=5361",
+    );
+    expect(item?.areas).toContain("bancario");
+  });
   it("filters and searches by area", () => {
     const items: RadarItem[] = [
       {
@@ -94,5 +113,42 @@ describe("Radar oficial", () => {
     expect(radarMatchesKind(news, "")).toBe(true);
     expect(radarMatchesKind(news, "Jurisprudência")).toBe(false);
     expect(radarMatchesKind(news, "Análise")).toBe(false);
+  });
+});
+
+describe("Radar a cada 30 minutos", () => {
+  const now = Date.parse("2026-12-26T18:00:00Z");
+  it("espera o que falta para 30 min quando a leitura é recente", () => {
+    expect(radarRefetchDelay("2026-12-26T17:50:00Z", 1, now)).toBe(20 * 60_000);
+    expect(radarRefetchDelay("2026-12-26T17:30:01Z", 1, now)).toBe(20_000);
+  });
+  it("pede de novo logo quando a leitura passou de 30 min, sem insistir para sempre", () => {
+    expect(radarRefetchDelay("2026-12-26T10:00:00Z", 1, now)).toBe(20_000);
+    expect(radarRefetchDelay("2026-12-26T10:00:00Z", 9, now)).toBe(5 * 60_000);
+    expect(radarRefetchDelay(undefined, 1, now)).toBe(20_000);
+  });
+  it("informa só as instituições que não responderam a nenhum pedido", () => {
+    const camara = "https://www.camara.leg.br/noticias/rss/dinamico/";
+    const senado = { source: "https://www12.senado.leg.br/noticias/rss", ok: true, count: 1 };
+    const falha = { source: `${camara}SAUDE`, ok: false, count: 0 };
+    expect(silentSources([falha, senado])).toEqual(["Câmara dos Deputados"]);
+    expect(silentSources([falha, { source: `${camara}ECONOMIA`, ok: true, count: 2 }])).toEqual([]);
+  });
+  it("desiste de um domínio sem resposta e mantém as outras fontes", async () => {
+    const calls: string[] = [];
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal("fetch", async (url: string) => {
+      calls.push(url);
+      if (url.includes("camara.leg.br")) throw new DOMException("timeout", "TimeoutError");
+      return new Response(
+        `<rss><channel><item><title>Título</title><link>https://www.stj.jus.br/${calls.length}</link></item></channel></rss>`,
+      );
+    });
+    const radar = await readRadar(true);
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    expect(calls.filter((u) => u.includes("camara.leg.br"))).toHaveLength(3);
+    expect(radar.items.length).toBeGreaterThan(0);
+    expect(silentSources(radar.sources)).toEqual(["Câmara dos Deputados"]);
   });
 });

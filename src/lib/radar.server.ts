@@ -15,7 +15,11 @@ const TIMEOUT_MS = 10000;
 const PER_HOST = 3;
 /** Prazo total da leitura, para a página nunca esperar demais pelas fontes lentas. */
 const DEADLINE_MS = 20000;
-const CACHE_MS = 30 * 60 * 1000;
+/**
+ * Só evita leituras repetidas em sequência na mesma instância. Quem dá o ritmo de 30 min é a CDN
+ * (ver api.public.radar.ts); os dois prazos somados não passam de 30 min.
+ */
+const CACHE_MS = 4 * 60 * 1000;
 
 type Entry = Record<string, unknown>;
 
@@ -52,8 +56,27 @@ function clean(s: string): string {
     .trim();
 }
 
+const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+/** O STJ publica a data em português ("Sex, dez 25 2026 06:50:00"), que o JavaScript não entende. */
+export function normalizeDate(date: string): string {
+  if (!date || !Number.isNaN(Date.parse(date))) return date;
+  const m = date
+    .toLowerCase()
+    .match(/([a-zç]{3})[a-zç]*\.?\s+(\d{1,2}),?\s+(\d{4})(?:\s+(\d{2}:\d{2}))?/);
+  const month = m ? MONTHS.indexOf(m[1]!) + 1 : 0;
+  if (!m || !month) return date;
+  const two = (n: string | number) => String(n).padStart(2, "0");
+  return `${m[3]}-${two(month)}-${two(m[2]!)}T${m[4] ?? "12:00"}:00-03:00`;
+}
+
 /** Lê um feed RSS/Atom e devolve os itens válidos (link https em domínio oficial). */
-export function parseFeed(xml: string, source: string, kind: RadarKind = "Notícia"): RadarItem[] {
+export function parseFeed(
+  xml: string,
+  source: string,
+  kind: RadarKind = "Notícia",
+  { areas, titleWithSummary }: Pick<RadarSource, "areas" | "titleWithSummary"> = {},
+): RadarItem[] {
   // Alguns feeds oficiais (ex.: WordPress) trazem pequenos erros de XML; tenta ler assim mesmo.
   if (!/<(rss|feed|rdf:RDF)[\s>]/i.test(xml)) throw new Error("não é um feed");
   const data = new XMLParser({ ignoreAttributes: false, removeNSPrefix: true }).parse(xml);
@@ -62,8 +85,17 @@ export function parseFeed(xml: string, source: string, kind: RadarKind = "Notíc
   const list: Entry[] = Array.isArray(raw) ? raw : [raw];
   const items: RadarItem[] = [];
   for (const entry of list.slice(0, PER_SOURCE)) {
-    const title = clean(text(entry["title"]));
-    const url = linkOf(entry);
+    const summary = clean(text(entry["description"] ?? entry["summary"] ?? entry["content"])).slice(
+      0,
+      400,
+    );
+    const heading = clean(text(entry["title"]));
+    const title =
+      titleWithSummary && summary
+        ? `${heading}: ${summary.length > 180 ? `${summary.slice(0, 180).replace(/\s+\S*$/, "")}…` : summary}`
+        : heading;
+    // O Banco Central publica os links com barra dupla depois do domínio.
+    const url = linkOf(entry).replace(/^(https:\/\/[^/]+)\/\/+/, "$1/");
     if (!title || !url.startsWith("https://")) continue;
     let host: string;
     try {
@@ -72,9 +104,17 @@ export function parseFeed(xml: string, source: string, kind: RadarKind = "Notíc
       continue;
     }
     if (!isOfficialHost(host)) continue;
-    const summary = clean(text(entry["description"] ?? entry["summary"])).slice(0, 400);
-    const date = text(entry["published"] ?? entry["updated"] ?? entry["pubDate"] ?? entry["date"]);
-    items.push({ title, url, date, source, kind, areas: classifyAreas(title, summary) });
+    const date = normalizeDate(
+      text(entry["published"] ?? entry["updated"] ?? entry["pubDate"] ?? entry["date"]),
+    );
+    items.push({
+      title,
+      url,
+      date,
+      source,
+      kind,
+      areas: [...new Set([...(areas ?? []), ...classifyAreas(title, summary)])],
+    });
   }
   return items;
 }
@@ -82,9 +122,10 @@ export function parseFeed(xml: string, source: string, kind: RadarKind = "Notíc
 async function readSource(
   src: RadarSource,
   deadline?: AbortSignal,
-): Promise<{ items: RadarItem[]; status: RadarSourceStatus }> {
+): Promise<{ items: RadarItem[]; status: RadarSourceStatus; timedOut?: boolean }> {
+  const started = Date.now();
   try {
-    const res = await fetch(src.url, {
+    const res = await fetch(src.url.replace("{ano}", String(new Date().getFullYear())), {
       signal: deadline
         ? AbortSignal.any([AbortSignal.timeout(TIMEOUT_MS), deadline])
         : AbortSignal.timeout(TIMEOUT_MS),
@@ -96,16 +137,24 @@ async function readSource(
       },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const items = parseFeed(await res.text(), src.name, src.kind);
+    const items = parseFeed(await res.text(), src.name, src.kind, src);
     lastGood.set(src.url, items);
-    return { items, status: { source: src.url, ok: true, count: items.length } };
+    return {
+      items,
+      status: { source: src.url, ok: true, count: items.length, ms: Date.now() - started },
+    };
   } catch (e) {
     const error = e instanceof Error ? e.message : "erro";
     console.error("Radar: fonte indisponível", src.url, error);
-    // Falha passageira: mantém a última leitura boa desta fonte, se houver.
-    const kept = lastGood.get(src.url) ?? [];
-    return { items: kept, status: { source: src.url, ok: false, count: kept.length, error } };
+    const timedOut = ["TimeoutError", "AbortError"].includes((e as Error | undefined)?.name ?? "");
+    return { ...failed(src, error, Date.now() - started), timedOut };
   }
+}
+
+/** Falha passageira: mantém a última leitura boa desta fonte, se houver. */
+function failed(src: RadarSource, error: string, ms: number) {
+  const items = lastGood.get(src.url) ?? [];
+  return { items, status: { source: src.url, ok: false, count: items.length, error, ms } };
 }
 
 let cache: { at: number; value: RadarResult } | undefined;
@@ -123,9 +172,20 @@ async function readAll(sources: RadarSource[]) {
   await Promise.all(
     [...byHost.values()].flatMap((indexes) => {
       const queue = [...indexes];
+      let silent = false;
+      let answered = false;
       return Array.from({ length: Math.min(PER_HOST, queue.length) }, async () => {
         for (let i = queue.shift(); i !== undefined; i = queue.shift()) {
-          out[i] = await readSource(sources[i]!, deadline);
+          // Domínio que esgotou o prazo sem responder a nenhum pedido: não gasta mais 10 s por
+          // fonte, e a página recebe o resto antes.
+          if (silent && !answered) {
+            out[i] = failed(sources[i]!, "domínio sem resposta", 0);
+            continue;
+          }
+          const r = await readSource(sources[i]!, deadline);
+          out[i] = r;
+          if (r.status.ok) answered = true;
+          else if (r.timedOut) silent = true;
         }
       });
     }),
@@ -133,7 +193,7 @@ async function readAll(sources: RadarSource[]) {
   return out;
 }
 
-/** Lê todas as fontes (com cache de 30 min por instância) e remove duplicados. */
+/** Lê todas as fontes (com cache curto por instância) e remove duplicados. */
 export async function readRadar(force = false): Promise<RadarResult> {
   if (!force && cache && Date.now() - cache.at < CACHE_MS) return cache.value;
   const results = await readAll(RADAR_SOURCES);

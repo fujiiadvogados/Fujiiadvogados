@@ -73,6 +73,9 @@ export const precedents: Precedent[] = [
     label: "Tema 1125 dos repetitivos",
     case: "REsp 1.896.678 e REsp 1.958.265",
     text: "O ICMS-ST não compõe a base de cálculo da Contribuição ao PIS e da COFINS devidas pelo contribuinte substituído no regime de substituição tributária progressiva.",
+    facts:
+      "Efeitos a partir de 15/03/2017, data do julgamento do Tema 69 do STF, ressalvadas as ações judiciais e os procedimentos administrativos em curso (embargos de declaração no REsp 1.958.265, DJe 26/06/2024).",
+    date: "2023-12-13",
     url: stjTema(1125),
     areas: ["tributario"],
     topic: "tributos-e-creditos",
@@ -84,6 +87,9 @@ export const precedents: Precedent[] = [
     label: "Tema 1372 dos repetitivos",
     case: "REsp 2.174.178, REsp 2.181.166 e REsp 2.191.532",
     text: "O ICMS-DIFAL (Diferencial de Alíquotas do Imposto sobre a Circulação de Mercadorias e Serviços) não compõe a base de cálculo da Contribuição ao PIS e da COFINS.",
+    facts:
+      "Efeitos a partir de 15/03/2017, data do julgamento do Tema 69 do STF, ressalvadas as ações judiciais e os procedimentos administrativos em curso naquela data.",
+    date: "2026-08-20",
     url: stjTema(1372),
     areas: ["tributario"],
     topic: "tributos-e-creditos",

@@ -661,6 +661,22 @@ export const articles: Article[] = [
         url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=1372&cod_tema_final=1372",
       },
       {
+        label: "STJ · Notícia do julgamento do Tema 1372 e da modulação",
+        url: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/01102026-ICMS-Difal-nao-integra-base-de-calculo-do-PIS-e-da-Cofins--confirma-Primeira-Secao--colegiado-modula-efeitos-do.aspx",
+      },
+      {
+        label: "PGFN · ICMS e tributos na base do PIS/Cofins",
+        url: "https://www.gov.br/pgfn/pt-br/cidadania-tributaria/por-assunto/pis-cofins-2/base-de-calculo-de-pis-cofins-1/icms-e-tributos-na-base-de-calculo-pis-cofins",
+      },
+      {
+        label: "PGFN · Parecer SEI nº 71/2025/MF (ICMS-DIFAL)",
+        url: "https://www.gov.br/pgfn/pt-br/assuntos/representacao-judicial/lista-dispensa-contestar-recorrer/parecer-sei-no-71-2025-mf.pdf",
+      },
+      {
+        label: "Planalto · Emenda Constitucional 132/2023",
+        url: "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+      },
+      {
         label: "STJ · Súmula 213",
         url: "https://processo.stj.jus.br/SCON/sumstj/toc.jsp?sumula=213",
       },
@@ -677,9 +693,20 @@ export const articles: Article[] = [
     title:
       "ICMS-ST e ICMS-DIFAL fora da base do PIS/Cofins: o que decidiu o STJ nos Temas 1125 e 1372",
     excerpt:
-      "Depois do Tema 69 do STF, o STJ estendeu a lógica ao ICMS-ST do contribuinte substituído e ao ICMS-DIFAL. Veja as teses e como recuperar valores.",
+      "Depois do Tema 69 do STF, o STJ estendeu a lógica ao ICMS-ST do contribuinte substituído e ao ICMS-DIFAL. Veja as teses, o marco de 15/03/2017 e como recuperar valores.",
     date: "2026-12-24",
-    readMinutes: 6,
+    revisions: [
+      {
+        date: "2026-12-26",
+        summary:
+          "Incluídos a modulação dos efeitos (marco de 15/03/2017), as datas e a situação dos Temas 1125 e 1372, a posição da PGFN e o fim do PIS e da Cofins a partir de 2027.",
+        source: {
+          label: "STJ · Tema 1372 dos repetitivos",
+          url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=1372&cod_tema_final=1372",
+        },
+      },
+    ],
+    readMinutes: 8,
     type: "Análise",
     references: [
       "STF, Tema 69 (RE 574.706)",
@@ -687,6 +714,8 @@ export const articles: Article[] = [
       "STJ, Tema 1372 (REsp 2.174.178, REsp 2.181.166 e REsp 2.191.532)",
       "STJ, Súmula 213",
       "STJ, Súmula 461",
+      "PGFN, Parecer SEI nº 71/2025/MF",
+      "ADCT, art. 126 (EC 132/2023)",
     ],
     sections: [
       {
@@ -698,7 +727,7 @@ export const articles: Article[] = [
       {
         heading: "ICMS-ST do contribuinte substituído (Tema 1125)",
         paragraphs: [
-          "Na substituição tributária progressiva, o ICMS é recolhido antes, por outro elemento da cadeia, e repassado no preço. O STJ, em recurso repetitivo, decidiu a favor do contribuinte substituído:",
+          "Na substituição tributária progressiva, o ICMS é recolhido antes, por outro elemento da cadeia, e repassado no preço. Em 13/12/2023, em recurso repetitivo, a Primeira Seção do STJ decidiu a favor do contribuinte substituído. A decisão é definitiva: o último processo do tema (REsp 1.958.265) transitou em julgado em 14/11/2024. A tese é esta:",
         ],
         quote:
           "O ICMS-ST não compõe a base de cálculo da Contribuição ao PIS e da COFINS devidas pelo contribuinte substituído no regime de substituição tributária progressiva.",
@@ -706,7 +735,27 @@ export const articles: Article[] = [
       {
         heading: "ICMS-DIFAL (Tema 1372)",
         paragraphs: [
-          "Mais recentemente, a Primeira Seção do STJ aplicou o mesmo raciocínio ao diferencial de alíquotas: “O ICMS-DIFAL (Diferencial de Alíquotas do Imposto sobre a Circulação de Mercadorias e Serviços) não compõe a base de cálculo da Contribuição ao PIS e da COFINS.” Recomenda-se acompanhar o andamento do tema na página oficial do STJ, inclusive quanto a eventual recurso ao STF.",
+          "Em 20/08/2026, a Primeira Seção do STJ aplicou o mesmo raciocínio ao diferencial de alíquotas, com acórdão publicado em 28/08/2026: “O ICMS-DIFAL (Diferencial de Alíquotas do Imposto sobre a Circulação de Mercadorias e Serviços) não compõe a base de cálculo da Contribuição ao PIS e da COFINS.”",
+          "Dois dos três processos do tema (REsp 2.181.166 e REsp 2.191.532) transitaram em julgado em 23/10/2026. No terceiro, o REsp 2.174.178, a página do tema registra embargos de declaração com publicação em 17/12/2026. Por isso, vale conferir o andamento na página oficial do STJ antes de agir.",
+        ],
+      },
+      {
+        heading: "Desde quando vale: a modulação dos efeitos",
+        paragraphs: [
+          "Nos dois temas o STJ limitou os efeitos no tempo, seguindo o que o STF fez no Tema 69. As teses valem a partir de 15/03/2017, data do julgamento do RE 574.706, ressalvadas as ações judiciais e os procedimentos administrativos em curso naquela data. No Tema 1125, esse marco foi esclarecido em embargos de declaração, em acórdão publicado em 26/06/2024.",
+          "Na prática, quem não tinha ação nem pedido administrativo em curso em 15/03/2017 não recupera valores de fatos geradores anteriores a essa data. Além da modulação, corre o prazo de cinco anos para pedir a restituição (art. 168 do CTN), que costuma ser o limite mais relevante para quem ainda não entrou com o pedido.",
+        ],
+      },
+      {
+        heading: "O que diz a Fazenda Nacional",
+        paragraphs: [
+          "A PGFN incluiu as duas matérias na sua lista de dispensa de contestar e recorrer. Para o ICMS-DIFAL, o Parecer SEI nº 71/2025/MF, anterior ao julgamento do Tema 1372, restringe a dispensa às operações interestaduais destinadas a consumidor final não contribuinte do ICMS. Quando o destinatário é contribuinte, o caso pede análise própria.",
+        ],
+      },
+      {
+        heading: "A partir de 2027: fim do PIS e da Cofins",
+        paragraphs: [
+          "A Reforma Tributária (EC 132/2023, que incluiu o art. 126 no ADCT) prevê a cobrança da CBS a partir de 2027 e a extinção do PIS e da Cofins. As teses continuam importantes para recuperar o que foi pago a mais nos períodos anteriores, dentro do prazo legal.",
         ],
       },
       {
@@ -721,6 +770,7 @@ export const articles: Article[] = [
         bullets: [
           "Os regimes de apuração do PIS e da Cofins nos últimos cinco anos.",
           "As notas fiscais com ICMS-ST ou DIFAL destacado ou embutido no preço.",
+          "No DIFAL, se o destinatário era consumidor final não contribuinte ou contribuinte do ICMS.",
           "Se já existe ação judicial ou pedido administrativo sobre o tema, para evitar duplicidade.",
         ],
       },
@@ -1212,6 +1262,22 @@ export const articles: Article[] = [
         url: "https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=767270315",
       },
       {
+        label: "STF · Rcl 95.060 AgR (folga aos domingos, 01/12/2026)",
+        url: "https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=803365876",
+      },
+      {
+        label: "STF · Rcl 96.209 AgR (jornada no telemarketing, 05/10/2026)",
+        url: "https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=801732281",
+      },
+      {
+        label: "STF · Rcl 85.349 AgR (jornada no telemarketing, 25/02/2026)",
+        url: "https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=795200859",
+      },
+      {
+        label: "TST · Tema 316 dos recursos repetitivos",
+        url: "https://www.tst.jus.br/documents/d/guest/irr316-pdf",
+      },
+      {
         label: "STF · ADPF 381",
         url: "https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=767270491",
       },
@@ -1228,14 +1294,29 @@ export const articles: Article[] = [
     title:
       "Negociado sobre o legislado: o que a convenção coletiva pode mudar, segundo o Tema 1.046 do STF",
     excerpt:
-      "O STF validou acordos e convenções que limitam direitos trabalhistas, desde que respeitados os direitos absolutamente indisponíveis. Entenda o alcance e os limites.",
+      "O STF validou acordos e convenções que limitam direitos trabalhistas, desde que respeitados os direitos absolutamente indisponíveis. Entenda o alcance, os limites e as decisões de 2026.",
     date: "2026-12-24",
-    readMinutes: 6,
+    revisions: [
+      {
+        date: "2026-12-26",
+        summary:
+          "Incluídos o trânsito em julgado do Tema 1.046, as decisões do STF de 2026 sobre jornada no telemarketing e folga aos domingos e o Tema 316 do TST.",
+        source: {
+          label: "STF · Rcl 95.060 AgR",
+          url: "https://portal.stf.jus.br/jurisprudencia/obterInteiroTeor.asp?idDocumento=803365876",
+        },
+      },
+    ],
+    readMinutes: 8,
     type: "Análise",
     references: [
       "CLT, arts. 611-A e 611-B (Lei 13.467/2017)",
       "STF, ARE 1.121.633 (Tema 1.046, 2022)",
       "STF, ADPF 381 (2022)",
+      "STF, Rcl 85.349 AgR (2ª Turma, j. 25/02/2026)",
+      "STF, Rcl 96.209 AgR (1ª Turma, j. 05/10/2026)",
+      "STF, Rcl 95.060 AgR (2ª Turma, j. 01/12/2026)",
+      "TST, Tema 316 dos recursos repetitivos (RR 0001026-90.2018.5.10.0004)",
       "STF, Súmula Vinculante 40",
     ],
     sections: [
@@ -1248,10 +1329,26 @@ export const articles: Article[] = [
       {
         heading: "A tese do STF",
         paragraphs: [
-          "Em 2 de junho de 2022, no ARE 1.121.633, o Plenário fixou por unanimidade a tese do Tema 1.046 da repercussão geral (no mérito, ficaram vencidos os Ministros Edson Fachin e Rosa Weber):",
+          "Em 2 de junho de 2022, no ARE 1.121.633, o Plenário fixou por unanimidade a tese do Tema 1.046 da repercussão geral (no mérito, ficaram vencidos os Ministros Edson Fachin e Rosa Weber). O processo transitou em julgado em 09/05/2023, e a tese é esta:",
         ],
         quote:
           "São constitucionais os acordos e as convenções coletivos que, ao considerarem a adequação setorial negociada, pactuam limitações ou afastamentos de direitos trabalhistas, independentemente da explicitação especificada de vantagens compensatórias, desde que respeitados os direitos absolutamente indisponíveis.",
+      },
+      {
+        heading: "Como o STF aplicou a tese em 2026",
+        paragraphs: [
+          "Jornada no telemarketing: na Rcl 85.349 AgR (Segunda Turma, 25/02/2026, unânime) e na Rcl 96.209 AgR (Primeira Turma, 05/10/2026, unânime), o STF entendeu que a jornada especial de seis horas não podia ser tratada como direito absolutamente indisponível para afastar a norma coletiva, porque a própria Constituição (art. 7º, XIII e XIV) admite negociar a jornada. A Segunda Turma registrou que “Nem toda norma relacionada à saúde, higiene e segurança do trabalho possui caráter absoluto de indisponibilidade”.",
+          "Folga aos domingos: na Rcl 95.060 AgR (Segunda Turma, 01/12/2026), o STF manteve a validade de cláusula de convenção coletiva que previa uma folga dominical por mês para trabalhadores de ambos os sexos, apesar da regra do art. 386 da CLT para as mulheres.",
+          "São decisões de Turma em casos concretos. Elas mostram a direção do Tribunal, mas não são uma lista fechada do que pode ser negociado.",
+        ],
+      },
+      {
+        heading: "O TST: Tema 316",
+        paragraphs: [
+          "Em acórdão publicado em 09/11/2026, o Pleno do TST aplicou o Tema 1.046 ao divisor usado no cálculo das horas extras, em precedente vinculante para a Justiça do Trabalho:",
+        ],
+        quote:
+          "É válida a negociação coletiva que fixa o divisor 220 para empregados com jornada de trabalho de 40 (quarenta) horas semanais, conforme o entendimento vinculante fixado no Tema nº 1.046 da Tabela de Repercussão Geral do Supremo Tribunal Federal.",
       },
       {
         heading: "Os limites",
