@@ -60,7 +60,7 @@ function Subarea() {
         title={topic.name}
         description={`Análises do escritório, novidades oficiais e legislação sobre ${topic.name.toLowerCase()}.`}
       />
-      <section className="mx-auto max-w-5xl px-5 py-12">
+      <section className="mx-auto max-w-6xl px-5 py-12">
         <LibraryBrowser articles={articles} area={area.slug} topic={topic.slug} withLaws={false} />
         <OfficialLinks area={area.slug} />
       </section>

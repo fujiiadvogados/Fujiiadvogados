@@ -63,7 +63,7 @@ export function RadarCard({ item }: { item: RadarItem }) {
       rel="noreferrer"
       className="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <span className="flex flex-wrap items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-gold-deep">
+      <span className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-gold-deep">
         {item.source}
         {item.kind === "Jurisprudência" && (
           <span className="rounded-full bg-gold/15 px-2 py-0.5 tracking-normal normal-case">
@@ -210,7 +210,7 @@ export function RadarPanel() {
       <div
         role="group"
         aria-label="Filtrar por área"
-        className="mt-6 flex gap-2 overflow-x-auto pb-2"
+        className="mt-6 scroll-hint flex gap-2 pb-2 md:flex-wrap"
       >
         {[{ slug: "", short: "Todas" }, ...blogAreas].map((a) => {
           const Icon = a.slug ? areaIcon(a.slug) : Radio;

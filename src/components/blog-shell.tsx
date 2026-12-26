@@ -11,10 +11,10 @@ import { areaIcon } from "@/lib/area-icons";
 export function BlogNav() {
   return (
     <nav aria-label="Navegação do blog" className="border-b border-border bg-background">
-      <div className="mx-auto flex max-w-6xl items-center gap-6 overflow-x-auto px-5 py-3 text-xs uppercase tracking-[0.18em]">
+      <div className="scroll-hint mx-auto flex max-w-[80rem] items-center gap-x-6 gap-y-1 px-5 py-1.5 text-xs uppercase tracking-[0.14em] md:flex-wrap md:justify-center xl:flex-nowrap xl:justify-between xl:gap-x-3 xl:tracking-[0.08em]">
         <Link
           to="/blog"
-          className="shrink-0 text-muted-foreground hover:text-gold-deep"
+          className="inline-flex min-h-9 shrink-0 items-center text-muted-foreground hover:text-gold-deep"
           activeProps={{ className: "text-gold-deep" }}
           activeOptions={{ exact: true }}
         >
@@ -22,7 +22,7 @@ export function BlogNav() {
         </Link>
         <Link
           to="/blog/biblioteca"
-          className="shrink-0 text-muted-foreground hover:text-gold-deep"
+          className="inline-flex min-h-9 shrink-0 items-center text-muted-foreground hover:text-gold-deep"
           activeProps={{ className: "text-gold-deep" }}
         >
           Biblioteca
@@ -35,7 +35,7 @@ export function BlogNav() {
               key={a.slug}
               to="/blog/area/$slug"
               params={{ slug: a.slug }}
-              className="inline-flex shrink-0 items-center gap-1.5 text-muted-foreground hover:text-gold-deep"
+              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 text-muted-foreground hover:text-gold-deep"
               activeProps={{ className: "text-gold-deep" }}
             >
               <Icon aria-hidden className="size-3.5" />
@@ -89,11 +89,11 @@ export function ArticleCard({ article, large }: { article: Article; large?: bool
       className="group flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-[0.7rem] font-medium uppercase tracking-[0.12em] text-gold-deep">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] text-gold-deep">
           <Icon aria-hidden className="size-3.5" />
           {area?.short ?? area?.name}
         </span>
-        <span className="rounded-full border border-border px-3 py-1 text-[0.7rem] text-muted-foreground">
+        <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
           {article.type}
         </span>
       </div>

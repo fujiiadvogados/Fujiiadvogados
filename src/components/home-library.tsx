@@ -37,8 +37,8 @@ export function HomeLibrary({ latest }: { latest: Article[] }) {
               id="busca-home"
               name="q"
               type="search"
-              placeholder="Ex.: plano de saude, ICMS, aposentadoria…"
-              className="w-full min-w-0 bg-transparent py-2 outline-none"
+              placeholder="Ex.: plano de saúde, ICMS, aposentadoria…"
+              className="w-full min-w-0 text-ellipsis bg-transparent py-2 outline-none"
             />
             <button
               type="submit"
@@ -49,7 +49,10 @@ export function HomeLibrary({ latest }: { latest: Article[] }) {
           </form>
         </div>
 
-        <nav aria-label="Áreas da biblioteca" className="mt-8 flex gap-2 overflow-x-auto pb-2">
+        <nav
+          aria-label="Áreas da biblioteca"
+          className="mt-8 scroll-hint flex gap-2 pb-2 md:flex-wrap"
+        >
           {areas.map((a) => {
             const Icon = areaIcon(a.slug);
             return (

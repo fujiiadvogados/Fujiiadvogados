@@ -449,10 +449,28 @@
   background: var(--gradient-gold);
 }
 
+/* Faixa que rola para o lado no celular: a borda direita esmaece para mostrar que há mais itens. */
+@utility scroll-hint {
+  @media (max-width: 47.99rem) {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+    /* Folga para o último item sair de baixo do esmaecido ao fim da rolagem */
+    &::after {
+      content: "";
+      flex: 0 0 1.5rem;
+    }
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
 @utility eyebrow {
   font-family: var(--font-body);
-  font-size: 0.7rem;
-  letter-spacing: 0.28em;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold-ink);
 }
