@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArticleCard, Page } from "@/components/blog-shell";
 import { LegalConsultation } from "@/components/legal-consultation";
 import { AreaLatest, RadarPanel, RadarStatus } from "@/components/official-radar";
-import { Search } from "lucide-react";
+import { ArrowRight, LibraryBig, Search } from "lucide-react";
 import { areaIcon } from "@/lib/area-icons";
 import { blogAreas, formatDate, getArea } from "@/lib/blog-meta";
 
@@ -22,6 +22,15 @@ export const Route = createFileRoute("/blog/")({
     })),
   component: Index,
 });
+
+/*
+ * O quadro da biblioteca fecha a grade de áreas: ocupa as colunas que sobram na última linha (2 no
+ * tablet, 4 no computador), para não ficar espaço vago se o número de áreas mudar.
+ */
+const LIBRARY_SPAN = [
+  ["sm:col-span-2", "sm:col-span-1"][blogAreas.length % 2],
+  ["lg:col-span-4", "lg:col-span-3", "lg:col-span-2", "lg:col-span-1"][blogAreas.length % 4],
+].join(" ");
 
 function Index() {
   const articles = Route.useLoaderData();
@@ -89,7 +98,7 @@ function Index() {
           {blogAreas.map((a) => {
             const Icon = areaIcon(a.slug);
             return (
-            <Link key={a.slug} to="/blog/area/$slug" params={{ slug: a.slug }} className="group bg-background p-6 hover:bg-secondary transition-colors">
+            <Link key={a.slug} to="/blog/area/$slug" params={{ slug: a.slug }} className="group row-span-4 grid grid-rows-subgrid gap-y-0 bg-background p-6 hover:bg-secondary transition-colors">
               <span className="grid size-11 place-items-center rounded-xl border border-gold/40 text-gold-deep"><Icon aria-hidden className="size-5" /></span>
               <h3 className="mt-2 text-2xl text-ink group-hover:text-gold-deep">{a.name}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{a.description}</p>
@@ -97,6 +106,15 @@ function Index() {
             </Link>
             );
           })}
+          <Link to="/blog/biblioteca" className={`group flex flex-col bg-primary p-6 text-primary-foreground transition-colors hover:bg-primary/90 sm:row-span-4 ${LIBRARY_SPAN}`}>
+            <span className="grid size-11 place-items-center rounded-xl border border-gold/50 text-gold"><LibraryBig aria-hidden className="size-5" /></span>
+            <h3 className="mt-2 text-2xl">Biblioteca completa</h3>
+            <p className="mt-2 text-sm text-primary-foreground/80">Todas as áreas e subáreas em um só lugar, com pesquisa por assunto.</p>
+            <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-gold-soft">
+              Abrir a biblioteca
+              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+            </span>
+          </Link>
         </div>
       </section>
     </Page>
