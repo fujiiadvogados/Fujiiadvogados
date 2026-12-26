@@ -3,6 +3,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
+import emblem from "@/assets/brand-symbol-gold.svg";
 import { AREAS } from "@/lib/areas";
 import { FIRM_NAME } from "@/lib/site";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
@@ -18,6 +19,8 @@ type Slide = {
   text: string;
   image: string;
   imageSrcSet: string;
+  /** Escudo do escritório em vetor, sobre a foto (nítido em qualquer tamanho de tela). */
+  emblem?: string;
   /** Rótulo e destino do botão principal. */
   primary: { label: string } & ({ to: "/"; hash: string } | { to: "/areas/$slug"; slug: string });
 };
@@ -30,6 +33,7 @@ const SLIDES: Slide[] = [
     text: "Atuação consultiva e contenciosa em nove áreas do Direito, com atendimento presencial em Cuiabá (MT) e remoto para todo o Brasil.",
     image: PHOTO.src,
     imageSrcSet: PHOTO.srcSet,
+    emblem,
     primary: { label: "Conheça nossas áreas de atuação", to: "/", hash: "areas" },
   },
   ...AREAS.map<Slide>((a) => ({
@@ -227,7 +231,23 @@ function HeroSlide({ slide, index, isActive, isFirst, showPhoto }: HeroSlideProp
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,oklch(0.2_0.05_255/0.7)_0%,oklch(0.2_0.05_255/0.9)_50%,oklch(0.2_0.05_255/0.96)_100%)] md:bg-[linear-gradient(90deg,oklch(0.2_0.05_255/0.95)_0%,oklch(0.2_0.05_255/0.86)_45%,oklch(0.2_0.05_255/0.35)_100%)]"
       />
 
-      <div className="mx-auto flex min-h-[34rem] w-full max-w-[80rem] flex-col justify-end px-[5vw] pt-24 pb-36 sm:min-h-[36rem] sm:px-8 sm:pb-24 md:justify-center md:pb-28 lg:min-h-[38rem] xl:px-12">
+      {slide.emblem && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 mx-auto hidden w-full max-w-[80rem] items-center justify-end px-8 pb-12 lg:flex xl:px-24"
+        >
+          <img
+            src={slide.emblem}
+            alt=""
+            width={257}
+            height={325}
+            decoding="async"
+            className="h-[24rem] w-auto xl:h-[27rem]"
+          />
+        </div>
+      )}
+
+      <div className="relative mx-auto flex min-h-[34rem] w-full max-w-[80rem] flex-col justify-end px-[5vw] pt-24 pb-36 sm:min-h-[36rem] sm:px-8 sm:pb-24 md:justify-center md:pb-28 lg:min-h-[38rem] xl:px-12">
         <div className="max-w-2xl">
           <p className="text-[0.7rem] tracking-[0.24em] text-gold uppercase sm:text-xs">
             {slide.eyebrow}
