@@ -173,20 +173,37 @@ export function buildMessage(data: ContactValues, cfg: ContactConfig, now = new 
     `Recebido em ${when} (horário de Cuiabá).`,
     'Use "Responder" para escrever diretamente ao e-mail informado pelo visitante.',
   ].join("\n");
+  return buildMime(
+    cfg,
+    {
+      subject: `Contato pelo site — ${area}`,
+      replyTo: { name: data.name, email: data.email },
+      text: body,
+    },
+    now,
+  );
+}
+
+/** Monta o e-mail em texto puro. Nome e e-mail do replyTo já devem vir sem quebras de linha. */
+export function buildMime(
+  cfg: ContactConfig,
+  mail: { subject: string; replyTo: { name: string; email: string }; text: string },
+  now = new Date(),
+): string {
   const domain = cfg.from.split("@")[1] ?? "localhost";
   const headers = [
     `Date: ${now.toUTCString().replace("GMT", "+0000")}`,
     `From: ${mimeHeader(cfg.fromName)} <${cfg.from}>`,
     `To: <${cfg.to}>`,
-    `Reply-To: ${mimeHeader(data.name)} <${data.email}>`,
-    `Subject: ${mimeHeader(`Contato pelo site — ${area}`)}`,
+    `Reply-To: ${mimeHeader(mail.replyTo.name)} <${mail.replyTo.email}>`,
+    `Subject: ${mimeHeader(mail.subject)}`,
     `Message-ID: <${randomBytes(16).toString("hex")}@${domain}>`,
     "MIME-Version: 1.0",
     "Content-Type: text/plain; charset=UTF-8",
     "Content-Transfer-Encoding: base64",
     "X-Mailer: fujii-site-contato",
   ];
-  const b64 = Buffer.from(body, "utf8")
+  const b64 = Buffer.from(mail.text, "utf8")
     .toString("base64")
     .replace(/.{1,76}/g, "$&\r\n")
     .trimEnd();

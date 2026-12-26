@@ -14,12 +14,15 @@ import { Route as EticaRouteImport } from './routes/etica'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiChatRouteImport } from './routes/api.chat'
+import { Route as ApiComentariosRouteImport } from './routes/api.comentarios'
+import { Route as ApiComentariosModerarRouteImport } from './routes/api.comentarios-moderar'
 import { Route as ApiContatoRouteImport } from './routes/api.contato'
 import { Route as AreasIndexRouteImport } from './routes/areas.index'
 import { Route as AreasSlugRouteImport } from './routes/areas.$slug'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogAuthenticatedRouteRouteImport } from './routes/blog/_authenticated/route'
 import { Route as BlogBibliotecaRouteImport } from './routes/blog/biblioteca'
+import { Route as BlogModerarRouteImport } from './routes/blog/moderar'
 import { Route as BlogResetPasswordRouteImport } from './routes/blog/reset-password'
 import { Route as BlogRssDotxmlRouteImport } from './routes/blog/rss[.]xml'
 import { Route as ApiPublicConsultaRouteImport } from './routes/api.public.consulta'
@@ -58,6 +61,16 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiComentariosRoute = ApiComentariosRouteImport.update({
+  id: '/api/comentarios',
+  path: '/api/comentarios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiComentariosModerarRoute = ApiComentariosModerarRouteImport.update({
+  id: '/api/comentarios-moderar',
+  path: '/api/comentarios-moderar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiContatoRoute = ApiContatoRouteImport.update({
   id: '/api/contato',
   path: '/api/contato',
@@ -86,6 +99,11 @@ const BlogAuthenticatedRouteRoute = BlogAuthenticatedRouteRouteImport.update({
 const BlogBibliotecaRoute = BlogBibliotecaRouteImport.update({
   id: '/blog/biblioteca',
   path: '/blog/biblioteca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogModerarRoute = BlogModerarRouteImport.update({
+  id: '/blog/moderar',
+  path: '/blog/moderar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogResetPasswordRoute = BlogResetPasswordRouteImport.update({
@@ -158,9 +176,12 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog': typeof BlogAuthenticatedRouteRouteWithChildren
   '/api/chat': typeof ApiChatRoute
+  '/api/comentarios': typeof ApiComentariosRoute
+  '/api/comentarios-moderar': typeof ApiComentariosModerarRoute
   '/api/contato': typeof ApiContatoRoute
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/biblioteca': typeof BlogBibliotecaRoute
+  '/blog/moderar': typeof BlogModerarRoute
   '/blog/reset-password': typeof BlogResetPasswordRoute
   '/blog/rss.xml': typeof BlogRssDotxmlRoute
   '/areas/': typeof AreasIndexRoute
@@ -183,9 +204,12 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog': typeof BlogIndexRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/comentarios': typeof ApiComentariosRoute
+  '/api/comentarios-moderar': typeof ApiComentariosModerarRoute
   '/api/contato': typeof ApiContatoRoute
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/biblioteca': typeof BlogBibliotecaRoute
+  '/blog/moderar': typeof BlogModerarRoute
   '/blog/reset-password': typeof BlogResetPasswordRoute
   '/blog/rss.xml': typeof BlogRssDotxmlRoute
   '/areas': typeof AreasIndexRoute
@@ -208,9 +232,12 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/_authenticated': typeof BlogAuthenticatedRouteRouteWithChildren
   '/api/chat': typeof ApiChatRoute
+  '/api/comentarios': typeof ApiComentariosRoute
+  '/api/comentarios-moderar': typeof ApiComentariosModerarRoute
   '/api/contato': typeof ApiContatoRoute
   '/areas/$slug': typeof AreasSlugRoute
   '/blog/biblioteca': typeof BlogBibliotecaRoute
+  '/blog/moderar': typeof BlogModerarRoute
   '/blog/reset-password': typeof BlogResetPasswordRoute
   '/blog/rss.xml': typeof BlogRssDotxmlRoute
   '/areas/': typeof AreasIndexRoute
@@ -235,9 +262,12 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/blog'
     | '/api/chat'
+    | '/api/comentarios'
+    | '/api/comentarios-moderar'
     | '/api/contato'
     | '/areas/$slug'
     | '/blog/biblioteca'
+    | '/blog/moderar'
     | '/blog/reset-password'
     | '/blog/rss.xml'
     | '/areas/'
@@ -260,9 +290,12 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/blog'
     | '/api/chat'
+    | '/api/comentarios'
+    | '/api/comentarios-moderar'
     | '/api/contato'
     | '/areas/$slug'
     | '/blog/biblioteca'
+    | '/blog/moderar'
     | '/blog/reset-password'
     | '/blog/rss.xml'
     | '/areas'
@@ -284,9 +317,12 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/blog/_authenticated'
     | '/api/chat'
+    | '/api/comentarios'
+    | '/api/comentarios-moderar'
     | '/api/contato'
     | '/areas/$slug'
     | '/blog/biblioteca'
+    | '/blog/moderar'
     | '/blog/reset-password'
     | '/blog/rss.xml'
     | '/areas/'
@@ -310,9 +346,12 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogAuthenticatedRouteRoute: typeof BlogAuthenticatedRouteRouteWithChildren
   ApiChatRoute: typeof ApiChatRoute
+  ApiComentariosRoute: typeof ApiComentariosRoute
+  ApiComentariosModerarRoute: typeof ApiComentariosModerarRoute
   ApiContatoRoute: typeof ApiContatoRoute
   AreasSlugRoute: typeof AreasSlugRoute
   BlogBibliotecaRoute: typeof BlogBibliotecaRoute
+  BlogModerarRoute: typeof BlogModerarRoute
   BlogResetPasswordRoute: typeof BlogResetPasswordRoute
   BlogRssDotxmlRoute: typeof BlogRssDotxmlRoute
   AreasIndexRoute: typeof AreasIndexRoute
@@ -364,6 +403,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/comentarios': {
+      id: '/api/comentarios'
+      path: '/api/comentarios'
+      fullPath: '/api/comentarios'
+      preLoaderRoute: typeof ApiComentariosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/comentarios-moderar': {
+      id: '/api/comentarios-moderar'
+      path: '/api/comentarios-moderar'
+      fullPath: '/api/comentarios-moderar'
+      preLoaderRoute: typeof ApiComentariosModerarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/contato': {
       id: '/api/contato'
       path: '/api/contato'
@@ -404,6 +457,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/biblioteca'
       fullPath: '/blog/biblioteca'
       preLoaderRoute: typeof BlogBibliotecaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/moderar': {
+      id: '/blog/moderar'
+      path: '/blog/moderar'
+      fullPath: '/blog/moderar'
+      preLoaderRoute: typeof BlogModerarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/reset-password': {
@@ -516,9 +576,12 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogAuthenticatedRouteRoute: BlogAuthenticatedRouteRouteWithChildren,
   ApiChatRoute: ApiChatRoute,
+  ApiComentariosRoute: ApiComentariosRoute,
+  ApiComentariosModerarRoute: ApiComentariosModerarRoute,
   ApiContatoRoute: ApiContatoRoute,
   AreasSlugRoute: AreasSlugRoute,
   BlogBibliotecaRoute: BlogBibliotecaRoute,
+  BlogModerarRoute: BlogModerarRoute,
   BlogResetPasswordRoute: BlogResetPasswordRoute,
   BlogRssDotxmlRoute: BlogRssDotxmlRoute,
   AreasIndexRoute: AreasIndexRoute,
