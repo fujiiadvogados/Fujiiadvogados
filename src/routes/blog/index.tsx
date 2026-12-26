@@ -110,7 +110,7 @@ function Index() {
             <span className="grid size-11 place-items-center rounded-xl border border-gold/50 text-gold"><LibraryBig aria-hidden className="size-5" /></span>
             <h3 className="mt-2 text-2xl">Biblioteca completa</h3>
             <p className="mt-2 text-sm text-primary-foreground/80">Todas as áreas e subáreas em um só lugar, com pesquisa por assunto.</p>
-            <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-gold-soft">
+            <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-[var(--hero-eyebrow)]">
               Abrir a biblioteca
               <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
             </span>
