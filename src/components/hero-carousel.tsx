@@ -11,10 +11,10 @@ import { responsiveImage } from "@/lib/images";
 
 const AUTOPLAY_MS = 7000;
 /*
- * A foto 3:2 cobre a altura do slide (até 38rem), então em telas estreitas ela é exibida bem mais
- * larga que a tela; "100vw" faria o celular baixar um arquivo pequeno e ampliá-lo.
+ * Largura em que a foto 3:2 é de fato exibida: no celular ela cobre só a faixa do alto; a partir de
+ * 768 px cobre a altura do slide (até 38rem) e pode ficar mais larga que a tela.
  */
-const PHOTO_SIZES = "max(100vw, 57rem)";
+const PHOTO_SIZES = "(min-width: 768px) max(100vw, 57rem), max(100vw, 27rem)";
 const PHOTO = responsiveImage("hero-institucional");
 
 type Slide = {
@@ -129,7 +129,7 @@ export function HeroCarousel() {
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setInteracting(false);
       }}
-      className="relative isolate overflow-hidden bg-primary text-primary-foreground"
+      className="relative isolate overflow-hidden bg-[var(--hero-base)] text-primary-foreground"
     >
       <div ref={emblaRef} className="overflow-hidden">
         <div className="flex touch-pan-y" aria-live={autoplayActive ? "off" : "polite"}>
@@ -152,7 +152,14 @@ export function HeroCarousel() {
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </ControlButton>
 
-          <div role="group" aria-label="Escolher slide" className="flex items-center">
+          {/* No celular os dez marcadores não cabem com área de toque confortável: mostra a contagem */}
+          <span
+            aria-hidden="true"
+            className="min-w-16 text-center text-sm tracking-[0.12em] tabular-nums text-primary-foreground/85 sm:hidden"
+          >
+            {selected + 1} / {SLIDES.length}
+          </span>
+          <div role="group" aria-label="Escolher slide" className="hidden items-center sm:flex">
             {SLIDES.map((slide, i) => (
               <button
                 key={slide.key}
@@ -161,7 +168,7 @@ export function HeroCarousel() {
                 disabled={!ready}
                 aria-label={`Slide ${i + 1} de ${SLIDES.length}: ${slide.title}`}
                 aria-current={i === selected ? "true" : undefined}
-                className="group inline-flex h-11 w-6 items-center justify-center disabled:cursor-default disabled:opacity-40 sm:w-7"
+                className="group inline-flex h-11 w-7 items-center justify-center disabled:cursor-default disabled:opacity-40"
               >
                 <span
                   aria-hidden="true"
@@ -216,30 +223,35 @@ function HeroSlide({ slide, index, isActive, isFirst, showPhoto }: HeroSlideProp
       inert={!isActive}
       className="relative min-w-0 shrink-0 grow-0 basis-full"
     >
-      {showPhoto && (
-        <img
-          src={slide.image}
-          srcSet={slide.imageSrcSet}
-          sizes={PHOTO_SIZES}
-          alt=""
-          width={1200}
-          height={800}
-          loading="eager"
-          fetchPriority={isFirst ? "high" : "low"}
-          decoding="async"
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
-        />
-      )}
-      {/* Véu azul-marinho: denso atrás do texto (contraste) e quase transparente sobre o resto da foto */}
+      {/*
+       * Celular: foto livre no alto e texto embaixo. A partir de 768 px: foto no slide inteiro,
+       * com o texto à esquerda sobre o véu e o lado direito livre.
+       */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,oklch(0.2_0.05_255/0.25)_0%,oklch(0.2_0.05_255/0.86)_5.5rem,oklch(0.2_0.05_255/0.88)_100%)] md:bg-[linear-gradient(180deg,oklch(0.2_0.05_255/0.35)_0%,oklch(0.2_0.05_255/0.84)_9rem,oklch(0.2_0.05_255/0.86)_100%)] lg:bg-[linear-gradient(90deg,oklch(0.2_0.05_255/0.92)_0%,oklch(0.2_0.05_255/0.84)_62%,oklch(0.2_0.05_255/0.1)_92%)] xl:bg-[linear-gradient(90deg,oklch(0.2_0.05_255/0.92)_0%,oklch(0.2_0.05_255/0.84)_44%,oklch(0.2_0.05_255/0.1)_76%,oklch(0.2_0.05_255/0.05)_100%)]"
-      />
+        className="absolute inset-x-0 top-0 -z-10 h-50 compact:h-42 sm:h-72 md:h-full short:h-full"
+      >
+        {showPhoto && (
+          <img
+            src={slide.image}
+            srcSet={slide.imageSrcSet}
+            sizes={PHOTO_SIZES}
+            alt=""
+            width={1200}
+            height={800}
+            loading="eager"
+            fetchPriority={isFirst ? "high" : "low"}
+            decoding="async"
+            className="h-full w-full object-cover object-center"
+          />
+        )}
+        <div className="hero-veil absolute inset-0" />
+      </div>
 
       {slide.emblem && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 mx-auto hidden w-full max-w-[80rem] items-center justify-end px-8 pb-12 lg:flex xl:px-24"
+          className="pointer-events-none absolute inset-x-0 top-0 mx-auto flex h-44 w-full compact:h-36 max-w-[80rem] items-center justify-center px-[5vw] sm:h-64 sm:px-8 md:h-full md:justify-end md:pb-12 xl:px-24 short:h-full short:items-start short:justify-end short:pt-6"
         >
           <img
             src={slide.emblem}
@@ -247,24 +259,24 @@ function HeroSlide({ slide, index, isActive, isFirst, showPhoto }: HeroSlideProp
             width={257}
             height={325}
             decoding="async"
-            className="h-[24rem] w-auto xl:h-[27rem]"
+            className="h-34 w-auto compact:h-28 sm:h-52 md:h-[19rem] lg:h-[24rem] xl:h-[27rem] wide:h-[32rem] short:h-44"
           />
         </div>
       )}
 
-      <div className="relative mx-auto flex min-h-[34rem] w-full max-w-[80rem] flex-col justify-end px-[5vw] pt-24 pb-36 sm:min-h-[36rem] sm:px-8 sm:pb-24 md:justify-center md:pb-28 lg:min-h-[38rem] xl:px-12">
-        <div className="max-w-2xl">
+      <div className="relative mx-auto flex w-full max-w-[80rem] flex-col justify-start px-[5vw] pt-46 pb-24 compact:pt-38 sm:px-8 sm:pt-68 md:min-h-[36rem] md:justify-center md:pt-20 md:pb-28 lg:min-h-[38rem] xl:px-12 wide:min-h-[min(50rem,75svh)] short:min-h-0 short:justify-center short:pt-6 short:pb-18">
+        <div className="md:max-w-[26rem] lg:max-w-xl xl:max-w-2xl short:max-w-[31rem]">
           <p className="text-[0.7rem] tracking-[0.24em] text-gold uppercase sm:text-xs">
             {slide.eyebrow}
           </p>
           <div aria-hidden="true" className="mt-4 h-px w-12 bg-gold/80" />
-          <Heading className="mt-5 text-4xl leading-[1.05] text-balance text-primary-foreground sm:text-5xl lg:text-6xl">
+          <Heading className="mt-5 text-4xl leading-[1.05] text-balance text-primary-foreground sm:text-5xl lg:text-6xl short:mt-3 short:text-3xl">
             {slide.title}
           </Heading>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-primary-foreground/85 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-primary-foreground/85 sm:text-lg short:mt-3 short:text-base">
             {slide.text}
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap short:mt-4">
             {slide.primary.to === "/" ? (
               <Link to="/" hash={slide.primary.hash} className={primaryCta}>
                 {slide.primary.label}

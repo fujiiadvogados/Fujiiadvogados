@@ -99,7 +99,7 @@ function QuemSomos() {
                 Usamos ferramentas modernas de gestão e monitoramento processual para reduzir o
                 tempo de resposta e evitar perda de prazos.
               </p>
-              <dl className="mt-8 grid gap-4 sm:grid-cols-3">
+              <dl className="mt-8 grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))]">
                 {NUMEROS.map((n) => (
                   <div key={n.label} className="rounded-lg border border-border bg-card p-4">
                     <dt className="text-xs tracking-[0.14em] text-muted-foreground uppercase">

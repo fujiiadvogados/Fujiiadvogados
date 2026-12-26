@@ -128,6 +128,8 @@
   --popover: oklch(0.995 0.004 88);
   --popover-foreground: oklch(0.25 0.012 70);
   --primary: oklch(0.26 0.065 255);
+  /* Fundo do carrossel no celular, onde a foto termina. */
+  --hero-base: oklch(0.2 0.05 255);
   --primary-foreground: oklch(0.985 0.008 87);
   --secondary: oklch(0.955 0.014 88);
   --secondary-foreground: oklch(0.3 0.065 255);
@@ -245,6 +247,41 @@
 /* Dourado sóbrio e sólido: legível sobre off-white (contraste AA), sem gradiente chamativo */
 @utility text-gilded {
   color: var(--gold-ink);
+}
+
+/* Celular pequeno, celular deitado (tela larga e baixa) e monitor grande. */
+@custom-variant compact (@media (max-width: 39.99rem) and (max-height: 42rem));
+@custom-variant short (@media (min-width: 40rem) and (max-height: 30rem));
+@custom-variant wide (@media (min-width: 100rem) and (min-height: 50rem));
+
+/*
+ * Véu do carrossel: garante o contraste do texto sem esconder a foto. No celular só emenda a foto
+ * com o fundo; em telas largas é denso atrás do texto e quase transparente à direita.
+ */
+@utility hero-veil {
+  background-image: linear-gradient(
+    180deg,
+    oklch(0.2 0.05 255 / 0.1) 0%,
+    oklch(0.2 0.05 255 / 0.1) 55%,
+    var(--hero-base) 100%
+  );
+  @media (min-width: 48rem), (min-width: 40rem) and (max-height: 30rem) {
+    background-image: linear-gradient(
+      90deg,
+      oklch(0.2 0.05 255 / 0.92) 0%,
+      oklch(0.2 0.05 255 / 0.84) 58%,
+      oklch(0.2 0.05 255 / 0.1) 90%
+    );
+  }
+  @media (min-width: 80rem) {
+    background-image: linear-gradient(
+      90deg,
+      oklch(0.2 0.05 255 / 0.92) 0%,
+      oklch(0.2 0.05 255 / 0.84) 44%,
+      oklch(0.2 0.05 255 / 0.1) 76%,
+      oklch(0.2 0.05 255 / 0.05) 100%
+    );
+  }
 }
 
 @utility rule-gold {
