@@ -253,6 +253,7 @@
 @custom-variant compact (@media (max-width: 39.99rem) and (max-height: 42rem));
 @custom-variant short (@media (min-width: 40rem) and (max-height: 30rem));
 @custom-variant wide (@media (min-width: 100rem) and (min-height: 50rem));
+@custom-variant low (@media (min-width: 48rem) and (min-height: 30.01rem) and (max-height: 48rem));
 
 /*
  * Véu do carrossel: garante o contraste do texto sem esconder a foto. No celular só emenda a foto

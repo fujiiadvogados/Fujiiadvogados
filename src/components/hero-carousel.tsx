@@ -115,7 +115,8 @@ export function HeroCarousel() {
 
       {/*
        * Celular: controles no alto, sobre a foto, longe dos botões WhatsApp e Chat, que ficam fixos
-       * no canto de baixo da tela. A partir de 768 px: embaixo, à esquerda.
+       * no canto de baixo da tela. A partir de 768 px: embaixo, à esquerda. A altura do slide acompanha
+       * a da janela (min-h com svh e variante low), para os controles aparecerem sem rolar a página.
        */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 md:top-auto md:bottom-0 short:top-0 short:bottom-auto">
         <div className="mx-auto flex w-full max-w-[80rem] justify-end p-3 md:justify-start md:px-8 md:pt-0 md:pb-6 xl:px-12 short:justify-end short:p-3">
@@ -124,10 +125,10 @@ export function HeroCarousel() {
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </ControlButton>
 
-            {/* No celular os marcadores não cabem com área de toque confortável: mostra a contagem */}
+            {/* No celular os marcadores não cabem com área de toque confortável: fica só a contagem */}
             <span
               aria-hidden="true"
-              className="min-w-16 text-center text-sm tracking-[0.12em] tabular-nums text-primary-foreground/85 md:hidden short:inline"
+              className="min-w-16 text-center text-sm tracking-[0.12em] tabular-nums text-primary-foreground/85"
             >
               {selected + 1} / {AREAS.length}
             </span>
@@ -226,7 +227,7 @@ function HeroSlide({ slide, index, isActive, isFirst, animate, showPhoto }: Hero
         <div className="hero-veil absolute inset-0" />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-[80rem] flex-col justify-start px-[5vw] pt-44 pb-8 compact:pt-28 sm:px-8 sm:pt-68 md:min-h-[36rem] md:justify-center md:pt-20 md:pb-28 lg:min-h-[38rem] xl:px-12 wide:min-h-[min(50rem,75svh)] short:min-h-0 short:justify-center short:py-6">
+      <div className="relative mx-auto flex w-full max-w-[80rem] flex-col justify-start px-[5vw] pt-44 pb-8 compact:pt-28 sm:px-8 sm:pt-68 md:min-h-[min(36rem,calc(100svh-7.5rem))] md:justify-center md:pt-20 md:pb-28 lg:min-h-[min(38rem,calc(100svh-7.5rem))] low:pt-8 low:pb-22 xl:px-12 wide:min-h-[min(50rem,75svh)] short:min-h-0 short:justify-center short:py-6">
         <div
           className={`md:max-w-[26rem] lg:max-w-xl xl:max-w-2xl short:max-w-[31rem] ${animate ? "hero-enter" : ""}`}
         >
@@ -236,13 +237,13 @@ function HeroSlide({ slide, index, isActive, isFirst, animate, showPhoto }: Hero
             </span>
             Área de atuação
           </p>
-          <h2 className="mt-4 text-4xl md:mt-5 leading-[1.05] text-balance text-primary-foreground sm:text-5xl lg:text-6xl short:mt-3 short:text-3xl">
+          <h2 className="mt-4 text-4xl md:mt-5 leading-[1.05] text-balance text-primary-foreground sm:text-5xl lg:text-6xl low:mt-4 low:text-[min(8.5svh,5.5vw,3.75rem)] short:mt-3 short:text-3xl">
             {slide.title}
           </h2>
-          <p className="mt-4 max-w-xl text-base md:mt-5 leading-relaxed text-pretty text-primary-foreground/85 sm:text-lg short:mt-3 short:text-base">
+          <p className="mt-4 max-w-xl text-base md:mt-5 leading-relaxed text-pretty text-primary-foreground/85 sm:text-lg low:mt-4 short:mt-3 short:text-base">
             {slide.promise}
           </p>
-          <div className="mt-6 flex flex-col gap-3 md:mt-8 sm:flex-row sm:flex-wrap short:mt-4">
+          <div className="mt-6 flex flex-col gap-3 md:mt-8 sm:flex-row sm:flex-wrap low:mt-6 short:mt-4">
             <Link to="/areas/$slug" params={{ slug: slide.slug }} className={primaryCta}>
               Conheça esta área
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
