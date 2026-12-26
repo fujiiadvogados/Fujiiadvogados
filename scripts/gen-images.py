@@ -47,7 +47,7 @@ def main() -> None:
 
     for name in PHOTOS:
         photo = ImageOps.exif_transpose(Image.open(ASSETS / f"{name}.jpg")).convert("RGB")
-        save_widths(photo, name, [480, 800, 1200], quality=72)
+        save_widths(photo, name, [480, 800, 1200, 1920], quality=80)
         if name.startswith("area-"):
             og = ImageOps.fit(photo, OG_SIZE, Image.Resampling.LANCZOS)
             og.save(OG / f"{name}.jpg", quality=80, progressive=True)

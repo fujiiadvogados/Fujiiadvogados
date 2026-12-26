@@ -38,8 +38,8 @@ describe("pageHead", () => {
 });
 
 describe("Fotos das áreas", () => {
-  it("têm três tamanhos para o navegador escolher", () => {
-    for (const area of AREAS) expect(area.imageSrcSet.split(", ")).toHaveLength(3);
+  it("têm quatro tamanhos para o navegador escolher", () => {
+    for (const area of AREAS) expect(area.imageSrcSet.split(", ")).toHaveLength(4);
   });
 });
 
