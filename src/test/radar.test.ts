@@ -8,7 +8,7 @@ import {
   silentSources,
   type RadarItem,
 } from "@/lib/radar";
-import { parseFeed, readRadar } from "@/lib/radar.server";
+import { normalizeDate, parseFeed, readRadar } from "@/lib/radar.server";
 import { isOfficialHost } from "@/lib/radar-sources";
 import { searchWords } from "@/lib/text";
 
@@ -53,6 +53,23 @@ describe("Radar oficial", () => {
   it("parses Atom feeds", () => {
     const xml = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Tese sobre execução fiscal</title><link rel="alternate" href="https://noticias.stf.jus.br/a"/><updated>2026-12-10T00:00:00Z</updated></entry></feed>`;
     expect(parseFeed(xml, "STF")[0]?.areas).toContain("execucoes-fiscais");
+  });
+  it("lê as datas em português das notícias do STJ", () => {
+    expect(normalizeDate("Sex, dez 25 2026 06:50:00")).toBe("2026-12-25T06:50:00-03:00");
+    expect(normalizeDate("Fri, 11 Dec 2026 10:00:00 GMT")).toBe("Fri, 11 Dec 2026 10:00:00 GMT");
+    expect(normalizeDate("sem data")).toBe("sem data");
+  });
+  it("mostra a ementa das normas do Banco Central e corrige o link", () => {
+    const xml = `<feed xmlns="http://www.w3.org/2005/Atom"><entry><title type="text">BC - Resolução CMN N° 5.361 de 23/12/2026</title><updated>2026-12-24T13:15:50-03:00</updated><link rel="alternate" href="https://www.bcb.gov.br//estabilidadefinanceira/exibenormativo?tipo=X&amp;numero=5361"/><content type="html"> Altera a Resolução CMN nº 4.842. </content></entry></feed>`;
+    const [item] = parseFeed(xml, "Banco Central", "Notícia", {
+      areas: ["bancario"],
+      titleWithSummary: true,
+    });
+    expect(item?.title).toContain("5.361 de 23/12/2026: Altera a Resolução CMN nº 4.842.");
+    expect(item?.url).toBe(
+      "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=X&numero=5361",
+    );
+    expect(item?.areas).toContain("bancario");
   });
   it("filters and searches by area", () => {
     const items: RadarItem[] = [
@@ -122,7 +139,7 @@ describe("Radar a cada 30 minutos", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubGlobal("fetch", async (url: string) => {
       calls.push(url);
-      if (url.includes("camara.leg.br")) throw new Error("timeout");
+      if (url.includes("camara.leg.br")) throw new DOMException("timeout", "TimeoutError");
       return new Response(
         `<rss><channel><item><title>Título</title><link>https://www.stj.jus.br/${calls.length}</link></item></channel></rss>`,
       );

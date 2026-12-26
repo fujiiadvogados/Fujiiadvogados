@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { silentSources } from "@/lib/radar";
 import { readRadar } from "@/lib/radar.server";
 
 /**
@@ -12,10 +13,12 @@ export const Route = createFileRoute("/api/public/radar")({
     handlers: {
       GET: async () => {
         const radar = await readRadar();
+        // Alguma instituição fora do ar: tenta de novo em 5 min, sem esperar a próxima meia hora.
+        const maxAge = silentSources(radar.sources).length ? 300 : 1500;
         return Response.json(radar, {
           headers: {
             "Cache-Control": radar.items.length
-              ? "public, max-age=0, s-maxage=1500, stale-while-revalidate=86400"
+              ? `public, max-age=0, s-maxage=${maxAge}, stale-while-revalidate=86400`
               : "public, max-age=0, s-maxage=60",
           },
         });

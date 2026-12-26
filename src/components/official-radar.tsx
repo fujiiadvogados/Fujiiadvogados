@@ -224,8 +224,8 @@ export function RadarPanel() {
         Radar jurídico
       </h2>
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
-        STJ, Câmara dos Deputados, Senado e Agência Brasil. Atualizado automaticamente a cada 30
-        minutos nas nove áreas; cada item abre a publicação original.
+        STJ, Banco Central, Câmara dos Deputados, Senado e Agência Brasil. Atualizado
+        automaticamente a cada 30 minutos nas nove áreas; cada item abre a publicação original.
         <RadarChecked data={data} />
       </p>
       <div

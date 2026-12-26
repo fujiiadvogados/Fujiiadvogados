@@ -50,6 +50,7 @@ export function radarRefetchDelay(
 
 const SOURCE_NAMES: [string, string][] = [
   ["stj.jus.br", "STJ"],
+  ["bcb.gov.br", "Banco Central"],
   ["camara.leg.br", "Câmara dos Deputados"],
   ["senado.leg.br", "Senado"],
   ["ebc.com.br", "Agência Brasil"],

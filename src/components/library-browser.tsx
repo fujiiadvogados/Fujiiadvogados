@@ -292,7 +292,7 @@ export function LibraryBrowser({
           {radarIsStj
             ? "Sem notícia recente desta área. Veja os últimos informativos de jurisprudência do STJ, atualizados automaticamente."
             : radarIsLatest
-              ? `Mais recentes${areaName ? ` de ${areaName}` : ""}, atualizadas automaticamente a cada 30 minutos (STJ, Câmara, Senado e Agência Brasil).`
+              ? `Mais recentes${areaName ? ` de ${areaName}` : ""}, atualizadas automaticamente a cada 30 minutos (STJ, Banco Central, Câmara, Senado e Agência Brasil).`
               : "Publicações oficiais que contêm as palavras pesquisadas."}
           {radarIsLatest &&
             !radarIsStj &&
