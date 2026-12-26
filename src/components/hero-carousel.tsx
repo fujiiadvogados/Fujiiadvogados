@@ -231,7 +231,7 @@ function HeroSlide({ slide, index, isActive, isFirst, animate, showPhoto }: Hero
         <div
           className={`md:max-w-[26rem] lg:max-w-xl xl:max-w-2xl short:max-w-[31rem] ${animate ? "hero-enter" : ""}`}
         >
-          <p className="inline-flex items-center gap-2.5 text-sm font-medium text-gold-soft">
+          <p className="inline-flex items-center gap-2.5 text-sm font-medium text-[var(--hero-eyebrow)]">
             <span className="grid size-10 place-items-center rounded-full bg-gold/20 text-gold ring-1 ring-gold/40 short:size-8">
               <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
             </span>
