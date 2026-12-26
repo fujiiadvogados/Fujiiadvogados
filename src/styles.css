@@ -130,6 +130,9 @@
   --primary: oklch(0.26 0.065 255);
   /* Fundo do carrossel no celular, onde a foto termina. */
   --hero-base: oklch(0.2 0.05 255);
+  /* Botão principal do carrossel: champanhe suave, igual em todas as telas e nos dois temas. */
+  --hero-cta: oklch(0.85 0.06 86);
+  --hero-cta-hover: oklch(0.91 0.045 87);
   --primary-foreground: oklch(0.985 0.008 87);
   --secondary: oklch(0.955 0.014 88);
   --secondary-foreground: oklch(0.3 0.065 255);
