@@ -10,6 +10,11 @@ import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { responsiveImage } from "@/lib/images";
 
 const AUTOPLAY_MS = 7000;
+/*
+ * A foto 3:2 cobre a altura do slide (até 38rem), então em telas estreitas ela é exibida bem mais
+ * larga que a tela; "100vw" faria o celular baixar um arquivo pequeno e ampliá-lo.
+ */
+const PHOTO_SIZES = "max(100vw, 57rem)";
 const PHOTO = responsiveImage("hero-institucional");
 
 type Slide = {
@@ -215,7 +220,7 @@ function HeroSlide({ slide, index, isActive, isFirst, showPhoto }: HeroSlideProp
         <img
           src={slide.image}
           srcSet={slide.imageSrcSet}
-          sizes="100vw"
+          sizes={PHOTO_SIZES}
           alt=""
           width={1200}
           height={800}
@@ -225,10 +230,10 @@ function HeroSlide({ slide, index, isActive, isFirst, showPhoto }: HeroSlideProp
           className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
         />
       )}
-      {/* Véu azul-marinho: garante contraste do texto sobre qualquer imagem */}
+      {/* Véu azul-marinho: denso atrás do texto (contraste) e quase transparente sobre o resto da foto */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,oklch(0.2_0.05_255/0.7)_0%,oklch(0.2_0.05_255/0.9)_50%,oklch(0.2_0.05_255/0.96)_100%)] md:bg-[linear-gradient(90deg,oklch(0.2_0.05_255/0.95)_0%,oklch(0.2_0.05_255/0.86)_45%,oklch(0.2_0.05_255/0.35)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,oklch(0.2_0.05_255/0.25)_0%,oklch(0.2_0.05_255/0.86)_5.5rem,oklch(0.2_0.05_255/0.88)_100%)] md:bg-[linear-gradient(180deg,oklch(0.2_0.05_255/0.35)_0%,oklch(0.2_0.05_255/0.84)_9rem,oklch(0.2_0.05_255/0.86)_100%)] lg:bg-[linear-gradient(90deg,oklch(0.2_0.05_255/0.92)_0%,oklch(0.2_0.05_255/0.84)_62%,oklch(0.2_0.05_255/0.1)_92%)] xl:bg-[linear-gradient(90deg,oklch(0.2_0.05_255/0.92)_0%,oklch(0.2_0.05_255/0.84)_44%,oklch(0.2_0.05_255/0.1)_76%,oklch(0.2_0.05_255/0.05)_100%)]"
       />
 
       {slide.emblem && (
