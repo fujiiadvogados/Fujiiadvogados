@@ -116,7 +116,7 @@ const ATTEND = `Fale agora com a nossa equipe pelo WhatsApp ${PHONE_LABEL}. Aten
 
 /** Botões flutuantes (WhatsApp e Chat): pílula com ícone e rótulo, mesmo tamanho nos dois. */
 const pillClass =
-  "inline-flex h-14 min-w-[8.5rem] items-center justify-center gap-2 rounded-full px-5 text-base font-medium tracking-wide shadow-[var(--shadow-lift)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold max-sm:h-12 max-sm:min-w-[7.25rem] max-sm:px-4 max-sm:text-sm";
+  "inline-flex h-14 min-w-[8.5rem] items-center justify-center gap-2 rounded-full px-5 text-base font-medium tracking-wide shadow-[var(--shadow-lift)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold max-sm:h-11 max-sm:min-w-0 max-sm:gap-1.5 max-sm:px-3.5 max-sm:text-[0.8125rem] max-sm:tracking-normal short:h-11 short:min-w-0 short:gap-1.5 short:px-3.5 short:text-[0.8125rem]";
 
 const chipClass =
   "inline-flex min-h-10 items-center rounded-full border border-primary/20 bg-card px-3.5 py-1.5 text-left text-sm text-primary transition-colors duration-200 hover:border-gold hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
@@ -634,7 +634,7 @@ export function ChatAssistant() {
     <>
       <aside
         aria-label="Atendimento rápido"
-        className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex items-center gap-3"
+        className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex items-center gap-3 max-sm:right-[max(0.75rem,env(safe-area-inset-right))] max-sm:bottom-[max(0.75rem,env(safe-area-inset-bottom))] max-sm:gap-2 short:right-[max(0.75rem,env(safe-area-inset-right))] short:bottom-[max(0.75rem,env(safe-area-inset-bottom))] short:gap-2"
       >
         <a
           href={WHATSAPP_LINK}
@@ -643,7 +643,7 @@ export function ChatAssistant() {
           title={`WhatsApp ${PHONE_LABEL}`}
           className={`wa-react ${pillClass} bg-whatsapp-strong text-white hover:bg-whatsapp-strong/90`}
         >
-          <WhatsappIcon className="h-6 w-6 shrink-0 max-sm:h-5 max-sm:w-5" />
+          <WhatsappIcon className="h-6 w-6 shrink-0 max-sm:h-4.5 max-sm:w-4.5 short:h-4.5 short:w-4.5" />
           <span aria-hidden="true">WhatsApp</span>
         </a>
         <button
@@ -662,9 +662,15 @@ export function ChatAssistant() {
           className={`relative ${pillClass} bg-primary text-primary-foreground ring-2 ring-gold/70 hover:bg-primary/90`}
         >
           {open ? (
-            <X className="h-6 w-6 shrink-0 max-sm:h-5 max-sm:w-5" aria-hidden />
+            <X
+              className="h-6 w-6 shrink-0 max-sm:h-4.5 max-sm:w-4.5 short:h-4.5 short:w-4.5"
+              aria-hidden
+            />
           ) : (
-            <MessageCircle className="h-6 w-6 shrink-0 max-sm:h-5 max-sm:w-5" aria-hidden />
+            <MessageCircle
+              className="h-6 w-6 shrink-0 max-sm:h-4.5 max-sm:w-4.5 short:h-4.5 short:w-4.5"
+              aria-hidden
+            />
           )}
           <span aria-hidden="true">{open ? "Fechar" : "Chat"}</span>
           {unread && !open && (
