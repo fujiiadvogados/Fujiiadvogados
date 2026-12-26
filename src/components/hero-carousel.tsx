@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 import emblem from "@/assets/brand-symbol-gold.svg";
+import wordmark from "@/assets/brand-wordmark-gold.svg";
 import { AREAS } from "@/lib/areas";
 import { FIRM_NAME } from "@/lib/site";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
@@ -26,6 +27,8 @@ type Slide = {
   imageSrcSet: string;
   /** Escudo do escritório em vetor, sobre a foto (nítido em qualquer tamanho de tela). */
   emblem?: string;
+  /** Escrita do logo em vetor (linhas e "&" no meio), no lugar do texto `eyebrow`. */
+  wordmark?: string;
   /** Rótulo e destino do botão principal. */
   primary: { label: string } & ({ to: "/"; hash: string } | { to: "/areas/$slug"; slug: string });
 };
@@ -39,6 +42,7 @@ const SLIDES: Slide[] = [
     image: PHOTO.src,
     imageSrcSet: PHOTO.srcSet,
     emblem,
+    wordmark,
     primary: { label: "Conheça nossas áreas de atuação", to: "/", hash: "areas" },
   },
   ...AREAS.map<Slide>((a) => ({
@@ -266,10 +270,23 @@ function HeroSlide({ slide, index, isActive, isFirst, showPhoto }: HeroSlideProp
 
       <div className="relative mx-auto flex w-full max-w-[80rem] flex-col justify-start px-[5vw] pt-46 pb-24 compact:pt-38 sm:px-8 sm:pt-68 md:min-h-[36rem] md:justify-center md:pt-20 md:pb-28 lg:min-h-[38rem] xl:px-12 wide:min-h-[min(50rem,75svh)] short:min-h-0 short:justify-center short:pt-6 short:pb-18">
         <div className="md:max-w-[26rem] lg:max-w-xl xl:max-w-2xl short:max-w-[31rem]">
-          <p className="text-[0.7rem] tracking-[0.24em] text-gold uppercase sm:text-xs">
-            {slide.eyebrow}
-          </p>
-          <div aria-hidden="true" className="mt-4 h-px w-12 bg-gold/80" />
+          {slide.wordmark ? (
+            <img
+              src={slide.wordmark}
+              alt={slide.eyebrow}
+              width={1028}
+              height={229}
+              decoding="async"
+              className="mx-auto mb-7 h-auto w-full max-w-[19rem] sm:max-w-[22rem] md:mx-0 lg:max-w-[25rem] short:mx-0 short:mb-4 short:max-w-[15rem]"
+            />
+          ) : (
+            <>
+              <p className="text-[0.7rem] tracking-[0.24em] text-gold uppercase sm:text-xs">
+                {slide.eyebrow}
+              </p>
+              <div aria-hidden="true" className="mt-4 h-px w-12 bg-gold/80" />
+            </>
+          )}
           <Heading className="mt-5 text-4xl leading-[1.05] text-balance text-primary-foreground sm:text-5xl lg:text-6xl short:mt-3 short:text-3xl">
             {slide.title}
           </Heading>
