@@ -15,7 +15,13 @@ const TIMEOUT_MS = 10000;
 const PER_HOST = 3;
 /** Prazo total da leitura, para a página nunca esperar demais pelas fontes lentas. */
 const DEADLINE_MS = 20000;
-const CACHE_MS = 30 * 60 * 1000;
+/**
+ * Só evita leituras repetidas em sequência na mesma instância. Quem dá o ritmo de 30 min é a CDN
+ * (ver api.public.radar.ts); os dois prazos somados não passam de 30 min.
+ */
+const CACHE_MS = 4 * 60 * 1000;
+/** Pedidos sem resposta de um mesmo domínio antes de desistir dele nesta leitura. */
+const MAX_TIMEOUTS_PER_HOST = 3;
 
 type Entry = Record<string, unknown>;
 
@@ -83,6 +89,7 @@ async function readSource(
   src: RadarSource,
   deadline?: AbortSignal,
 ): Promise<{ items: RadarItem[]; status: RadarSourceStatus }> {
+  const started = Date.now();
   try {
     const res = await fetch(src.url, {
       signal: deadline
@@ -98,14 +105,21 @@ async function readSource(
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const items = parseFeed(await res.text(), src.name, src.kind);
     lastGood.set(src.url, items);
-    return { items, status: { source: src.url, ok: true, count: items.length } };
+    return {
+      items,
+      status: { source: src.url, ok: true, count: items.length, ms: Date.now() - started },
+    };
   } catch (e) {
     const error = e instanceof Error ? e.message : "erro";
     console.error("Radar: fonte indisponível", src.url, error);
-    // Falha passageira: mantém a última leitura boa desta fonte, se houver.
-    const kept = lastGood.get(src.url) ?? [];
-    return { items: kept, status: { source: src.url, ok: false, count: kept.length, error } };
+    return failed(src, error, Date.now() - started);
   }
+}
+
+/** Falha passageira: mantém a última leitura boa desta fonte, se houver. */
+function failed(src: RadarSource, error: string, ms: number) {
+  const items = lastGood.get(src.url) ?? [];
+  return { items, status: { source: src.url, ok: false, count: items.length, error, ms } };
 }
 
 let cache: { at: number; value: RadarResult } | undefined;
@@ -123,9 +137,19 @@ async function readAll(sources: RadarSource[]) {
   await Promise.all(
     [...byHost.values()].flatMap((indexes) => {
       const queue = [...indexes];
+      let silent = 0;
+      let answered = false;
       return Array.from({ length: Math.min(PER_HOST, queue.length) }, async () => {
         for (let i = queue.shift(); i !== undefined; i = queue.shift()) {
-          out[i] = await readSource(sources[i]!, deadline);
+          // Domínio fora do ar: não gasta mais 10 s por fonte, e a página recebe o resto antes.
+          if (!answered && silent >= MAX_TIMEOUTS_PER_HOST) {
+            out[i] = failed(sources[i]!, "domínio sem resposta", 0);
+            continue;
+          }
+          const r = await readSource(sources[i]!, deadline);
+          out[i] = r;
+          if (r.status.ok) answered = true;
+          else silent++;
         }
       });
     }),
@@ -133,7 +157,7 @@ async function readAll(sources: RadarSource[]) {
   return out;
 }
 
-/** Lê todas as fontes (com cache de 30 min por instância) e remove duplicados. */
+/** Lê todas as fontes (com cache curto por instância) e remove duplicados. */
 export async function readRadar(force = false): Promise<RadarResult> {
   if (!force && cache && Date.now() - cache.at < CACHE_MS) return cache.value;
   const results = await readAll(RADAR_SOURCES);

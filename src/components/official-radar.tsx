@@ -5,7 +5,13 @@ import { ExternalLink, Radio } from "lucide-react";
 import { blogAreas } from "@/lib/blog-meta";
 import { areaIcon } from "@/lib/area-icons";
 import { getTopic, textMatchesTopic } from "@/lib/library-search";
-import { radarForArea, type RadarItem, type RadarResult } from "@/lib/radar";
+import {
+  radarForArea,
+  radarRefetchDelay,
+  silentSources,
+  type RadarItem,
+  type RadarResult,
+} from "@/lib/radar";
 import { indexText } from "@/lib/text";
 import { COURT_REPOSITORIES, OFFICIAL_LINKS } from "@/lib/official-sources";
 
@@ -17,7 +23,9 @@ export function useRadar() {
       if (!res.ok) throw new Error("radar indisponível");
       return res.json();
     },
-    staleTime: 30 * 60 * 1000,
+    staleTime: 5 * 60 * 1000,
+    // Página aberta: busca a leitura nova sozinha, no ritmo de 30 min.
+    refetchInterval: ({ state }) => radarRefetchDelay(state.data?.checkedAt, state.dataUpdateCount),
     retry: 1,
   });
 }
@@ -80,6 +88,19 @@ export function RadarCard({ item }: { item: RadarItem }) {
         {formatRadarDate(item.date) || "Data não informada"}
       </time>
     </a>
+  );
+}
+
+/** Hora da última leitura e, se houver, quem não respondeu nela. */
+function RadarChecked({ data }: { data: RadarResult | undefined }) {
+  if (!data?.checkedAt) return null;
+  const silent = silentSources(data.sources);
+  return (
+    <>
+      {" "}
+      Última verificação: {formatCheckedAt(data.checkedAt)}.
+      {silent.length > 0 && <> Sem resposta nesta leitura: {silent.join(", ")}.</>}
+    </>
   );
 }
 
@@ -147,7 +168,7 @@ export function AreaRadar({
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
         Leis, decisões e notícias publicadas por tribunais, Congresso e órgãos públicos, atualizadas
         a cada 30 minutos. São fontes oficiais, não análises do escritório.
-        {data?.checkedAt && <> Última verificação: {formatCheckedAt(data.checkedAt)}.</>}
+        <RadarChecked data={data} />
       </p>
       {fallback && (
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
@@ -205,7 +226,7 @@ export function RadarPanel() {
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
         STJ, Câmara dos Deputados, Senado e Agência Brasil. Atualizado automaticamente a cada 30
         minutos nas nove áreas; cada item abre a publicação original.
-        {data?.checkedAt && <> Última verificação: {formatCheckedAt(data.checkedAt)}.</>}
+        <RadarChecked data={data} />
       </p>
       <div
         role="group"

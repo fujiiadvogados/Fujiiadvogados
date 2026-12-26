@@ -1,12 +1,14 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   classifyAreas,
   radarForArea,
   radarMatchesKind,
+  radarRefetchDelay,
   searchRadar,
+  silentSources,
   type RadarItem,
 } from "@/lib/radar";
-import { parseFeed } from "@/lib/radar.server";
+import { parseFeed, readRadar } from "@/lib/radar.server";
 import { isOfficialHost } from "@/lib/radar-sources";
 import { searchWords } from "@/lib/text";
 
@@ -94,5 +96,42 @@ describe("Radar oficial", () => {
     expect(radarMatchesKind(news, "")).toBe(true);
     expect(radarMatchesKind(news, "Jurisprudência")).toBe(false);
     expect(radarMatchesKind(news, "Análise")).toBe(false);
+  });
+});
+
+describe("Radar a cada 30 minutos", () => {
+  const now = Date.parse("2026-12-26T18:00:00Z");
+  it("espera o que falta para 30 min quando a leitura é recente", () => {
+    expect(radarRefetchDelay("2026-12-26T17:50:00Z", 1, now)).toBe(20 * 60_000);
+    expect(radarRefetchDelay("2026-12-26T17:30:01Z", 1, now)).toBe(20_000);
+  });
+  it("pede de novo logo quando a leitura passou de 30 min, sem insistir para sempre", () => {
+    expect(radarRefetchDelay("2026-12-26T10:00:00Z", 1, now)).toBe(20_000);
+    expect(radarRefetchDelay("2026-12-26T10:00:00Z", 9, now)).toBe(5 * 60_000);
+    expect(radarRefetchDelay(undefined, 1, now)).toBe(20_000);
+  });
+  it("informa só as instituições que não responderam a nenhum pedido", () => {
+    const camara = "https://www.camara.leg.br/noticias/rss/dinamico/";
+    const senado = { source: "https://www12.senado.leg.br/noticias/rss", ok: true, count: 1 };
+    const falha = { source: `${camara}SAUDE`, ok: false, count: 0 };
+    expect(silentSources([falha, senado])).toEqual(["Câmara dos Deputados"]);
+    expect(silentSources([falha, { source: `${camara}ECONOMIA`, ok: true, count: 2 }])).toEqual([]);
+  });
+  it("desiste de um domínio sem resposta e mantém as outras fontes", async () => {
+    const calls: string[] = [];
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal("fetch", async (url: string) => {
+      calls.push(url);
+      if (url.includes("camara.leg.br")) throw new Error("timeout");
+      return new Response(
+        `<rss><channel><item><title>Título</title><link>https://www.stj.jus.br/${calls.length}</link></item></channel></rss>`,
+      );
+    });
+    const radar = await readRadar(true);
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    expect(calls.filter((u) => u.includes("camara.leg.br"))).toHaveLength(3);
+    expect(radar.items.length).toBeGreaterThan(0);
+    expect(silentSources(radar.sources)).toEqual(["Câmara dos Deputados"]);
   });
 });

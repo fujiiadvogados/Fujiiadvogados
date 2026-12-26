@@ -1,5 +1,5 @@
 import { EXTERNAL_LINK, SOCIAL, SOCIAL_HANDLES } from "@/lib/site";
-import { FacebookIcon, InstagramIcon, TiktokIcon } from "@/components/brand-icons";
+import { FacebookIcon, InstagramIcon, ThreadsIcon, TiktokIcon } from "@/components/brand-icons";
 
 const CHANNELS = [
   {
@@ -15,6 +15,13 @@ const CHANNELS = [
     label: "Instagram",
     detail: SOCIAL_HANDLES.instagram,
     Icon: InstagramIcon,
+  },
+  {
+    key: "threads",
+    href: SOCIAL.threads,
+    label: "Threads",
+    detail: SOCIAL_HANDLES.threads,
+    Icon: ThreadsIcon,
   },
   {
     key: "tiktok",

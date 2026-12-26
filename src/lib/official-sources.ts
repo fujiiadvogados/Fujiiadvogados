@@ -109,3 +109,25 @@ export const OFFICIAL_LINKS: Record<string, OfficialLink[]> = {
     { label: "Lei Orgânica da Saúde (Lei 8.080/1990)", url: `${P}/leis/l8080.htm` },
   ],
 };
+
+/**
+ * Fontes oficiais mostradas no rodapé da análise. Se a análise não tiver nenhuma cadastrada
+ * (ex.: publicada pelo painel editorial), usa a legislação oficial da área.
+ */
+export function articleSources(article: { area: string; officialSources?: OfficialLink[] }): {
+  links: OfficialLink[];
+  fromArea: boolean;
+} {
+  const own = (article.officialSources ?? []).filter((s) => s.url.startsWith("https://"));
+  if (own.length) return { links: own, fromArea: false };
+  return { links: OFFICIAL_LINKS[article.area] ?? COURT_REPOSITORIES, fromArea: true };
+}
+
+/** Domínio da fonte, sem "www.", para o leitor ver de onde vem o link. */
+export function sourceHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}

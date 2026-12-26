@@ -123,7 +123,7 @@ export const firmJsonLd = (): JsonLd => ({
   // Mesmo horário de OFFICE_HOURS (site.ts).
   openingHours: "Mo-Fr 08:00-18:00",
   hasMap: MAPS_LINK,
-  sameAs: [SOCIAL.facebook, SOCIAL.instagram, SOCIAL.tiktok],
+  sameAs: [SOCIAL.facebook, SOCIAL.instagram, SOCIAL.threads, SOCIAL.tiktok],
 });
 
 export const websiteJsonLd = (): JsonLd => ({
