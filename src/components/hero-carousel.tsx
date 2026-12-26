@@ -259,7 +259,7 @@ function HeroSlide({ slide, index, isActive, isFirst, animate, showPhoto }: Hero
 }
 
 const primaryCta =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gold px-5 text-sm sm:px-7 sm:text-[0.95rem] font-semibold text-[var(--hero-base)] shadow-lg shadow-black/20 transition duration-200 hover:bg-gold-soft motion-safe:hover:-translate-y-0.5";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--hero-cta)] px-5 text-sm sm:px-7 sm:text-[0.95rem] font-semibold text-[var(--hero-base)] shadow-lg shadow-black/20 transition duration-200 hover:bg-[var(--hero-cta-hover)] motion-safe:hover:-translate-y-0.5";
 const secondaryCta =
   "inline-flex min-h-12 items-center justify-center rounded-full bg-white/12 px-5 text-sm sm:px-7 sm:text-[0.95rem] font-medium text-primary-foreground ring-1 ring-white/25 backdrop-blur-md ring-inset transition duration-200 hover:bg-white/20";
 
