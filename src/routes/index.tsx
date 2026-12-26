@@ -66,6 +66,8 @@ function Index() {
       <SiteHeader />
 
       <main id="conteudo" className="flex-1">
+        {/* O carrossel mostra só as áreas; o título da página fica para leitores de tela e buscadores */}
+        <h1 className="sr-only">{FIRM_NAME}: advogado em Cuiabá (MT)</h1>
         <HeroCarousel />
 
         {/* Áreas */}

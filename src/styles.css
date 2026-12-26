@@ -284,15 +284,6 @@
   }
 }
 
-/* Brilho dourado suave atrás do escudo do primeiro slide */
-@utility hero-glow {
-  background-image: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--gold) 22%, transparent),
-    transparent
-  );
-}
-
 /* Entrada do texto do slide: cada item sobe e aparece logo depois do anterior */
 @utility hero-enter {
   @media (prefers-reduced-motion: no-preference) {

@@ -3,7 +3,7 @@
 Rode depois de trocar uma foto em src/assets (requer Python 3 e Pillow):
     python3 scripts/gen-images.py
 
-Entrada: src/assets/{area-*,hero-*}.jpg e brand-logo-reverse.png (originais, não vão para o site; o logo do site é SVG).
+Entrada: src/assets/area-*.jpg e brand-logo-reverse.png (originais, não vão para o site; o logo do site é SVG).
 Saída:   src/assets/webp/<nome>-<largura>.webp e public/og/<nome>.jpg (1200x630).
 """
 
@@ -17,7 +17,7 @@ WEBP = ASSETS / "webp"
 OG = ROOT / "public/og"
 OG_SIZE = (1200, 630)
 
-# Só as fotos em uso (ver src/lib/areas.ts e src/components/hero-carousel.tsx).
+# Só as fotos em uso (ver src/lib/areas.ts).
 PHOTOS = [
     "area-tributario",
     "area-execucoes",
@@ -28,7 +28,6 @@ PHOTOS = [
     "area-aereo",
     "area-medico",
     "area-consumidor",
-    "hero-institucional",
 ]
 
 
