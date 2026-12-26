@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Page } from "@/components/blog-shell";
+import { ArticleComments } from "@/components/article-comments";
 import { formatDate, getArea, lastRevisionDate, visibleRevisions } from "@/lib/blog-meta";
 
 import { areaShareImage } from "@/lib/areas";
@@ -149,6 +150,8 @@ function ArticlePage() {
             </ul>
           </aside>
         )}
+
+        <ArticleComments key={article.slug} slug={article.slug} />
       </article>
     </Page>
   );
