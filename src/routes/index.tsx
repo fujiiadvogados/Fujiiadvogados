@@ -71,7 +71,7 @@ function Index() {
         {/* Áreas */}
         <section
           id="areas"
-          className="scroll-mt-24 border-y border-border bg-[image:var(--gradient-veil)] py-16 sm:py-20"
+          className="scroll-mt-24 border-b border-border bg-[image:var(--gradient-veil)] py-16 sm:py-20"
         >
           <div className="mx-auto w-full max-w-[80rem] px-[5vw] sm:px-8 xl:px-12">
             <p className="text-center text-xs tracking-[0.28em] text-muted-foreground uppercase">
@@ -112,11 +112,7 @@ function Index() {
               maxDeg={8}
               className="mx-auto w-full max-w-[24rem] sm:max-w-[30rem] md:max-w-[34rem]"
             >
-              <BrandMark
-                alt={FIRM_NAME}
-                className="h-auto w-full"
-                sizes="(min-width: 768px) 34rem, 90vw"
-              />
+              <BrandMark alt={FIRM_NAME} className="h-auto w-full" />
             </Tilt>
 
             <div>

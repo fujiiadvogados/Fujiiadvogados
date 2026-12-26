@@ -3,7 +3,7 @@
 Rode depois de trocar uma foto em src/assets (requer Python 3 e Pillow):
     python3 scripts/gen-images.py
 
-Entrada: src/assets/{area-*,hero-*}.jpg e brand-logo*.png (originais, não vão para o site).
+Entrada: src/assets/{area-*,hero-*}.jpg e brand-logo-reverse.png (originais, não vão para o site; o logo do site é SVG).
 Saída:   src/assets/webp/<nome>-<largura>.webp e public/og/<nome>.jpg (1200x630).
 """
 
@@ -30,7 +30,6 @@ PHOTOS = [
     "area-consumidor",
     "hero-institucional",
 ]
-LOGOS = ["brand-logo", "brand-logo-reverse"]
 
 
 def save_widths(image: Image.Image, name: str, widths: list[int], quality: int) -> None:
@@ -51,9 +50,6 @@ def main() -> None:
         if name.startswith("area-"):
             og = ImageOps.fit(photo, OG_SIZE, Image.Resampling.LANCZOS)
             og.save(OG / f"{name}.jpg", quality=80, progressive=True)
-
-    for name in LOGOS:
-        save_widths(Image.open(ASSETS / f"{name}.png").convert("RGBA"), name, [320, 640, 1335], 80)
 
     # Imagem padrão de compartilhamento: a marca sobre o azul-marinho do site.
     base = Image.new("RGB", OG_SIZE, (10, 33, 66))

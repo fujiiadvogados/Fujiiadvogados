@@ -83,7 +83,7 @@ function QuemSomos() {
 
         <section className="border-y border-border bg-[image:var(--gradient-veil)] py-16 sm:py-20">
           <div className="mx-auto grid w-full max-w-[80rem] items-center gap-10 px-[5vw] sm:px-8 md:grid-cols-2 xl:px-12">
-            <BrandMark className="mx-auto h-auto w-full" sizes="(min-width: 768px) 36rem, 90vw" />
+            <BrandMark className="mx-auto h-auto w-full" />
             <div>
               <p className="text-xs tracking-[0.28em] text-muted-foreground uppercase">
                 Como trabalhamos

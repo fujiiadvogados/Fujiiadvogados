@@ -284,6 +284,40 @@
   }
 }
 
+/* Brilho dourado suave atrás do escudo do primeiro slide */
+@utility hero-glow {
+  background-image: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--gold) 22%, transparent),
+    transparent
+  );
+}
+
+/* Entrada do texto do slide: cada item sobe e aparece logo depois do anterior */
+@utility hero-enter {
+  @media (prefers-reduced-motion: no-preference) {
+    & > * {
+      animation: hero-enter 600ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+    & > :nth-child(2) {
+      animation-delay: 80ms;
+    }
+    & > :nth-child(3) {
+      animation-delay: 160ms;
+    }
+    & > :nth-child(4) {
+      animation-delay: 240ms;
+    }
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
 @utility rule-gold {
   background-image: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
