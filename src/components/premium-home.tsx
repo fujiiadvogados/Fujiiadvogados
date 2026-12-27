@@ -62,7 +62,7 @@ export function PremiumHero() {
             className="h-14 w-auto sm:h-16"
           />
           <p className="mt-8 text-xs tracking-[0.32em] text-[#c9a24b] uppercase">
-            Advocacia &amp; Consultoria Jurídica · Cuiabá (MT)
+            FUJII ADVOCACIA &amp; CONSULTORIA JURÍDICA
           </p>
 
           {/* FUJII mascarado: imagem do escritório dentro das letras */}
