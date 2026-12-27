@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 
 import { AREAS } from "@/lib/areas";
-import { EXTERNAL_LINK, FIRM_NAME, NAV, WHATSAPP_LINK } from "@/lib/site";
+import { EXTERNAL_LINK, FIRM_NAME, NAV, PHONE_LABEL, WHATSAPP_LINK } from "@/lib/site";
+import { openChat } from "@/lib/chat-assistant";
 import { WhatsappIcon } from "@/components/brand-icons";
 import { BrandMark } from "@/components/brand-mark";
 
@@ -52,33 +53,43 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-        <div className="mx-auto flex w-full max-w-[80rem] items-center justify-between gap-3 px-[5vw] py-2.5 sm:px-8 xl:px-12">
+        <div className="mx-auto flex w-full max-w-[80rem] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-[5vw] py-2.5 sm:px-8 xl:px-12">
           <Link
             to="/"
             aria-label={`${FIRM_NAME} — página inicial`}
-            className="-m-1 inline-flex min-w-0 items-center rounded-md p-1"
+            className="order-1 -m-1 inline-flex min-w-0 items-center rounded-md p-1"
           >
             <BrandMark variant="logo-reverse" priority className="h-14 w-auto [filter:brightness(1.18)_contrast(1.12)_drop-shadow(0_0_12px_rgba(201,162,75,0.35))] sm:h-16" />
           </Link>
 
-          <div className="flex shrink-0 items-center gap-2">
-            <DesktopNav />
-
-            {/* Fio dourado separando o menu do único botão de contato (só no desktop) */}
-            <span aria-hidden="true" className="mx-2 hidden h-6 w-px bg-gold/50 xl:block" />
-
-            <Link
-              to="/"
-              hash="contato"
-              className="group hidden min-h-11 shrink-0 items-center gap-2 rounded-full bg-primary pr-4 pl-5 text-xs tracking-[0.14em] text-primary-foreground uppercase shadow-[0_6px_18px_-10px_rgba(10,30,60,0.6)] ring-1 ring-gold/40 transition-[background-color,box-shadow] duration-300 ring-inset hover:bg-primary/90 hover:ring-gold/80 sm:inline-flex"
+          {/* WhatsApp e Chat no topo, lado a lado e sempre visíveis (sem flutuante inferior) */}
+          <div className="order-3 flex w-full items-center justify-center gap-2 pb-1 sm:order-2 sm:w-auto sm:pb-0 xl:order-3">
+            <a
+              href={WHATSAPP_LINK}
+              {...EXTERNAL_LINK}
+              aria-label={`Conversar no WhatsApp ${PHONE_LABEL} (abre em nova aba)`}
+              title={`WhatsApp ${PHONE_LABEL}`}
+              className="wa-react inline-flex min-h-11 items-center gap-2 rounded-full border border-gold/60 bg-[#07090d] px-4 text-xs font-semibold tracking-[0.12em] text-gold-ink uppercase transition-colors hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
-              Entre em contato
-              <ArrowRight
-                aria-hidden="true"
-                className="h-3.5 w-3.5 text-gold transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none"
-              />
-            </Link>
+              <WhatsappIcon className="h-5 w-5 shrink-0" />
+              WhatsApp
+            </a>
+            <button
+              id="chat-topo"
+              type="button"
+              onClick={openChat}
+              aria-label="Abrir chat de atendimento do site"
+              title="Chat do site"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gold/60 bg-[#07090d] px-4 text-xs font-semibold tracking-[0.12em] text-gold-ink uppercase transition-colors hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+              Chat
+            </button>
+          </div>
 
+          <div className="order-2 flex shrink-0 items-center gap-2 sm:order-3 xl:order-2">
+            <DesktopNav />
+            <span aria-hidden="true" className="mx-2 hidden h-6 w-px bg-gold/50 xl:block" />
 
             <button
               ref={toggleRef}
@@ -331,16 +342,6 @@ function MobileMenu({ open, onClose }: MobileMenuProps) {
             <ArrowRight aria-hidden="true" className="h-4 w-4 text-gold" />
           </Link>
 
-          <a
-            href={WHATSAPP_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onNavigate}
-            className="wa-react mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full border border-whatsapp-strong/50 px-5 text-xs tracking-[0.16em] text-whatsapp-strong uppercase transition-colors hover:bg-secondary"
-          >
-            <WhatsappIcon className="h-4 w-4" />
-            Falar no WhatsApp
-          </a>
         </div>
       </nav>
     </div>

@@ -114,10 +114,6 @@ const POLL_CLOSED_MS = 30000;
 
 const ATTEND = `Fale agora com a nossa equipe pelo WhatsApp ${PHONE_LABEL}. Atendemos ${OFFICE_HOURS.charAt(0).toLowerCase()}${OFFICE_HOURS.slice(1)}`;
 
-/** Contato único (WhatsApp e Chat) em seção da página, sem ícones flutuantes. */
-const pillClass =
-  "inline-flex h-14 min-w-[8.5rem] items-center justify-center gap-2 rounded-full px-5 text-base font-medium tracking-wide shadow-[var(--shadow-lift)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold max-sm:h-11 max-sm:min-w-0 max-sm:gap-1.5 max-sm:px-3.5 max-sm:text-[0.8125rem] max-sm:tracking-normal short:h-11 short:min-w-0 short:gap-1.5 short:px-3.5 short:text-[0.8125rem]";
-
 const chipClass =
   "inline-flex min-h-10 items-center rounded-full border border-primary/20 bg-card px-3.5 py-1.5 text-left text-sm text-primary transition-colors duration-200 hover:border-gold hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
@@ -132,7 +128,6 @@ export function ChatAssistant() {
   const [step, setStep] = useState<Step>({ kind: "idle" });
   const [input, setInput] = useState("");
   const nextId = useRef(1);
-  const launcherRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const client = useRef(createWebchatClient()).current;
@@ -142,7 +137,6 @@ export function ChatAssistant() {
   const [attachMax, setAttachMax] = useState<number | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [token, setToken] = useState<string | null>(null);
-  const [unread, setUnread] = useState(false);
   const [sending, setSending] = useState(false);
   const lastSeq = useRef(0);
   // Pergunta digitada que o visitante quer enviar à equipe pela central (enviada após o consentimento).
@@ -183,7 +177,7 @@ export function ChatAssistant() {
 
   const closePanel = useCallback(() => {
     setOpen(false);
-    launcherRef.current?.focus();
+    document.getElementById("chat-topo")?.focus();
   }, []);
 
   // Abre por evento global ou pelo endereço #chat.
@@ -260,7 +254,6 @@ export function ChatAssistant() {
           .map((m) => ({ role: m.from === "visitor" ? "user" : "assistant", text: m.text }));
         // Volta ao início: perguntas seguem com a IA (registradas) e a equipe pode responder a qualquer momento.
         setStep({ kind: "idle" });
-        setUnread(false);
       })
       .catch((err: unknown) => {
         if (err instanceof WebchatError && err.status === 401) {
@@ -279,7 +272,7 @@ export function ChatAssistant() {
           .list(token, lastSeq.current)
           .then((r) => {
             const got = appendLive(r.messages, { includeVisitor: false });
-            if (got && !open) setUnread(true);
+            void got;
           })
           .catch(() => {
             /* tenta de novo no próximo ciclo */
@@ -289,10 +282,6 @@ export function ChatAssistant() {
     );
     return () => window.clearInterval(timer);
   }, [token, open, client, appendLive]);
-
-  useEffect(() => {
-    if (open) setUnread(false);
-  }, [open]);
 
   useEffect(() => {
     const log = logRef.current;
@@ -633,54 +622,12 @@ export function ChatAssistant() {
   return (
     <>
       <section aria-label="Entre em contato" className="mx-auto w-full max-w-6xl px-5 py-14">
-        <div className="flex flex-col items-center gap-5 rounded-3xl border border-[#c9a24b]/35 bg-[#07090d] px-6 py-10 text-center text-[#f5efe3]">
+        <div className="flex flex-col items-center gap-3 rounded-3xl border border-[#c9a24b]/35 bg-[#07090d] px-6 py-10 text-center text-[#f5efe3]">
           <h2 className="font-display text-3xl">Entre em contato</h2>
-          <p className="max-w-xl text-sm text-[#f5efe3]/75">Escolha um canal para falar com o escritório: WhatsApp ou chat do site.</p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-        <a
-          href={WHATSAPP_LINK}
-          {...EXTERNAL_LINK}
-          aria-label={`Conversar no WhatsApp ${PHONE_LABEL} (abre em nova aba)`}
-          title={`WhatsApp ${PHONE_LABEL}`}
-          className={`wa-react ${pillClass} bg-whatsapp-strong text-white hover:bg-whatsapp-strong/90`}
-        >
-          <WhatsappIcon className="h-6 w-6 shrink-0 max-sm:h-4.5 max-sm:w-4.5 short:h-4.5 short:w-4.5" />
-          <span aria-hidden="true">WhatsApp</span>
-        </a>
-        <button
-          ref={launcherRef}
-          type="button"
-          onClick={() => (open ? closePanel() : openPanel())}
-          aria-expanded={open}
-          aria-controls={open ? `${titleId}-panel` : undefined}
-          aria-label={
-            open
-              ? "Fechar chat de atendimento"
-              : unread
-                ? "Abrir chat de atendimento: nova resposta da equipe"
-                : "Abrir chat de atendimento"
-          }
-          className={`relative ${pillClass} bg-primary text-primary-foreground ring-2 ring-gold/70 hover:bg-primary/90`}
-        >
-          {open ? (
-            <X
-              className="h-6 w-6 shrink-0 max-sm:h-4.5 max-sm:w-4.5 short:h-4.5 short:w-4.5"
-              aria-hidden
-            />
-          ) : (
-            <MessageCircle
-              className="h-6 w-6 shrink-0 max-sm:h-4.5 max-sm:w-4.5 short:h-4.5 short:w-4.5"
-              aria-hidden
-            />
-          )}
-          <span aria-hidden="true">{open ? "Fechar" : "Chat"}</span>
-          {unread && !open && (
-            <span className="absolute top-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-background bg-gold">
-              <span className="sr-only">Nova resposta da equipe</span>
-            </span>
-          )}
-        </button>
-          </div>
+          <p className="max-w-xl text-sm text-[#f5efe3]/75">
+            Fale com o escritório pelos botões <strong className="text-gold-ink">WhatsApp</strong> e{" "}
+            <strong className="text-gold-ink">Chat</strong> no topo da página, ou pelo WhatsApp {PHONE_LABEL}.
+          </p>
         </div>
       </section>
 
