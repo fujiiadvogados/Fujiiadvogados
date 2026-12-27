@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { Page } from "@/components/blog-shell";
+import { BlogGuidance } from "@/components/guidance";
 import { AreaHero } from "@/components/area-hero";
 import { LibraryBrowser } from "@/components/library-browser";
 import { LegalConsultation } from "@/components/legal-consultation";
@@ -79,6 +80,7 @@ function AreaPage() {
           <LibraryBrowser articles={articles} area={area.slug} withLaws={false} />
         </div>
         <OfficialLinks area={area.slug} />
+        <BlogGuidance area={area.slug} />
       </section>
       <LegalConsultation articles={articles} />
     </Page>

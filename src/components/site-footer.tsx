@@ -18,6 +18,7 @@ import { Tilt } from "@/components/tilt";
 import { SocialLinks } from "@/components/social-links";
 
 const INSTITUTIONAL_LINKS = [
+  { to: "/orientacao", label: "Orientação jurídica" },
   { to: "/quem-somos", label: "Quem somos" },
   { to: "/etica", label: "Ética e valores" },
   { to: "/blog", label: "Blog" },

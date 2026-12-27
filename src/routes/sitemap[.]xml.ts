@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { AREAS } from "@/lib/areas";
 import { blogAreas, lastRevisionDate } from "@/lib/blog-meta";
+import { GUIDANCE, GUIDANCE_CHECKED_AT } from "@/lib/guidance";
 import { visibleArticles } from "@/lib/content";
 import { articleInTopic, topics } from "@/lib/library-search";
 import { SITE_URL } from "@/lib/site";
@@ -29,6 +30,13 @@ export const Route = createFileRoute("/sitemap.xml")({
             path: `/areas/${area.slug}`,
             changefreq: "monthly" as const,
             priority: "0.8",
+          })),
+          { path: "/orientacao", changefreq: "monthly", priority: "0.9" },
+          ...GUIDANCE.map((g) => ({
+            path: `/orientacao/${g.slug}`,
+            changefreq: "monthly" as const,
+            priority: "0.8",
+            lastmod: GUIDANCE_CHECKED_AT,
           })),
           { path: "/blog/biblioteca", changefreq: "weekly", priority: "0.6" },
           ...blogAreas.map((area) => ({

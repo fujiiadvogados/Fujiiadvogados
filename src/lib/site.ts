@@ -78,7 +78,7 @@ export const SOCIAL_HANDLES = {
 export const FIRM_NAME = "Fujii Advocacia & Consultoria Jurídica";
 
 type NavItem = {
-  to: "/" | "/areas" | "/quem-somos" | "/etica" | "/blog";
+  to: "/" | "/areas" | "/orientacao" | "/quem-somos" | "/etica" | "/blog";
   hash?: string;
   label: string;
 };
@@ -90,6 +90,7 @@ type NavItem = {
  */
 export const NAV: NavItem[] = [
   { to: "/areas", label: "Áreas de atuação" },
+  { to: "/orientacao", label: "Orientação" },
   { to: "/quem-somos", label: "Quem somos" },
   { to: "/etica", label: "Ética e valores" },
   { to: "/blog", label: "Blog" },

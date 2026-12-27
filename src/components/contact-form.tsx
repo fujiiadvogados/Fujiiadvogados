@@ -57,8 +57,9 @@ function mailtoFrom(v: ContactValues): string {
   return `mailto:${EMAIL}?subject=${subject}&body=${body}`;
 }
 
-export function ContactForm() {
-  const [values, setValues] = useState<ContactValues>(EMPTY);
+/** `area` já deixa a área escolhida quando o formulário está na página dela (o visitante pode trocar). */
+export function ContactForm({ area = "" }: { area?: string }) {
+  const [values, setValues] = useState<ContactValues>({ ...EMPTY, area });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState("");
@@ -119,7 +120,7 @@ export function ContactForm() {
 
     if (result.kind === "sent") {
       setStatus("sent");
-      setValues(EMPTY);
+      setValues({ ...EMPTY, area });
       requestIdRef.current = newRequestId();
       startedAtRef.current = Date.now();
     } else if (result.kind === "invalid") {
