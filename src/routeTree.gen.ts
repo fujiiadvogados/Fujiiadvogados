@@ -25,6 +25,8 @@ import { Route as BlogBibliotecaRouteImport } from './routes/blog/biblioteca'
 import { Route as BlogModerarRouteImport } from './routes/blog/moderar'
 import { Route as BlogResetPasswordRouteImport } from './routes/blog/reset-password'
 import { Route as BlogRssDotxmlRouteImport } from './routes/blog/rss[.]xml'
+import { Route as OrientacaoIndexRouteImport } from './routes/orientacao.index'
+import { Route as OrientacaoSlugRouteImport } from './routes/orientacao.$slug'
 import { Route as ApiPublicConsultaRouteImport } from './routes/api.public.consulta'
 import { Route as ApiPublicRadarRouteImport } from './routes/api.public.radar'
 import { Route as ApiPublicVerificarFontesRouteImport } from './routes/api.public.verificar-fontes'
@@ -116,6 +118,16 @@ const BlogRssDotxmlRoute = BlogRssDotxmlRouteImport.update({
   path: '/blog/rss.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OrientacaoIndexRoute = OrientacaoIndexRouteImport.update({
+  id: '/orientacao/',
+  path: '/orientacao/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrientacaoSlugRoute = OrientacaoSlugRouteImport.update({
+  id: '/orientacao/$slug',
+  path: '/orientacao/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicConsultaRoute = ApiPublicConsultaRouteImport.update({
   id: '/api/public/consulta',
   path: '/api/public/consulta',
@@ -184,8 +196,10 @@ export interface FileRoutesByFullPath {
   '/blog/moderar': typeof BlogModerarRoute
   '/blog/reset-password': typeof BlogResetPasswordRoute
   '/blog/rss.xml': typeof BlogRssDotxmlRoute
+  '/orientacao/$slug': typeof OrientacaoSlugRoute
   '/areas/': typeof AreasIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/orientacao/': typeof OrientacaoIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
   '/api/public/radar': typeof ApiPublicRadarRoute
   '/api/public/verificar-fontes': typeof ApiPublicVerificarFontesRoute
@@ -212,7 +226,9 @@ export interface FileRoutesByTo {
   '/blog/moderar': typeof BlogModerarRoute
   '/blog/reset-password': typeof BlogResetPasswordRoute
   '/blog/rss.xml': typeof BlogRssDotxmlRoute
+  '/orientacao/$slug': typeof OrientacaoSlugRoute
   '/areas': typeof AreasIndexRoute
+  '/orientacao': typeof OrientacaoIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
   '/api/public/radar': typeof ApiPublicRadarRoute
   '/api/public/verificar-fontes': typeof ApiPublicVerificarFontesRoute
@@ -240,8 +256,10 @@ export interface FileRoutesById {
   '/blog/moderar': typeof BlogModerarRoute
   '/blog/reset-password': typeof BlogResetPasswordRoute
   '/blog/rss.xml': typeof BlogRssDotxmlRoute
+  '/orientacao/$slug': typeof OrientacaoSlugRoute
   '/areas/': typeof AreasIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/orientacao/': typeof OrientacaoIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
   '/api/public/radar': typeof ApiPublicRadarRoute
   '/api/public/verificar-fontes': typeof ApiPublicVerificarFontesRoute
@@ -270,8 +288,10 @@ export interface FileRouteTypes {
     | '/blog/moderar'
     | '/blog/reset-password'
     | '/blog/rss.xml'
+    | '/orientacao/$slug'
     | '/areas/'
     | '/blog/'
+    | '/orientacao/'
     | '/api/public/consulta'
     | '/api/public/radar'
     | '/api/public/verificar-fontes'
@@ -298,7 +318,9 @@ export interface FileRouteTypes {
     | '/blog/moderar'
     | '/blog/reset-password'
     | '/blog/rss.xml'
+    | '/orientacao/$slug'
     | '/areas'
+    | '/orientacao'
     | '/api/public/consulta'
     | '/api/public/radar'
     | '/api/public/verificar-fontes'
@@ -325,8 +347,10 @@ export interface FileRouteTypes {
     | '/blog/moderar'
     | '/blog/reset-password'
     | '/blog/rss.xml'
+    | '/orientacao/$slug'
     | '/areas/'
     | '/blog/'
+    | '/orientacao/'
     | '/api/public/consulta'
     | '/api/public/radar'
     | '/api/public/verificar-fontes'
@@ -354,8 +378,10 @@ export interface RootRouteChildren {
   BlogModerarRoute: typeof BlogModerarRoute
   BlogResetPasswordRoute: typeof BlogResetPasswordRoute
   BlogRssDotxmlRoute: typeof BlogRssDotxmlRoute
+  OrientacaoSlugRoute: typeof OrientacaoSlugRoute
   AreasIndexRoute: typeof AreasIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  OrientacaoIndexRoute: typeof OrientacaoIndexRoute
   ApiPublicConsultaRoute: typeof ApiPublicConsultaRoute
   ApiPublicRadarRoute: typeof ApiPublicRadarRoute
   ApiPublicVerificarFontesRoute: typeof ApiPublicVerificarFontesRoute
@@ -480,6 +506,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogRssDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/orientacao/': {
+      id: '/orientacao/'
+      path: '/orientacao'
+      fullPath: '/orientacao/'
+      preLoaderRoute: typeof OrientacaoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orientacao/$slug': {
+      id: '/orientacao/$slug'
+      path: '/orientacao/$slug'
+      fullPath: '/orientacao/$slug'
+      preLoaderRoute: typeof OrientacaoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/consulta': {
       id: '/api/public/consulta'
       path: '/api/public/consulta'
@@ -584,8 +624,10 @@ const rootRouteChildren: RootRouteChildren = {
   BlogModerarRoute: BlogModerarRoute,
   BlogResetPasswordRoute: BlogResetPasswordRoute,
   BlogRssDotxmlRoute: BlogRssDotxmlRoute,
+  OrientacaoSlugRoute: OrientacaoSlugRoute,
   AreasIndexRoute: AreasIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
+  OrientacaoIndexRoute: OrientacaoIndexRoute,
   ApiPublicConsultaRoute: ApiPublicConsultaRoute,
   ApiPublicRadarRoute: ApiPublicRadarRoute,
   ApiPublicVerificarFontesRoute: ApiPublicVerificarFontesRoute,

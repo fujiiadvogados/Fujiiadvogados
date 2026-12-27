@@ -8,7 +8,7 @@ import officeImage800 from "@/assets/escritorio-ilustrativo-800.webp";
  * Home escura/mascarada aprovada pelo Dr. Domingos: fundo quase preto/dourado,
  * escritório, nome só no topo e janela de luz que segue cursor/toque.
  * Logo existente, Dr. Domingos D. S. Fujii - Advogado - OAB/MT n.° 38237/O,
- * WhatsApp e chat ficam só no cabeçalho: a abertura não repete chamadas de contato.
+ * WhatsApp e chat ficam só no cabeçalho; a abertura tem um único pedido de atendimento.
  * Tom institucional (pedido de 2026-12-27): sem frase de efeito, sem apelo de urgência.
  */
 
@@ -72,16 +72,16 @@ export function PremiumHero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               to="/"
-              hash="areas"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-medium text-[#f5efe3]/90 ring-1 ring-white/25 ring-inset transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c]"
+              hash="contato"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#a87b3c] px-7 text-sm font-medium text-[#07090d] transition-colors hover:bg-[#b98a45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c]"
             >
-              Áreas de atuação
+              Solicitar atendimento
             </Link>
             <Link
-              to="/quem-somos"
+              to="/orientacao"
               className="inline-flex min-h-12 items-center justify-center rounded-full px-7 text-sm font-medium text-[#f5efe3]/90 ring-1 ring-white/25 ring-inset transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c]"
             >
-              Quem somos
+              Orientação por assunto
             </Link>
           </div>
 

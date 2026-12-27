@@ -7,6 +7,7 @@ import { ChatAssistant } from "@/components/chat-assistant";
 import { ContactForm } from "@/components/contact-form";
 import { HomeLibrary } from "@/components/home-library";
 import { PremiumHero } from "@/components/premium-home";
+import { GuidanceList } from "@/components/guidance";
 import { LocationMap } from "@/components/location-map";
 import { AREAS } from "@/lib/areas";
 import { EMAIL, EXTERNAL_LINK, PHONE_HREF, PHONE_LABEL, WHATSAPP_LINK } from "@/lib/site";
@@ -38,10 +39,25 @@ function Index() {
       <main id="conteudo" className="flex-1">
         <PremiumHero />
 
+        {/* Orientação: começa pelo problema do visitante, antes da lista de áreas */}
+        <section
+          aria-labelledby="home-orientacao"
+          className="mx-auto w-full max-w-[80rem] px-[5vw] py-16 sm:px-8 sm:py-20 xl:px-12"
+        >
+          <h2 id="home-orientacao" className="text-3xl text-primary sm:text-4xl">
+            Orientação por assunto
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            O que a lei prevê, quais são os prazos e que documentos reunir em situações comuns de
+            cada área.
+          </p>
+          <GuidanceList className="mt-10" />
+        </section>
+
         {/* Áreas */}
         <section
           id="areas"
-          className="scroll-mt-24 border-b border-border bg-[image:var(--gradient-veil)] py-16 sm:py-20"
+          className="scroll-mt-24 border-y border-border bg-[image:var(--gradient-veil)] py-16 sm:py-20"
         >
           <div className="mx-auto w-full max-w-[80rem] px-[5vw] sm:px-8 xl:px-12">
             <h2 className="text-3xl text-primary sm:text-4xl">Áreas de atuação</h2>

@@ -4,6 +4,8 @@ import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant";
+import { AttendanceLink, AttendanceSection, GuidanceList } from "@/components/guidance";
+import { guidanceForArea } from "@/lib/guidance";
 import { AREAS, getArea } from "@/lib/areas";
 import { breadcrumbJsonLd, faqJsonLd, pageHead, publicPageHeaders } from "@/lib/seo";
 
@@ -75,6 +77,7 @@ function AreaDetail() {
   const { slug } = Route.useLoaderData();
   const area = getArea(slug)!;
   const related = AREAS.filter((a) => a.slug !== area.slug);
+  const guidance = guidanceForArea(area.slug);
 
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
@@ -98,13 +101,7 @@ function AreaDetail() {
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground hyphens-none">
                 {area.text}
               </p>
-              <Link
-                to="/"
-                hash="contato"
-                className="mt-8 inline-flex min-h-12 items-center rounded-full border border-border px-6 text-sm tracking-wide text-primary transition-colors hover:bg-secondary"
-              >
-                Entre em contato
-              </Link>
+              <AttendanceLink className="mt-8" />
             </div>
 
             <img
@@ -149,6 +146,13 @@ function AreaDetail() {
           </div>
         </section>
 
+        {guidance.length > 0 && (
+          <section className="mx-auto w-full max-w-[80rem] px-[5vw] pb-14 sm:px-8 sm:pb-20 xl:px-12">
+            <h2 className="text-2xl text-primary sm:text-3xl">Orientação sobre o assunto</h2>
+            <GuidanceList items={guidance} className="mt-6" />
+          </section>
+        )}
+
         {area.faq.length > 0 && (
           <section className="mx-auto w-full max-w-[80rem] px-[5vw] pb-14 sm:px-8 sm:pb-20 xl:px-12">
             <h2 className="text-2xl text-primary sm:text-3xl">Perguntas frequentes</h2>
@@ -166,6 +170,8 @@ function AreaDetail() {
             </div>
           </section>
         )}
+
+        <AttendanceSection area={area.slug} />
 
         {related.length > 0 && (
           <section className="border-t border-border py-14 sm:py-20">
