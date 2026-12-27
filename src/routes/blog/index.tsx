@@ -106,11 +106,11 @@ function Index() {
             </Link>
             );
           })}
-          <Link to="/blog/biblioteca" className={`group flex flex-col bg-primary p-6 text-primary-foreground transition-colors hover:bg-primary/90 sm:row-span-4 ${LIBRARY_SPAN}`}>
+          <Link to="/blog/biblioteca" className={`group flex flex-col border border-[#c9a24b]/40 bg-[#07090d] p-6 text-[#f5efe3] transition-colors hover:bg-[#0d1117] sm:row-span-4 ${LIBRARY_SPAN}`}>
             <span className="grid size-11 place-items-center rounded-xl border border-gold/50 text-gold"><LibraryBig aria-hidden className="size-5" /></span>
             <h3 className="mt-2 text-2xl">Biblioteca completa</h3>
-            <p className="mt-2 text-sm text-primary-foreground/80">Todas as áreas e subáreas em um só lugar, com pesquisa por assunto.</p>
-            <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-[var(--hero-eyebrow)]">
+            <p className="mt-2 text-sm text-[#f5efe3]/80">Todas as áreas e subáreas em um só lugar, com pesquisa por assunto.</p>
+            <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-[#dbb45e]">
               Abrir a biblioteca
               <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
             </span>
