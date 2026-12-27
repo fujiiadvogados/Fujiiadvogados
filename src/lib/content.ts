@@ -661,6 +661,10 @@ export const articles: Article[] = [
         url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=1372&cod_tema_final=1372",
       },
       {
+        label: "STJ · Acórdão dos embargos no Tema 1372 (EDcl no REsp 2.174.178)",
+        url: "https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202403730220&dt_publicacao=17/12/2026",
+      },
+      {
         label: "STJ · Notícia do julgamento do Tema 1372 e da modulação",
         url: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/01102026-ICMS-Difal-nao-integra-base-de-calculo-do-PIS-e-da-Cofins--confirma-Primeira-Secao--colegiado-modula-efeitos-do.aspx",
       },
@@ -705,6 +709,15 @@ export const articles: Article[] = [
           url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=1372&cod_tema_final=1372",
         },
       },
+      {
+        date: "2026-12-27",
+        summary:
+          "Incluído o julgamento dos embargos de declaração no REsp 2.174.178 (Tema 1372): acolhidos em parte, só para esclarecimento, com a tese e a modulação mantidas.",
+        source: {
+          label: "STJ · EDcl no REsp 2.174.178",
+          url: "https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202403730220&dt_publicacao=17/12/2026",
+        },
+      },
     ],
     readMinutes: 8,
     type: "Análise",
@@ -712,6 +725,7 @@ export const articles: Article[] = [
       "STF, Tema 69 (RE 574.706)",
       "STJ, Tema 1125 (REsp 1.896.678 e REsp 1.958.265)",
       "STJ, Tema 1372 (REsp 2.174.178, REsp 2.181.166 e REsp 2.191.532)",
+      "STJ, EDcl no REsp 2.174.178, julgados em 09/12/2026",
       "STJ, Súmula 213",
       "STJ, Súmula 461",
       "PGFN, Parecer SEI nº 71/2025/MF",
@@ -736,13 +750,16 @@ export const articles: Article[] = [
         heading: "ICMS-DIFAL (Tema 1372)",
         paragraphs: [
           "Em 20/08/2026, a Primeira Seção do STJ aplicou o mesmo raciocínio ao diferencial de alíquotas, com acórdão publicado em 28/08/2026: “O ICMS-DIFAL (Diferencial de Alíquotas do Imposto sobre a Circulação de Mercadorias e Serviços) não compõe a base de cálculo da Contribuição ao PIS e da COFINS.”",
-          "Dois dos três processos do tema (REsp 2.181.166 e REsp 2.191.532) transitaram em julgado em 23/10/2026. No terceiro, o REsp 2.174.178, a página do tema registra embargos de declaração com publicação em 17/12/2026. Por isso, vale conferir o andamento na página oficial do STJ antes de agir.",
+          "Dois dos três processos do tema (REsp 2.181.166 e REsp 2.191.532) transitaram em julgado em 23/10/2026. No terceiro, o REsp 2.174.178, a Primeira Seção julgou embargos de declaração em 09/12/2026, com acórdão publicado em 17/12/2026.",
+          "Os embargos, apresentados pela empresa contribuinte, foram acolhidos em parte, por unanimidade e sem mudar o resultado. A tese e a modulação foram mantidas. Na consulta de 26/12/2026, a página do tema ainda não registrava o trânsito em julgado desse terceiro processo.",
         ],
       },
       {
         heading: "Desde quando vale: a modulação dos efeitos",
         paragraphs: [
           "Nos dois temas o STJ limitou os efeitos no tempo, seguindo o que o STF fez no Tema 69. As teses valem a partir de 15/03/2017, data do julgamento do RE 574.706, ressalvadas as ações judiciais e os procedimentos administrativos em curso naquela data. No Tema 1125, esse marco foi esclarecido em embargos de declaração, em acórdão publicado em 26/06/2024.",
+          "No Tema 1372, a empresa pediu nos embargos que a modulação fosse afastada ou que a ressalva alcançasse ações mais recentes. O STJ não aceitou. Esclareceu que nem o processo escolhido como representativo da controvérsia, ajuizado em 02/09/2020, escapa do marco: “o direito à restituição ou à compensação alcança apenas os valores recolhidos a partir de 15/3/2017.”",
+          "O acórdão também explicou como os dois limites convivem. A prescrição de cinco anos indica até onde o contribuinte pode, em tese, voltar no tempo, e a modulação define quais recolhimentos desse período são indevidos. Prevalece o limite mais recente.",
           "Na prática, quem não tinha ação nem pedido administrativo em curso em 15/03/2017 não recupera valores de fatos geradores anteriores a essa data. Além da modulação, corre o prazo de cinco anos para pedir a restituição (art. 168 do CTN), que costuma ser o limite mais relevante para quem ainda não entrou com o pedido.",
         ],
       },
