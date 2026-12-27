@@ -42,7 +42,9 @@ describe("catálogo de precedentes", () => {
     expect(
       searchPrecedents({ words: searchWords("ICMS"), area: "tributario" }).length,
     ).toBeGreaterThanOrEqual(3);
-    expect(searchPrecedents({ words: [], area: "bancario", kind: "Tese" })).toEqual([]);
+    expect(
+      searchPrecedents({ words: [], area: "bancario", kind: "Tese" }).map((p) => p.id),
+    ).toEqual(["stj-tema-929"]);
     expect(
       searchPrecedents({
         words: searchWords("acordos convenções"),

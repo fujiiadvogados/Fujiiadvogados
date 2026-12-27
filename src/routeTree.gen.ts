@@ -26,6 +26,7 @@ import { Route as BlogModerarRouteImport } from './routes/blog/moderar'
 import { Route as BlogResetPasswordRouteImport } from './routes/blog/reset-password'
 import { Route as BlogRssDotxmlRouteImport } from './routes/blog/rss[.]xml'
 import { Route as ApiPublicConsultaRouteImport } from './routes/api.public.consulta'
+import { Route as ApiPublicDecisoesRouteImport } from './routes/api.public.decisoes'
 import { Route as ApiPublicRadarRouteImport } from './routes/api.public.radar'
 import { Route as ApiPublicVerificarFontesRouteImport } from './routes/api.public.verificar-fontes'
 import { Route as BlogAuthenticatedAdminRouteImport } from './routes/blog/_authenticated/admin'
@@ -121,6 +122,11 @@ const ApiPublicConsultaRoute = ApiPublicConsultaRouteImport.update({
   path: '/api/public/consulta',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicDecisoesRoute = ApiPublicDecisoesRouteImport.update({
+  id: '/api/public/decisoes',
+  path: '/api/public/decisoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicRadarRoute = ApiPublicRadarRouteImport.update({
   id: '/api/public/radar',
   path: '/api/public/radar',
@@ -187,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/areas/': typeof AreasIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
+  '/api/public/decisoes': typeof ApiPublicDecisoesRoute
   '/api/public/radar': typeof ApiPublicRadarRoute
   '/api/public/verificar-fontes': typeof ApiPublicVerificarFontesRoute
   '/blog/admin': typeof BlogAuthenticatedAdminRoute
@@ -214,6 +221,7 @@ export interface FileRoutesByTo {
   '/blog/rss.xml': typeof BlogRssDotxmlRoute
   '/areas': typeof AreasIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
+  '/api/public/decisoes': typeof ApiPublicDecisoesRoute
   '/api/public/radar': typeof ApiPublicRadarRoute
   '/api/public/verificar-fontes': typeof ApiPublicVerificarFontesRoute
   '/blog/admin': typeof BlogAuthenticatedAdminRoute
@@ -243,6 +251,7 @@ export interface FileRoutesById {
   '/areas/': typeof AreasIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
+  '/api/public/decisoes': typeof ApiPublicDecisoesRoute
   '/api/public/radar': typeof ApiPublicRadarRoute
   '/api/public/verificar-fontes': typeof ApiPublicVerificarFontesRoute
   '/blog/_authenticated/admin': typeof BlogAuthenticatedAdminRoute
@@ -273,6 +282,7 @@ export interface FileRouteTypes {
     | '/areas/'
     | '/blog/'
     | '/api/public/consulta'
+    | '/api/public/decisoes'
     | '/api/public/radar'
     | '/api/public/verificar-fontes'
     | '/blog/admin'
@@ -300,6 +310,7 @@ export interface FileRouteTypes {
     | '/blog/rss.xml'
     | '/areas'
     | '/api/public/consulta'
+    | '/api/public/decisoes'
     | '/api/public/radar'
     | '/api/public/verificar-fontes'
     | '/blog/admin'
@@ -328,6 +339,7 @@ export interface FileRouteTypes {
     | '/areas/'
     | '/blog/'
     | '/api/public/consulta'
+    | '/api/public/decisoes'
     | '/api/public/radar'
     | '/api/public/verificar-fontes'
     | '/blog/_authenticated/admin'
@@ -357,6 +369,7 @@ export interface RootRouteChildren {
   AreasIndexRoute: typeof AreasIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ApiPublicConsultaRoute: typeof ApiPublicConsultaRoute
+  ApiPublicDecisoesRoute: typeof ApiPublicDecisoesRoute
   ApiPublicRadarRoute: typeof ApiPublicRadarRoute
   ApiPublicVerificarFontesRoute: typeof ApiPublicVerificarFontesRoute
   BlogAreaSlugRoute: typeof BlogAreaSlugRoute
@@ -487,6 +500,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicConsultaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/decisoes': {
+      id: '/api/public/decisoes'
+      path: '/api/public/decisoes'
+      fullPath: '/api/public/decisoes'
+      preLoaderRoute: typeof ApiPublicDecisoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/radar': {
       id: '/api/public/radar'
       path: '/api/public/radar'
@@ -587,6 +607,7 @@ const rootRouteChildren: RootRouteChildren = {
   AreasIndexRoute: AreasIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   ApiPublicConsultaRoute: ApiPublicConsultaRoute,
+  ApiPublicDecisoesRoute: ApiPublicDecisoesRoute,
   ApiPublicRadarRoute: ApiPublicRadarRoute,
   ApiPublicVerificarFontesRoute: ApiPublicVerificarFontesRoute,
   BlogAreaSlugRoute: BlogAreaSlugRoute,

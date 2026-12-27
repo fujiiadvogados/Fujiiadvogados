@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { readRadar } from "@/lib/radar.server";
+import { readDecisions } from "@/lib/decisions.server";
 import { COURT_REPOSITORIES, OFFICIAL_LINKS } from "@/lib/official-sources";
 
 /**
@@ -28,7 +29,12 @@ export const Route = createFileRoute("/api/public/verificar-fontes")({
           return new Response("Not found", { status: 404 });
         const radar = await readRadar(true);
         const links = [...COURT_REPOSITORIES, ...Object.values(OFFICIAL_LINKS).flat()];
-        const linkStatus = await Promise.all(links.map((l) => check(l.url)));
+        const [linkStatus, decisions, stf] = await Promise.all([
+          Promise.all(links.map((l) => check(l.url))),
+          readDecisions(true),
+          // Candidata: se um dia deixar de responder 403 à Vercel, dá para ler o STF como o STJ.
+          check("https://www.stf.jus.br/arquivo/informativo/documento/informativo.htm"),
+        ]);
         const byArea: Record<string, number> = {};
         for (const i of radar.items) for (const a of i.areas) byArea[a] = (byArea[a] ?? 0) + 1;
         return Response.json({
@@ -36,6 +42,12 @@ export const Route = createFileRoute("/api/public/verificar-fontes")({
           total: radar.items.length,
           byArea,
           links: linkStatus,
+          decisions: {
+            total: decisions.items.length,
+            editions: decisions.editions,
+            complete: decisions.complete,
+          },
+          stf,
         });
       },
     },

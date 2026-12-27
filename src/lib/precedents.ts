@@ -127,6 +127,48 @@ export const precedents: Precedent[] = [
     areas: ["tributario"],
     topic: "tributos-e-creditos",
   },
+  {
+    id: "stj-tema-1362",
+    court: "STJ",
+    kind: "Tese",
+    label: "Tema 1362 dos repetitivos",
+    case: "REsp 2.172.434, REsp 2.153.547, REsp 2.153.817 e REsp 2.153.492",
+    text: "Em se tratando de crédito tributário ilíquido reconhecido judicialmente e submetido à compensação administrativa, a disponibilidade jurídica da renda, para fins de incidência do IRPJ e da CSLL, aperfeiçoa-se com o deferimento da habilitação do crédito perante a Receita Federal, independentemente da posterior apresentação de declaração de compensação ou de sua ulterior homologação.",
+    facts:
+      "Define quando a empresa que ganhou na Justiça um crédito tributário ainda sem valor apurado deve reconhecer a renda para o IRPJ e a CSLL. Acórdão publicado em 22/12/2026, ainda sem trânsito em julgado.",
+    date: "2026-12-09",
+    url: stjTema(1362),
+    areas: ["tributario"],
+    topic: "tributos-e-creditos",
+  },
+  {
+    id: "stj-tema-1427",
+    court: "STJ",
+    kind: "Tese",
+    label: "Tema 1427 dos repetitivos",
+    case: "REsp 2.223.487, REsp 2.244.357 e REsp 2.202.212",
+    text: "Os serviços odontológicos que envolvam procedimento cirúrgico enquadram-se no conceito de 'serviços hospitalares', para fins de aplicação dos percentuais reduzidos do art. 15, § 1º, III, 'a', e do art. 20, ambos da Lei n. 9.249/1995, na redação da Lei n. 11.727/2008, desde que a prestadora esteja organizada sob a forma de sociedade empresária e atenda às normas da Agência Nacional de Vigilância Sanitária.",
+    facts:
+      "Trata dos percentuais do IRPJ e da CSLL no lucro presumido para clínicas odontológicas. Acórdão publicado em 18/12/2026, ainda sem trânsito em julgado.",
+    date: "2026-12-09",
+    url: stjTema(1427),
+    areas: ["tributario"],
+    topic: "tributos-e-creditos",
+  },
+  {
+    id: "stj-tema-1412",
+    court: "STJ",
+    kind: "Tese",
+    label: "Tema 1412 dos repetitivos",
+    case: "REsp 2.221.794, REsp 2.221.800 e REsp 2.223.143",
+    text: "Descontos e bonificações concedidos pelo fornecedor ao varejista, vinculados à operação de compra e venda e, ainda que condicionados a contrapartidas comerciais inerentes à formação do preço, constituem parcelas redutoras do custo de aquisição, não compondo a base de cálculo do PIS e da Cofins devidas pelo adquirente; ressalvam-se, exclusivamente, as bonificações em dinheiro efetivamente percebidas como ingresso patrimonial novo, positivo e definitivo.",
+    facts:
+      "Trata dos acordos comerciais entre fornecedores e o varejo. Acórdão publicado em 16/12/2026, ainda sem trânsito em julgado.",
+    date: "2026-11-11",
+    url: stjTema(1412),
+    areas: ["tributario"],
+    topic: "tributos-e-creditos",
+  },
 
   // Execuções Fiscais
   {
@@ -197,6 +239,20 @@ export const precedents: Precedent[] = [
     areas: ["execucoes-fiscais"],
     topic: "defesas-na-execucao-fiscal",
   },
+  {
+    id: "stj-tema-1393",
+    court: "STJ",
+    kind: "Tese",
+    label: "Tema 1393 dos repetitivos",
+    case: "REsp 2.237.254 e REsp 2.227.141",
+    text: "O redirecionamento da execução fiscal contra o espólio ou os sucessores só é admitido quando o falecimento do contribuinte ocorrer depois de ele ter sido devidamente citado nos respectivos autos.",
+    facts:
+      "O STJ decidiu se a cobrança pode seguir contra o espólio ou os herdeiros quando o devedor morre antes de ser citado. Trânsito em julgado em 23/10/2026.",
+    date: "2026-08-20",
+    url: stjTema(1393),
+    areas: ["execucoes-fiscais"],
+    topic: "execucao-fiscal",
+  },
 
   // Agrário
   {
@@ -255,6 +311,20 @@ export const precedents: Precedent[] = [
     url: stjSumula(93),
     areas: ["agronegocio", "bancario"],
     topic: "credito-e-cpr",
+  },
+  {
+    id: "stj-tema-1145",
+    court: "STJ",
+    kind: "Tese",
+    label: "Tema 1145 dos repetitivos",
+    case: "REsp 1.905.573 e REsp 1.947.011",
+    text: "Ao produtor rural que exerça sua atividade de forma empresarial há mais de dois anos é facultado requerer a recuperação judicial, desde que esteja inscrito na Junta Comercial no momento em que formalizar o pedido recuperacional, independentemente do tempo de seu registro.",
+    facts:
+      "O STJ decidiu se o produtor com mais de dois anos de atividade, mas registrado há menos tempo na Junta Comercial, pode pedir recuperação judicial.",
+    date: "2022-06-22",
+    url: stjTema(1145),
+    areas: ["agronegocio"],
+    topic: "recuperacao-produtor-rural",
   },
 
   // Bancário
@@ -336,6 +406,34 @@ export const precedents: Precedent[] = [
     url: stjSumula(340),
     areas: ["previdenciario"],
     topic: "pensao-por-morte",
+  },
+  {
+    id: "stj-tema-1370",
+    court: "STJ",
+    kind: "Tese",
+    label: "Tema 1370 dos repetitivos",
+    case: "REsp 2.205.049, REsp 2.178.138 e REsp 2.225.369",
+    text: "1. A redação vigente do art. 103 da Lei 8.213/1991 é a conferida pela Lei n. 10.839/2004, que disciplina exclusivamente a decadência do direito de revisar o ato de concessão de benefício previdenciário; 2. O prazo decadencial para revisão do ato de concessão de benefício previdenciário é único, de 10 anos, contado do dia primeiro do mês seguinte ao do recebimento da primeira prestação, e não se suspende, não se interrompe, nem se renova pela formulação de pedido de revisão na via administrativa.",
+    facts:
+      "O STJ decidiu se o pedido administrativo de revisão abre um novo prazo de decadência. Acórdão publicado em 18/12/2026, ainda sem trânsito em julgado.",
+    date: "2026-12-03",
+    url: stjTema(1370),
+    areas: ["previdenciario"],
+    topic: "aposentadorias-e-revisoes",
+  },
+  {
+    id: "stj-tema-1352",
+    court: "STJ",
+    kind: "Tese",
+    label: "Tema 1352 dos repetitivos",
+    case: "REsp 2.189.004, REsp 2.188.858, REsp 2.171.338 e REsp 2.188.859",
+    text: 'A prorrogação do período de graça pelo prazo de 24 (vinte e quatro) meses, prevista no artigo 15, "caput", II e § 1º da Lei 8.213/1991, se incorpora ao patrimônio jurídico previdenciário do segurado do RGPS uma vez efetuado o pagamento de mais de 120 (cento e vinte) contribuições mensais sem interrupção que acarrete a perda da qualidade de segurado, admitindo-se sua utilização de forma permanente, sem limitação de reingressos no RGPS e independentemente de novo período contributivo.',
+    facts:
+      "Período de graça é o tempo em que a pessoa mantém a proteção do INSS sem contribuir. Acórdão publicado em 18/11/2026, ainda sem trânsito em julgado.",
+    date: "2026-11-11",
+    url: stjTema(1352),
+    areas: ["previdenciario"],
+    topic: "beneficios-e-bpc",
   },
 
   // Aéreo
@@ -469,6 +567,20 @@ export const precedents: Precedent[] = [
     areas: ["consumidor", "bancario"],
     topic: "produtos-e-servicos",
   },
+  {
+    id: "stj-tema-929",
+    court: "STJ",
+    kind: "Tese",
+    label: "Tema 929 dos repetitivos",
+    case: "REsp 1.963.770",
+    text: "(i) A restituição em dobro do indébito (art. 42, parágrafo único, do CDC) independe da natureza do elemento volitivo do fornecedor que realizou a cobrança indevida, sendo cabível quando a referida cobrança consubstanciar conduta contrária à boa-fé objetiva. (i.a) A demonstração da omissão ou da recusa do fornecedor - como, por exemplo, em resposta a pedido informal e prévio do consumidor apontando a irregularidade da cobrança - será indício suficiente para embasar a pretensão de repetição em dobro. (i.b) Caberá ao fornecedor, na contestação ou na fase instrutória do processo, demonstrar que não atuou em contrariedade à boa-fé objetiva, isto é, que não agiu de forma desleal ou descuidada. (i.c) Se houver divergência jurisprudencial em relação ao objeto da cobrança indevida ou a cláusula contratual em que se baseie for posteriormente declarada nula, configurar-se-á hipótese de engano justificável, excludente apta a afastar a incidência da sanção civil de repetição em dobro do indébito.",
+    facts:
+      "A Corte Especial definiu quando a cobrança indevida gera devolução em dobro ao consumidor. Acórdão publicado em 03/11/2026, ainda sem trânsito em julgado.",
+    date: "2026-09-15",
+    url: stjTema(929),
+    areas: ["consumidor", "bancario"],
+    topic: "cobranca-e-negativacao",
+  },
   // Temas só do blog: Direito Civil
   {
     id: "stj-sumula-37",
@@ -593,6 +705,20 @@ export const precedents: Precedent[] = [
     url: stfInteiroTeor(767270315),
     areas: ["trabalhista"],
     topic: "negociacao-coletiva",
+  },
+  {
+    id: "stj-tema-1334",
+    court: "STJ",
+    kind: "Tese",
+    label: "Tema 1334 dos repetitivos",
+    case: "REsp 2.126.604 e REsp 2.116.965",
+    text: "O vale-transporte pago em pecúnia integra, via de regra, a base de cálculo do Fundo de Garantia do Tempo de Serviço (FGTS).",
+    facts:
+      "Trata do vale-transporte pago em dinheiro pela empresa. Trânsito em julgado do REsp 2.126.604 em 18/12/2026.",
+    date: "2026-11-11",
+    url: stjTema(1334),
+    areas: ["trabalhista"],
+    topic: "acidente-fgts-competencia",
   },
   {
     id: "stj-sumula-82",
