@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1335 321" width="1335" height="321">
   <linearGradient id="ouro" x1="0" y1="0" x2="1335" y2="160" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#ecd9a4"/>
-    <stop offset="0.167" stop-color="#d9bd80"/>
-    <stop offset="0.333" stop-color="#f2e2b4"/>
-    <stop offset="0.5" stop-color="#dcc288"/>
-    <stop offset="0.667" stop-color="#f0dfae"/>
-    <stop offset="0.833" stop-color="#d9bd80"/>
-    <stop offset="1" stop-color="#ecd9a4"/>
+    <stop offset="0" stop-color="#a87b3c"/>
+    <stop offset="0.167" stop-color="#845a22"/>
+    <stop offset="0.333" stop-color="#b98a45"/>
+    <stop offset="0.5" stop-color="#8a5f26"/>
+    <stop offset="0.667" stop-color="#b08241"/>
+    <stop offset="0.833" stop-color="#845a22"/>
+    <stop offset="1" stop-color="#a87b3c"/>
   </linearGradient>
   <g fill="url(#ouro)" fill-rule="evenodd">
     <g transform="translate(-2 -2)">
