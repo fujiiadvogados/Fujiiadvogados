@@ -12,7 +12,6 @@ import {
 
 import officeImage from "@/assets/escritorio-ilustrativo.webp";
 import officeImage800 from "@/assets/escritorio-ilustrativo-800.webp";
-import { BrandMark } from "@/components/brand-mark";
 import { WhatsappIcon } from "@/components/brand-icons";
 import { AREAS } from "@/lib/areas";
 import { EXTERNAL_LINK, FIRM_NAME, whatsappLink } from "@/lib/site";
@@ -55,13 +54,7 @@ export function PremiumHero() {
           }}
         />
         <div className="relative">
-          <BrandMark
-            variant="logo-reverse"
-            alt={FIRM_NAME}
-            priority
-            className="h-14 w-auto sm:h-16"
-          />
-          <p className="mt-8 text-xs tracking-[0.32em] text-[#c9a24b] uppercase">
+          <p className="text-xs tracking-[0.32em] text-[#c9a24b] uppercase">
             FUJII ADVOCACIA &amp; CONSULTORIA JURÍDICA
           </p>
 
