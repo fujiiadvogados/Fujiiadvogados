@@ -121,7 +121,7 @@
 :root {
   --radius: 0.5rem;
   /* Marfim (do logotipo), azul-marinho de autoridade e laranja terracota de destaque.
-     Os tokens --gold* guardam o laranja; o dourado ficou só no logotipo, que tem cores próprias no SVG. */
+     Design premium aprovado: tokens --gold* em dourado, combinando com o logotipo existente. */
   --background: oklch(0.985 0.008 87);
   --foreground: oklch(0.25 0.04 255);
   --card: oklch(0.995 0.004 88);
@@ -132,39 +132,39 @@
   /* Fundo do carrossel no celular, onde a foto termina. */
   --hero-base: oklch(0.2 0.05 255);
   /* Botão principal do carrossel: laranja terracota, igual em todas as telas e nos dois temas. */
-  --hero-cta: #d97757;
-  --hero-cta-hover: #e48c6f;
+  --hero-cta: oklch(0.78 0.11 86);
+  --hero-cta-hover: oklch(0.84 0.1 88);
   /* Texto laranja sobre a foto escura: um pouco mais claro, para manter o contraste. */
-  --hero-eyebrow: oklch(0.82 0.09 42);
+  --hero-eyebrow: oklch(0.84 0.1 88);
   --primary-foreground: oklch(0.985 0.008 87);
   --secondary: oklch(0.955 0.014 88);
   --secondary-foreground: oklch(0.3 0.065 255);
   --muted: oklch(0.955 0.012 88);
   --muted-foreground: oklch(0.46 0.03 255);
-  --accent: #d97757;
+  --accent: oklch(0.55 0.1 80);
   --accent-foreground: oklch(0.985 0.008 87);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.88 0.018 82);
   --input: oklch(0.88 0.018 82);
-  --ring: #d97757;
-  --gold: #d97757;
-  --gold-soft: oklch(0.93 0.035 45);
+  --ring: oklch(0.55 0.1 80);
+  --gold: oklch(0.72 0.11 85);
+  --gold-soft: oklch(0.93 0.04 88);
   /* O mesmo laranja, mais escuro: texto pequeno sobre fundo claro precisa de contraste ≥ 4,5:1 */
-  --gold-ink: oklch(0.52 0.13 38.8);
+  --gold-ink: oklch(0.47 0.09 78);
   --whatsapp: oklch(0.62 0.16 150);
   /* Verde mais escuro para fundos com texto branco (contraste ≥ 4,5:1) */
   --whatsapp-strong: oklch(0.5 0.13 150);
   --gradient-gold: linear-gradient(
     100deg,
-    oklch(0.54 0.13 38.8),
-    #d97757,
-    oklch(0.52 0.13 38.8)
+    oklch(0.55 0.1 80),
+    oklch(0.76 0.11 86),
+    oklch(0.52 0.1 78)
   );
   --gradient-veil: linear-gradient(180deg, oklch(0.99 0.005 88), oklch(0.95 0.014 92));
   --gradient-halo: radial-gradient(
     ellipse 70% 55% at 50% 0%,
-    oklch(0.93 0.035 45 / 0.55),
+    oklch(0.93 0.04 88 / 0.55),
     transparent 70%
   );
   --gradient-image-veil: linear-gradient(180deg, transparent 45%, oklch(0.26 0.065 255 / 0.24));
@@ -202,16 +202,16 @@
   --secondary-foreground: oklch(0.96 0.01 87);
   --muted: oklch(0.3 0.03 255);
   --muted-foreground: oklch(0.76 0.018 87);
-  --accent: oklch(0.74 0.12 39);
+  --accent: oklch(0.78 0.11 86);
   --accent-foreground: oklch(0.18 0.025 255);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.74 0.12 39);
-  --gold: oklch(0.74 0.12 39);
-  --gold-soft: oklch(0.4 0.07 39);
-  --gold-ink: oklch(0.82 0.09 42);
+  --ring: oklch(0.78 0.11 86);
+  --gold: oklch(0.78 0.11 86);
+  --gold-soft: oklch(0.4 0.06 82);
+  --gold-ink: oklch(0.84 0.1 88);
   --whatsapp: oklch(0.68 0.16 150);
   --whatsapp-strong: oklch(0.5 0.13 150);
   --chart-1: oklch(0.488 0.243 264.376);
