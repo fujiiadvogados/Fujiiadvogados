@@ -55,6 +55,8 @@ export function pageHead({
     meta: [
       { title },
       { name: "description", content: summary },
+      // Explícito para o Google não manter classificação antiga (soft 404/noindex) de páginas públicas.
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: title },
       { property: "og:description", content: summary },
       { property: "og:type", content: type },
