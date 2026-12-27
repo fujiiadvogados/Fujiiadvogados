@@ -13,7 +13,6 @@ import {
   PHONE_LABEL,
   WHATSAPP_LINK,
 } from "@/lib/site";
-import { WhatsappIcon } from "@/components/brand-icons";
 import { BrandMark } from "@/components/brand-mark";
 import { Tilt } from "@/components/tilt";
 import { SocialLinks } from "@/components/social-links";
@@ -45,9 +44,7 @@ export function SiteFooter() {
               </Tilt>
             </Link>
             <div>
-              <p className="text-sm font-semibold text-[#f5efe3]">
-                Dr. Domingos D. S. Fujii - Advogado - OAB/MT n.° 38237/O
-              </p>
+              <p className="text-sm font-semibold text-[#f5efe3]"><span className="inline-flex flex-wrap items-baseline gap-x-2"><span className="whitespace-nowrap">Dr. Domingos D. S. Fujii</span><span className="whitespace-nowrap">- Advogado -</span><span className="whitespace-nowrap">OAB/MT n.° 38237/O</span></span></p>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-[#f5efe3]/75">
                 Atendimento presencial em Cuiabá (MT), mediante agendamento, e atendimento remoto
                 por videoconferência para todo o Brasil.
@@ -94,8 +91,7 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   className={linkClass}
                 >
-                  <WhatsappIcon className="h-4 w-4 shrink-0" />
-                  WhatsApp
+                  WhatsApp {PHONE_LABEL}
                 </a>
               </li>
               <li>

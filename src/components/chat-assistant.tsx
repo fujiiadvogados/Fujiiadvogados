@@ -114,7 +114,7 @@ const POLL_CLOSED_MS = 30000;
 
 const ATTEND = `Fale agora com a nossa equipe pelo WhatsApp ${PHONE_LABEL}. Atendemos ${OFFICE_HOURS.charAt(0).toLowerCase()}${OFFICE_HOURS.slice(1)}`;
 
-/** Botões flutuantes (WhatsApp e Chat): pílula com ícone e rótulo, mesmo tamanho nos dois. */
+/** Contato único (WhatsApp e Chat) em seção da página, sem ícones flutuantes. */
 const pillClass =
   "inline-flex h-14 min-w-[8.5rem] items-center justify-center gap-2 rounded-full px-5 text-base font-medium tracking-wide shadow-[var(--shadow-lift)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold max-sm:h-11 max-sm:min-w-0 max-sm:gap-1.5 max-sm:px-3.5 max-sm:text-[0.8125rem] max-sm:tracking-normal short:h-11 short:min-w-0 short:gap-1.5 short:px-3.5 short:text-[0.8125rem]";
 
@@ -122,7 +122,7 @@ const chipClass =
   "inline-flex min-h-10 items-center rounded-full border border-primary/20 bg-card px-3.5 py-1.5 text-left text-sm text-primary transition-colors duration-200 hover:border-gold hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
 /**
- * Chat de atendimento: botões flutuantes no canto inferior direito (WhatsApp e chat). Sem atalhos:
+ * Chat de atendimento: seção única de contato na página (WhatsApp e chat), sem flutuantes. Sem atalhos:
  * o visitante escreve direto no campo de mensagem. Agendamento e WhatsApp seguem disponíveis
  * quando a própria conversa pede (por exemplo, "quero marcar um horário").
  */
@@ -632,10 +632,11 @@ export function ChatAssistant() {
 
   return (
     <>
-      <aside
-        aria-label="Atendimento rápido"
-        className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex items-center gap-3 max-sm:right-[max(0.75rem,env(safe-area-inset-right))] max-sm:bottom-[max(0.75rem,env(safe-area-inset-bottom))] max-sm:gap-2 short:right-[max(0.75rem,env(safe-area-inset-right))] short:bottom-[max(0.75rem,env(safe-area-inset-bottom))] short:gap-2"
-      >
+      <section aria-label="Entre em contato" className="mx-auto w-full max-w-6xl px-5 py-14">
+        <div className="flex flex-col items-center gap-5 rounded-3xl border border-[#c9a24b]/35 bg-[#07090d] px-6 py-10 text-center text-[#f5efe3]">
+          <h2 className="font-display text-3xl">Entre em contato</h2>
+          <p className="max-w-xl text-sm text-[#f5efe3]/75">Escolha um canal para falar com o escritório: WhatsApp ou chat do site.</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
         <a
           href={WHATSAPP_LINK}
           {...EXTERNAL_LINK}
@@ -679,7 +680,9 @@ export function ChatAssistant() {
             </span>
           )}
         </button>
-      </aside>
+          </div>
+        </div>
+      </section>
 
       {open && (
         <section
@@ -689,7 +692,7 @@ export function ChatAssistant() {
           onKeyDown={(e) => {
             if (e.key === "Escape") closePanel();
           }}
-          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] z-50 flex h-[min(42rem,calc(100dvh-7rem))] w-[min(27rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background text-foreground shadow-[var(--shadow-lift)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 max-sm:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.75rem)]"
+          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex h-[min(42rem,calc(100dvh-7rem))] w-[min(27rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background text-foreground shadow-[var(--shadow-lift)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 "
         >
           <header className="flex items-start justify-between gap-3 bg-primary px-4 py-3 text-primary-foreground">
             <div>

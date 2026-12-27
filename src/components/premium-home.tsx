@@ -105,9 +105,7 @@ className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090d]/
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#c9a24b]/30 pt-6 text-sm text-[#f5efe3]/85">
-            <p className="font-semibold text-[#f5efe3]">
-              Dr. Domingos D. S. Fujii - Advogado - OAB/MT n.° 38237/O
-            </p>
+            <p className="font-semibold text-[#f5efe3]"><span className="inline-flex flex-wrap items-baseline gap-x-2"><span className="whitespace-nowrap">Dr. Domingos D. S. Fujii</span><span className="whitespace-nowrap">- Advogado -</span><span className="whitespace-nowrap">OAB/MT n.° 38237/O</span></span></p>
             <p>Escritório virtual · presencial em Cuiabá (MT) mediante agendamento</p>
           </div>
         </div>
@@ -283,7 +281,7 @@ export function OfficeScene() {
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#f5efe3]/80">
             O atendimento é remoto e, quando o caso pede, presencial em Cuiabá (MT), sempre mediante
-            agendamento. Responsável técnico: Dr. Domingos D. S. Fujii - Advogado - OAB/MT n.° 38237/O.
+            agendamento. Responsável técnico: <span className="inline-flex flex-wrap items-baseline gap-x-2"><span className="whitespace-nowrap">Dr. Domingos D. S. Fujii</span><span className="whitespace-nowrap">- Advogado -</span><span className="whitespace-nowrap">OAB/MT n.° 38237/O</span></span>.
           </p>
           <ul className="mt-6 space-y-2 text-sm leading-relaxed text-[#f5efe3]/80">
             <li>Pós-graduado em Direito Tributário e Processo Tributário</li>

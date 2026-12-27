@@ -79,18 +79,6 @@ export function SiteHeader() {
               />
             </Link>
 
-            {/* WhatsApp no cabeçalho até 1366 px (rótulo a partir de 768 px, para caber ao lado do botão de contato); o botão flutuante aparece em todas as telas */}
-            <a
-              href={WHATSAPP_LINK}
-              {...EXTERNAL_LINK}
-              aria-label="Conversar no WhatsApp (abre em nova aba)"
-              className="wa-react inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-whatsapp-strong/50 px-0 text-sm font-medium text-whatsapp-strong transition-colors hover:bg-secondary md:px-4 min-[1366px]:hidden"
-            >
-              <WhatsappIcon className="h-5 w-5" />
-              <span aria-hidden="true" className="hidden md:inline">
-                WhatsApp
-              </span>
-            </a>
 
             <button
               ref={toggleRef}
