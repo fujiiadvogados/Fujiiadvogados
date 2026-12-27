@@ -5,6 +5,7 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { AREAS } from "@/lib/areas";
 import { EXTERNAL_LINK, FIRM_NAME, NAV, WHATSAPP_LINK } from "@/lib/site";
 import { WhatsappIcon } from "@/components/brand-icons";
+import { BrandMark } from "@/components/brand-mark";
 
 const MENU_ID = "menu-mobile";
 const DESKTOP_MIN_WIDTH = 1280;
@@ -57,7 +58,7 @@ export function SiteHeader() {
             aria-label={`${FIRM_NAME} — página inicial`}
             className="-m-1 inline-flex min-w-0 items-center rounded-md p-1"
           >
-            <span className="font-display text-base leading-tight tracking-[0.08em] text-primary uppercase sm:text-xl">FUJII ADVOCACIA <span className="text-gold-ink">&amp;</span> CONSULTORIA JURÍDICA</span>
+            <BrandMark variant="logo-reverse" priority className="h-11 w-auto sm:h-14" />
           </Link>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -230,7 +231,7 @@ function MobileMenu({ open, onClose }: MobileMenuProps) {
           aria-label={`${FIRM_NAME} — página inicial`}
           className="-m-1 inline-flex rounded-md p-1"
         >
-          <span className="font-display text-base leading-tight tracking-[0.08em] text-primary uppercase sm:text-xl">FUJII ADVOCACIA <span className="text-gold-ink">&amp;</span> CONSULTORIA JURÍDICA</span>
+          <BrandMark variant="logo-reverse" priority className="h-11 w-auto sm:h-14" />
         </Link>
         <button
           ref={closeRef}
