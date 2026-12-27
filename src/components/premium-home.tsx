@@ -19,7 +19,7 @@ import { EXTERNAL_LINK, FIRM_NAME, whatsappLink } from "@/lib/site";
 
 /*
  * Home escura/mascarada aprovada pelo Dr. Domingos: fundo quase preto/dourado,
- * escritório (imagem ilustrativa) dentro das letras FUJII, janela de luz que
+ * escritório (imagem ilustrativa), nome só no topo, janela de luz que
  * segue cursor/toque e botão "Revelar o escritório". Logo existente, placa
  * OAB/MT nº 38237/O, WhatsApp e chat do site mantidos (chat no index).
  * Ética OAB: informativo, sem promessa de resultado.
@@ -65,40 +65,32 @@ export function PremiumHero() {
             FUJII ADVOCACIA &amp; CONSULTORIA JURÍDICA
           </p>
 
-          {/* FUJII mascarado: imagem do escritório dentro das letras */}
-          <div className="relative mt-4 select-none" aria-hidden="true">
+          {/* Imagem ilustrativa do escritório, sem duplicidade do nome */}
+          <figure className="relative mt-8 overflow-hidden rounded-2xl border border-[#c9a24b]/30">
             <img
               src={officeImage}
               srcSet={`${officeImage800} 800w, ${officeImage} 1600w`}
               sizes="(max-width: 640px) 100vw, 80rem"
-              alt=""
+              alt="Sala de atendimento presencial — imagem ilustrativa"
               width={1600}
               height={900}
               loading="eager"
               fetchPriority="high"
               decoding="async"
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none ${
-                revealed ? "opacity-90" : "opacity-0"
+              className={`h-[clamp(14rem,38vw,26rem)] w-full object-cover transition duration-700 motion-reduce:transition-none ${
+                revealed ? "opacity-100" : "opacity-70"
               }`}
             />
-            <p
-              className="relative text-[clamp(4.5rem,19vw,15rem)] leading-[0.9] font-semibold tracking-[0.04em]"
-              style={
-                revealed
-                  ? { color: "rgba(245,239,227,0.92)", textShadow: "0 2px 30px rgba(0,0,0,0.8)" }
-                  : {
-                      backgroundImage: `url(${officeImage})`,
-                      backgroundSize: "cover",
-                      backgroundPosition: `${light.x}% ${light.y}%`,
-                      WebkitBackgroundClip: "text",
-                      backgroundClip: "text",
-                      color: "transparent",
-                    }
-              }
-            >
-              FUJII
-            </p>
-          </div>
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090d]/80 via-transparent to-transparent transition-opacity duration-700 motion-reduce:transition-none ${
+                revealed ? "opacity-40" : "opacity-100"
+              }`}
+            />
+            <figcaption className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs text-[#f5efe3]">
+              Imagem ilustrativa
+            </figcaption>
+          </figure>
 
           <h1 className="mt-6 max-w-2xl text-3xl leading-tight text-balance sm:text-5xl">
             Quando o direito vira urgência, a estratégia decide.
