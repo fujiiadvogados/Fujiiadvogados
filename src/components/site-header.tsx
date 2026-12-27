@@ -58,7 +58,7 @@ export function SiteHeader() {
             aria-label={`${FIRM_NAME} — página inicial`}
             className="-m-1 inline-flex min-w-0 items-center rounded-md p-1"
           >
-            <BrandMark variant="logo-reverse" priority className="h-11 w-auto sm:h-14" />
+            <BrandMark variant="logo-reverse" priority className="h-14 w-auto [filter:brightness(1.18)_contrast(1.12)_drop-shadow(0_0_12px_rgba(201,162,75,0.35))] sm:h-16" />
           </Link>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -231,7 +231,7 @@ function MobileMenu({ open, onClose }: MobileMenuProps) {
           aria-label={`${FIRM_NAME} — página inicial`}
           className="-m-1 inline-flex rounded-md p-1"
         >
-          <BrandMark variant="logo-reverse" priority className="h-11 w-auto sm:h-14" />
+          <BrandMark variant="logo-reverse" priority className="h-14 w-auto [filter:brightness(1.18)_contrast(1.12)_drop-shadow(0_0_12px_rgba(201,162,75,0.35))] sm:h-16" />
         </Link>
         <button
           ref={closeRef}

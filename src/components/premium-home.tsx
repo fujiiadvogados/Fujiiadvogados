@@ -4,8 +4,6 @@ import {
   ArrowRight,
   BookOpen,
   CalendarCheck,
-  Eye,
-  EyeOff,
   FileSearch,
   MessagesSquare,
 } from "lucide-react";
@@ -18,14 +16,13 @@ import { EXTERNAL_LINK, FIRM_NAME, whatsappLink } from "@/lib/site";
 
 /*
  * Home escura/mascarada aprovada pelo Dr. Domingos: fundo quase preto/dourado,
- * escritório (imagem ilustrativa), nome só no topo, janela de luz que
- * segue cursor/toque e botão "Revelar o escritório". Logo existente, placa
- * OAB/MT nº 38237/O, WhatsApp e chat do site mantidos (chat no index).
+ * escritório, nome só no topo e janela de luz que segue cursor/toque.
+ * Logo existente, Dr. Domingos D. S. Fujii - Advogado - OAB/MT n.° 38237/O,
+ * WhatsApp e chat do site mantidos (chat no index).
  * Ética OAB: informativo, sem promessa de resultado.
  */
 
 export function PremiumHero() {
-  const [revealed, setRevealed] = useState(false);
   const [light, setLight] = useState({ x: 50, y: 42 });
   const frameRef = useRef<HTMLDivElement>(null);
 
@@ -58,31 +55,24 @@ export function PremiumHero() {
             FUJII ADVOCACIA &amp; CONSULTORIA JURÍDICA
           </p>
 
-          {/* Imagem ilustrativa do escritório, sem duplicidade do nome */}
+          {/* Escritório, sem duplicidade do nome */}
           <figure className="relative mt-8 overflow-hidden rounded-2xl border border-[#c9a24b]/30">
             <img
               src={officeImage}
               srcSet={`${officeImage800} 800w, ${officeImage} 1600w`}
               sizes="(max-width: 640px) 100vw, 80rem"
-              alt="Sala de atendimento presencial — imagem ilustrativa"
+              alt="Sala de atendimento presencial"
               width={1600}
               height={900}
               loading="eager"
               fetchPriority="high"
               decoding="async"
-              className={`h-[clamp(14rem,38vw,26rem)] w-full object-cover transition duration-700 motion-reduce:transition-none ${
-                revealed ? "opacity-100" : "opacity-70"
-              }`}
+className="h-[clamp(14rem,38vw,26rem)] w-full object-cover"
             />
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090d]/80 via-transparent to-transparent transition-opacity duration-700 motion-reduce:transition-none ${
-                revealed ? "opacity-40" : "opacity-100"
-              }`}
+className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090d]/70 via-transparent to-transparent"
             />
-            <figcaption className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs text-[#f5efe3]">
-              Imagem ilustrativa
-            </figcaption>
           </figure>
 
           <h1 className="mt-6 max-w-2xl text-3xl leading-tight text-balance sm:text-5xl">
@@ -102,21 +92,8 @@ export function PremiumHero() {
               className="wa-react inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c9a24b] px-7 text-sm font-semibold text-[#14100a] transition duration-200 hover:bg-[#dbb45e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24b] motion-safe:hover:-translate-y-0.5"
             >
               <WhatsappIcon className="h-4 w-4" />
-              Falar no WhatsApp
+              Agendar atendimento no WhatsApp
             </a>
-            <button
-              type="button"
-              onClick={() => setRevealed((v) => !v)}
-              aria-pressed={revealed}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white/5 px-7 text-sm font-medium ring-1 ring-[#c9a24b]/50 backdrop-blur-md ring-inset transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24b]"
-            >
-              {revealed ? (
-                <EyeOff className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Eye className="h-4 w-4" aria-hidden="true" />
-              )}
-              {revealed ? "Recolocar a máscara" : "Revelar o escritório"}
-            </button>
             <Link
               to="/"
               hash="areas"
@@ -128,12 +105,10 @@ export function PremiumHero() {
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#c9a24b]/30 pt-6 text-sm text-[#f5efe3]/85">
-            <p>
-              <span className="font-semibold text-[#f5efe3]">Dr. Domingos Fujii</span> — Advogado ·
-              OAB/MT nº 38237/O
+            <p className="font-semibold text-[#f5efe3]">
+              Dr. Domingos D. S. Fujii - Advogado - OAB/MT n.° 38237/O
             </p>
             <p>Escritório virtual · presencial em Cuiabá (MT) mediante agendamento</p>
-            <p className="text-xs text-[#f5efe3]/60">Imagem do escritório meramente ilustrativa.</p>
           </div>
         </div>
       </div>
@@ -293,16 +268,13 @@ export function OfficeScene() {
             src={officeImage800}
             srcSet={`${officeImage800} 800w, ${officeImage} 1600w`}
             sizes="(max-width: 1024px) 100vw, 40rem"
-            alt="Sala de atendimento presencial — imagem ilustrativa"
+            alt="Sala de atendimento presencial"
             width={1600}
             height={900}
             loading="lazy"
             decoding="async"
             className="h-auto w-full object-cover"
           />
-          <figcaption className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs text-[#f5efe3]">
-            Imagem ilustrativa
-          </figcaption>
         </figure>
         <div>
           <p className="text-xs tracking-[0.28em] text-[#c9a24b] uppercase">O escritório</p>
@@ -311,7 +283,7 @@ export function OfficeScene() {
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#f5efe3]/80">
             O atendimento é remoto e, quando o caso pede, presencial em Cuiabá (MT), sempre mediante
-            agendamento. Responsável técnico: Dr. Domingos Fujii, advogado, OAB/MT nº 38237/O.
+            agendamento. Responsável técnico: Dr. Domingos D. S. Fujii - Advogado - OAB/MT n.° 38237/O.
           </p>
           <ul className="mt-6 space-y-2 text-sm leading-relaxed text-[#f5efe3]/80">
             <li>Pós-graduado em Direito Tributário e Processo Tributário</li>
@@ -362,6 +334,25 @@ export function HowItWorks() {
             </li>
           ))}
         </ol>
+        <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-[#c9a24b]/50 bg-white/[0.04] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <h3 className="text-2xl">Precisa de orientação sobre o seu caso?</h3>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#f5efe3]/80">
+              Descreva a situação com sigilo. O escritório analisa prazos e documentos e explica
+              os caminhos possíveis, sem promessa de resultado.
+            </p>
+          </div>
+          <a
+            href={whatsappLink(
+              "Olá! Gostaria de agendar um atendimento com a Fujii Advocacia & Consultoria Jurídica.",
+            )}
+            {...EXTERNAL_LINK}
+            className="wa-react inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#c9a24b] px-7 text-sm font-semibold text-[#14100a] transition-colors hover:bg-[#dbb45e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24b]"
+          >
+            <WhatsappIcon className="h-4 w-4" />
+            Agendar no WhatsApp
+          </a>
+        </div>
         <p className="mt-10 max-w-3xl text-xs leading-relaxed text-[#f5efe3]/65">
           Conteúdo informativo, conforme o Código de Ética e Disciplina da OAB e o Provimento nº
           205/2021. Não há promessa de resultado; cada situação exige análise individual. Dados

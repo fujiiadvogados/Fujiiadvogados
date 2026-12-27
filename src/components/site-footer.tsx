@@ -29,11 +29,11 @@ const linkClass = "inline-flex min-h-11 items-center gap-2.5 transition-colors h
 
 export function SiteFooter() {
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="border-t border-[#c9a24b]/30 bg-[#07090d] text-[#f5efe3]">
       <div className="mx-auto w-full max-w-[80rem] px-[5vw] py-14 sm:px-8 sm:py-16 xl:px-12">
         <div className="grid gap-10 sm:grid-cols-2">
           {/* Faixa da marca em largura total: a assinatura horizontal ganha espaço próprio */}
-          <div className="grid gap-6 border-b border-primary-foreground/15 pb-10 sm:col-span-2 lg:grid-cols-[minmax(0,26rem)_1fr] lg:items-center lg:gap-16">
+          <div className="grid gap-6 border-b border-[#c9a24b]/25 pb-10 sm:col-span-2 lg:grid-cols-[minmax(0,26rem)_1fr] lg:items-center lg:gap-16">
             <Link
               to="/"
               aria-label={`${FIRM_NAME} — página inicial`}
@@ -41,15 +41,18 @@ export function SiteFooter() {
             >
               {/* Versão em dourado claro da marca: contraste adequado sobre o azul-marinho */}
               <Tilt maxDeg={3}>
-                <BrandMark variant="logo-reverse" className="h-auto w-full" />
+                <BrandMark variant="logo-reverse" className="h-auto w-full [filter:brightness(1.18)_contrast(1.12)_drop-shadow(0_0_14px_rgba(201,162,75,0.35))]" />
               </Tilt>
             </Link>
             <div>
-              <p className="max-w-md text-sm leading-relaxed text-primary-foreground/75">
+              <p className="text-sm font-semibold text-[#f5efe3]">
+                Dr. Domingos D. S. Fujii - Advogado - OAB/MT n.° 38237/O
+              </p>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-[#f5efe3]/75">
                 Atendimento presencial em Cuiabá (MT), mediante agendamento, e atendimento remoto
                 por videoconferência para todo o Brasil.
               </p>
-              <address className="mt-5 text-sm leading-relaxed text-primary-foreground/85 not-italic">
+              <address className="mt-5 text-sm leading-relaxed text-[#f5efe3]/85 not-italic">
                 {ADDRESS_LINES.map((line) => (
                   <span key={line} className="block">
                     {line}
@@ -113,16 +116,16 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 space-y-3 border-t border-primary-foreground/15 pt-6 text-xs leading-relaxed text-primary-foreground/70">
+        <div className="mt-12 space-y-3 border-t border-[#c9a24b]/25 pt-6 text-xs leading-relaxed text-[#f5efe3]/70">
           <p>
-            <strong className="font-medium text-primary-foreground">Aviso OAB:</strong> este site
+            <strong className="font-medium text-[#f5efe3]">Aviso OAB:</strong> este site
             tem caráter meramente informativo, sem captação de clientela, mercantilização da
             profissão ou promessa de resultados, em conformidade com o Código de Ética e Disciplina
             da OAB e com o Provimento nº 205/2021 do Conselho Federal da OAB. O conteúdo publicado
             não constitui consulta ou parecer jurídico; cada caso exige análise individual.
           </p>
           <p id={LGPD_NOTICE_ID} className="scroll-mt-24">
-            <strong className="font-medium text-primary-foreground">Aviso LGPD:</strong> os dados
+            <strong className="font-medium text-[#f5efe3]">Aviso LGPD:</strong> os dados
             pessoais enviados por WhatsApp, redes sociais, chat do site, e-mail ou formulário são
             tratados exclusivamente para contato e eventual prestação de serviços advocatícios, com
             base no art. 7º da Lei nº 13.709/2018 (LGPD), protegidos por sigilo profissional e não
