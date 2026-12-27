@@ -221,7 +221,7 @@ function Index() {
                   <a
                     href={WHATSAPP_LINK}
                     {...EXTERNAL_LINK}
-                    className="inline-flex min-h-11 items-center gap-2.5 hover:text-gold-ink"
+                    className="inline-flex min-h-11 items-center gap-2.5 text-white hover:text-white"
                   >
                     <WhatsappIcon className="h-4 w-4 text-whatsapp-strong" />
                     WhatsApp
