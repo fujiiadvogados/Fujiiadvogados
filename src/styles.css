@@ -133,35 +133,30 @@
   /* Fundo do carrossel no celular, onde a foto termina. */
   --hero-base: oklch(0.2 0.05 255);
   /* Botão principal do carrossel: laranja terracota, igual em todas as telas e nos dois temas. */
-  --hero-cta: oklch(0.78 0.11 86);
-  --hero-cta-hover: oklch(0.84 0.1 88);
+  --hero-cta: #c9a24b;
+  --hero-cta-hover: #dbb45e;
   /* Texto laranja sobre a foto escura: um pouco mais claro, para manter o contraste. */
-  --hero-eyebrow: oklch(0.84 0.1 88);
+  --hero-eyebrow: #dbb45e;
   --primary-foreground: oklch(0.18 0.03 255);
   --secondary: oklch(0.26 0.03 255);
   --secondary-foreground: oklch(0.96 0.01 87);
   --muted: oklch(0.26 0.028 255);
   --muted-foreground: oklch(0.78 0.018 87);
-  --accent: oklch(0.78 0.11 86);
+  --accent: #c9a24b;
   --accent-foreground: oklch(0.16 0.025 255);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.8 0.11 86);
-  --gold: oklch(0.78 0.11 86);
+  --ring: #c9a24b;
+  --gold: #c9a24b;
   --gold-soft: oklch(0.34 0.055 82);
   /* O mesmo laranja, mais escuro: texto pequeno sobre fundo claro precisa de contraste ≥ 4,5:1 */
-  --gold-ink: oklch(0.84 0.1 88);
+  --gold-ink: #dbb45e;
   --whatsapp: oklch(0.62 0.16 150);
   /* Verde mais escuro para fundos com texto branco (contraste ≥ 4,5:1) */
   --whatsapp-strong: oklch(0.72 0.15 150);
-  --gradient-gold: linear-gradient(
-    100deg,
-    oklch(0.55 0.1 80),
-    oklch(0.76 0.11 86),
-    oklch(0.52 0.1 78)
-  );
+  --gradient-gold: linear-gradient(100deg, #a9853a, #c9a24b 50%, #dbb45e);
   --gradient-veil: linear-gradient(180deg, oklch(0.18 0.028 255), oklch(0.14 0.022 255));
   --gradient-halo: radial-gradient(ellipse 70% 55% at 50% 0%, oklch(0.4 0.06 82 / 0.35), transparent 70%);
   --gradient-image-veil: linear-gradient(180deg, transparent 45%, oklch(0.26 0.065 255 / 0.24));
@@ -178,7 +173,7 @@
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.19 0.028 255);
   --sidebar-foreground: oklch(0.96 0.01 87);
-  --sidebar-primary: oklch(0.78 0.11 86);
+  --sidebar-primary: #c9a24b;
   --sidebar-primary-foreground: oklch(0.16 0.025 255);
   --sidebar-accent: oklch(0.26 0.03 255);
   --sidebar-accent-foreground: oklch(0.96 0.01 87);
@@ -199,16 +194,16 @@
   --secondary-foreground: oklch(0.96 0.01 87);
   --muted: oklch(0.3 0.03 255);
   --muted-foreground: oklch(0.76 0.018 87);
-  --accent: oklch(0.78 0.11 86);
+  --accent: #c9a24b;
   --accent-foreground: oklch(0.18 0.025 255);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.78 0.11 86);
-  --gold: oklch(0.78 0.11 86);
+  --ring: #c9a24b;
+  --gold: #c9a24b;
   --gold-soft: oklch(0.4 0.06 82);
-  --gold-ink: oklch(0.84 0.1 88);
+  --gold-ink: #dbb45e;
   --whatsapp: oklch(0.68 0.16 150);
   --whatsapp-strong: oklch(0.5 0.13 150);
   --chart-1: oklch(0.488 0.243 264.376);
