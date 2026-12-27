@@ -89,7 +89,7 @@ export function SiteFooter() {
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={linkClass}
+                  className={`${linkClass} text-white hover:text-white`}
                 >
                   WhatsApp {PHONE_LABEL}
                 </a>

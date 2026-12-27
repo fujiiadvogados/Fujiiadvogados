@@ -89,7 +89,7 @@ className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090d]/
                 "Olá! Gostaria de agendar um atendimento com a Fujii Advocacia & Consultoria Jurídica.",
               )}
               {...EXTERNAL_LINK}
-              className="wa-react inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#a87b3c] px-7 text-sm font-semibold text-[#14100a] transition duration-200 hover:bg-[#b98a45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c] motion-safe:hover:-translate-y-0.5"
+              className="wa-react inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#a87b3c] px-7 text-sm font-semibold text-white transition duration-200 hover:bg-[#b98a45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c] motion-safe:hover:-translate-y-0.5"
             >
               <WhatsappIcon className="h-4 w-4" />
               Agendar atendimento no WhatsApp
@@ -225,7 +225,7 @@ export function PainSelector() {
                 `Olá! Minha situação é: ${selected.label.toLowerCase()}. Gostaria de informações sobre atendimento em ${area?.title ?? "uma área do escritório"}.`,
               )}
               {...EXTERNAL_LINK}
-              className="wa-react inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#a87b3c] px-6 text-sm font-semibold text-[#14100a] transition-colors hover:bg-[#b98a45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c]"
+              className="wa-react inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#a87b3c] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#b98a45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c]"
             >
               <WhatsappIcon className="h-4 w-4" />
               Conversar no WhatsApp
@@ -345,7 +345,7 @@ export function HowItWorks() {
               "Olá! Gostaria de agendar um atendimento com a Fujii Advocacia & Consultoria Jurídica.",
             )}
             {...EXTERNAL_LINK}
-            className="wa-react inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#a87b3c] px-7 text-sm font-semibold text-[#14100a] transition-colors hover:bg-[#b98a45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c]"
+            className="wa-react inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#a87b3c] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#b98a45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c]"
           >
             <WhatsappIcon className="h-4 w-4" />
             Agendar no WhatsApp
