@@ -118,7 +118,7 @@ const chipClass =
   "inline-flex min-h-10 items-center rounded-full border border-primary/20 bg-card px-3.5 py-1.5 text-left text-sm text-primary transition-colors duration-200 hover:border-gold hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
 /**
- * Chat de atendimento: seção única de contato na página (WhatsApp e chat), sem flutuantes. Sem atalhos:
+ * Chat de atendimento: aberto pelo botão Chat no topo (WhatsApp também no topo), sem flutuantes e sem seção final de contato. Sem atalhos:
  * o visitante escreve direto no campo de mensagem. Agendamento e WhatsApp seguem disponíveis
  * quando a própria conversa pede (por exemplo, "quero marcar um horário").
  */
@@ -621,16 +621,6 @@ export function ChatAssistant() {
 
   return (
     <>
-      <section aria-label="Entre em contato" className="mx-auto w-full max-w-6xl px-5 py-14">
-        <div className="flex flex-col items-center gap-3 rounded-3xl border border-[#a87b3c]/35 bg-[#07090d] px-6 py-10 text-center text-[#f5efe3]">
-          <h2 className="font-display text-3xl">Entre em contato</h2>
-          <p className="max-w-xl text-sm text-[#f5efe3]/75">
-            Fale com o escritório pelos botões <strong className="text-gold-ink">WhatsApp</strong> e{" "}
-            <strong className="text-gold-ink">Chat</strong> no topo da página, ou pelo WhatsApp {PHONE_LABEL}.
-          </p>
-        </div>
-      </section>
-
       {open && (
         <section
           id={`${titleId}-panel`}
@@ -761,7 +751,7 @@ export function ChatAssistant() {
                       <a
                         href={scheduleWhatsappLink(m.handoff)}
                         {...EXTERNAL_LINK}
-                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-whatsapp-strong px-4 py-2 font-medium text-white transition-colors hover:bg-whatsapp-strong/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#a87b3c]/60 bg-[#07090d] px-4 py-2 font-medium text-white transition-colors hover:bg-[#a87b3c]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                       >
                         <WhatsappIcon className="h-5 w-5" />
                         Enviar pelo WhatsApp

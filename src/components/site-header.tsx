@@ -82,7 +82,7 @@ export function SiteHeader() {
               title="Chat do site"
               className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gold/60 bg-[#07090d] px-4 text-xs font-semibold tracking-[0.12em] text-gold-ink uppercase transition-colors hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
-              <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <MessageCircle className="h-5 w-5 shrink-0 text-[#b98a45]" aria-hidden="true" />
               Chat
             </button>
           </div>
