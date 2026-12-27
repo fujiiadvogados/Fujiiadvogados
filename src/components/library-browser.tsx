@@ -17,6 +17,7 @@ import {
   type Decision,
   type DecisionsResult,
 } from "@/lib/decisions";
+import { searchNewLaws, type Law, type LawsResult } from "@/lib/laws";
 import { searchPrecedents, type Precedent } from "@/lib/precedents";
 import { radarForArea, radarMatchesKind, searchRadar, type RadarItem } from "@/lib/radar";
 import { indexText, searchWords } from "@/lib/text";
@@ -27,6 +28,7 @@ import { Button } from "./ui/button";
 const KINDS = ["Análise", "Jurisprudência", "Súmula", "Tese"] as const;
 
 const DECISIONS_PAGE = 6;
+const LAWS_PAGE = 6;
 
 /** Decisões recentes do STJ por área (Informativo de Jurisprudência, lido pelo servidor). */
 function useDecisions() {
@@ -35,6 +37,20 @@ function useDecisions() {
     queryFn: async (): Promise<DecisionsResult> => {
       const res = await fetch("/api/public/decisoes");
       if (!res.ok) throw new Error("decisões indisponíveis");
+      return res.json();
+    },
+    staleTime: 30 * 60 * 1000,
+    retry: 1,
+  });
+}
+
+/** Leis e decretos dos últimos 12 meses por área (quadros do Planalto, lidos pelo servidor). */
+function useLaws() {
+  return useQuery({
+    queryKey: ["planalto-laws"],
+    queryFn: async (): Promise<LawsResult> => {
+      const res = await fetch("/api/public/leis");
+      if (!res.ok) throw new Error("leis indisponíveis");
       return res.json();
     },
     staleTime: 30 * 60 * 1000,
@@ -125,10 +141,21 @@ export function LibraryBrowser({
       },
     );
   }, [decisions.data, words, selectedArea, selectedTopic, kind]);
+  const newLaws = useLaws();
+  const newLawHits = useMemo(() => {
+    const t = selectedTopic ? getTopic(selectedTopic) : undefined;
+    return searchNewLaws(newLaws.data?.items ?? [], {
+      words,
+      ...(selectedArea ? { area: selectedArea } : {}),
+      ...(t ? { matches: (text: string) => textMatchesTopic(text, t) } : {}),
+    });
+  }, [newLaws.data, words, selectedArea, selectedTopic]);
   // "Ver mais" vale para a pesquisa atual; ao mudar os filtros, a lista volta ao começo.
   const filterKey = `${query}|${selectedArea}|${selectedTopic}|${kind}`;
   const [more, setMore] = useState({ key: "", count: DECISIONS_PAGE });
   const decisionLimit = more.key === filterKey ? more.count : DECISIONS_PAGE;
+  const [moreLaws, setMoreLaws] = useState({ key: "", count: LAWS_PAGE });
+  const lawLimit = moreLaws.key === filterKey ? moreLaws.count : LAWS_PAGE;
   const showDecisions = !kind || kind === "Jurisprudência" || kind === "Tese";
   const areaTopics = topics.filter((t) => t.area === selectedArea);
   const filtered = Boolean(query || kind || selectedArea !== area || selectedTopic !== topic);
@@ -369,8 +396,53 @@ export function LibraryBrowser({
         </section>
       )}
 
+      {!kind && (
+        <section aria-labelledby="lib-leis-novas">
+          <SectionTitle id="lib-leis-novas" step={4} count={newLawHits.length}>
+            Leis e decretos novos
+          </SectionTitle>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Normas federais dos últimos 12 meses, lidas automaticamente do site do Planalto. O texto
+            é a ementa oficial.
+            {newLaws.data?.missing.length && newLaws.data.items.length
+              ? " Uma parte da lista não carregou agora e será lida de novo em alguns minutos."
+              : ""}
+          </p>
+          {newLaws.isPending ? (
+            <p role="status" className="mt-4 text-sm text-muted-foreground">
+              Carregando leis e decretos…
+            </p>
+          ) : newLawHits.length > 0 ? (
+            <>
+              <ul className="mt-4 grid gap-4 lg:grid-cols-2">
+                {newLawHits.slice(0, lawLimit).map((l) => (
+                  <li key={l.url}>
+                    <LawCard item={l} />
+                  </li>
+                ))}
+              </ul>
+              {newLawHits.length > lawLimit && (
+                <Button
+                  variant="outline"
+                  className="mt-4"
+                  onClick={() => setMoreLaws({ key: filterKey, count: lawLimit + LAWS_PAGE })}
+                >
+                  Ver mais leis e decretos
+                </Button>
+              )}
+            </>
+          ) : (
+            <p className="mt-4 text-sm text-muted-foreground">
+              {newLaws.isError || !newLaws.data?.items.length
+                ? "O site do Planalto não respondeu agora. Tente novamente em alguns minutos."
+                : "Nenhuma lei ou decreto dos últimos 12 meses com esses filtros."}
+            </p>
+          )}
+        </section>
+      )}
+
       <section aria-labelledby="lib-novidades">
-        <SectionTitle id="lib-novidades" step={4} count={radarHits.length}>
+        <SectionTitle id="lib-novidades" step={5} count={radarHits.length}>
           Novidades oficiais
         </SectionTitle>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -401,7 +473,7 @@ export function LibraryBrowser({
 
       {withLaws && laws.length > 0 && (
         <section aria-labelledby="lib-leis">
-          <SectionTitle id="lib-leis" step={5} count={laws.length}>
+          <SectionTitle id="lib-leis" step={6} count={laws.length}>
             Legislação oficial
           </SectionTitle>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -513,6 +585,33 @@ function DecisionCard({ item }: { item: Decision }) {
         className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-gold-deep hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         Ler no Informativo {item.edition} do STJ
+        <span className="sr-only"> (abre em nova aba)</span>
+        <ArrowUpRight aria-hidden className="size-4" />
+      </a>
+    </article>
+  );
+}
+
+function LawCard({ item }: { item: Law }) {
+  return (
+    <article className="flex h-full flex-col rounded-xl border border-border bg-card p-5 shadow-sm">
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <span className="rounded-full bg-gold/15 px-2.5 py-1 font-medium text-gold-deep">
+          {item.kind}
+        </span>
+        {item.status && <span className="text-muted-foreground">{item.status}</span>}
+      </div>
+      <h3 className="mt-3 font-sans text-sm font-medium text-ink">{item.name}</h3>
+      <p className="mt-1 line-clamp-6 text-sm leading-relaxed text-muted-foreground">
+        {item.summary}
+      </p>
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-gold-deep hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        Ler no site do Planalto
         <span className="sr-only"> (abre em nova aba)</span>
         <ArrowUpRight aria-hidden className="size-4" />
       </a>
