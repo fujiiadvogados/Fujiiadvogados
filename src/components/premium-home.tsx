@@ -62,11 +62,11 @@ export function PremiumHero() {
           </figure>
 
           <h1 className="mt-6 max-w-2xl text-3xl leading-tight text-balance sm:text-5xl">
-            Advocacia e consultoria jurídica em Cuiabá
+            Advocacia e consultoria jurídica
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#f5efe3]/80 sm:text-lg">
-            Atuação consultiva e contenciosa em nove áreas do Direito, com atendimento presencial em
-            Cuiabá (MT) e remoto para todo o Brasil, mediante agendamento.
+            Atuação consultiva e contenciosa em diversas áreas do Direito, com atendimento
+            presencial, mediante agendamento, e remoto para todo o Brasil.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
