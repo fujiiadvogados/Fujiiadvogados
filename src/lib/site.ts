@@ -55,9 +55,6 @@ export const WHATSAPP_LINK = whatsappLink(
   "Olá! Gostaria de agendar um atendimento com a Fujii Advocacia & Consultoria Jurídica.",
 );
 
-export const areaLink = (area: string) =>
-  whatsappLink(`Olá! Gostaria de informações sobre atendimento em ${area}.`);
-
 /** Atributos para links externos que abrem em nova aba. */
 export const EXTERNAL_LINK = { target: "_blank", rel: "noopener noreferrer" } as const;
 

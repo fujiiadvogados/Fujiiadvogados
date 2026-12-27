@@ -5,7 +5,6 @@
     "commercial": "Planejamento, consultoria e defesa fiscal",
     "promise": "Orientação tributária para decisões fundamentadas e defesa técnica perante o Fisco.",
     "description": "Atuação consultiva e contenciosa em matéria tributária para empresas, produtores rurais e pessoas físicas: planejamento, consultoria, defesa em autuações, processo administrativo fiscal, ações judiciais tributárias e recuperação de créditos.",
-    "problem": "Autuações inesperadas, tributos recolhidos indevidamente e insegurança sobre o enquadramento fiscal comprometem o resultado do negócio e a tomada de decisão.",
     "solution": "Análise da documentação fiscal e contábil, identificação de riscos e de eventuais créditos, revisão do enquadramento e defesa técnica em processos administrativos e judiciais, com relatório objetivo das alternativas.",
     "faq": [
       {
@@ -32,7 +31,6 @@
     "commercial": "Defesa em cobranças de dívida ativa",
     "promise": "Defesa técnica em execuções fiscais e orientação para regularizar débitos com o Fisco.",
     "description": "Defesa de empresas, produtores rurais e pessoas físicas em execuções fiscais e cobranças de dívida ativa da União, dos estados e dos municípios: embargos, exceção de pré-executividade, penhoras e bloqueios, redirecionamento a sócios e negociação de débitos.",
-    "problem": "Bloqueios de contas, penhora de bens e certidões negativadas podem paralisar a atividade, e prazos de defesa curtos reduzem as alternativas.",
     "solution": "Análise da certidão de dívida ativa e do processo, verificação de prescrição, decadência e nulidades, defesa por embargos ou exceção de pré-executividade, pedido de liberação ou substituição de penhora e avaliação de transação ou parcelamento.",
     "faq": [
       {
@@ -59,7 +57,6 @@
     "commercial": "Imóveis rurais, posse e regularização",
     "promise": "Assessoria jurídica para a propriedade rural, da posse à regularização do imóvel.",
     "description": "Assessoria a proprietários e possuidores rurais em regularização fundiária e documental, georreferenciamento e cadastros rurais, contratos agrários de arrendamento e parceria, questões possessórias, desapropriação e função social da propriedade.",
-    "problem": "Áreas sem regularização, contratos agrários genéricos e conflitos de posse expõem o patrimônio rural a litígios e limitam o acesso a crédito.",
     "solution": "Análise documental do imóvel, orientação na regularização e nos cadastros, elaboração e revisão de contratos agrários e atuação em demandas possessórias e fundiárias, na via extrajudicial ou judicial.",
     "faq": [
       {
@@ -86,7 +83,6 @@
     "commercial": "Crédito rural, contratos e dívidas do produtor",
     "promise": "Assessoria jurídica para a atividade produtiva no campo, do contrato ao crédito.",
     "description": "Assessoria ao produtor rural e às empresas do agronegócio em crédito rural e Cédula de Produto Rural (CPR), contratos de compra e venda de safra, renegociação de dívidas rurais, recuperação judicial do produtor e relações com cooperativas e tradings.",
-    "problem": "Dívidas rurais sem estratégia, contratos de safra mal redigidos e garantias mal estruturadas comprometem a atividade e o patrimônio do produtor.",
     "solution": "Orientação em operações de crédito rural e CPR, revisão de contratos do agro, condução de renegociações e avaliação de alternativas como alongamento e recuperação judicial, na via extrajudicial ou judicial.",
     "faq": [
       {
@@ -113,8 +109,7 @@
     "commercial": "Contratos bancários, juros e dívidas",
     "promise": "Orientação e defesa em contratos e conflitos com bancos e financeiras.",
     "description": "Atuação em contratos bancários e de financiamento: revisão de juros e encargos, empréstimos consignados, cartão de crédito, superendividamento, busca e apreensão de veículos, renegociação de dívidas e fraudes e golpes em contas e transações.",
-    "problem": "Encargos que não se reconhecem, descontos indevidos e dívidas que crescem sem controle comprometem a renda e o crédito de pessoas e empresas.",
-    "solution": "Análise do contrato e dos extratos, cálculo dos encargos, contestação administrativa, renegociação e, quando cabível, ação revisional ou de reparação, com avaliação franca das chances.",
+    "solution": "Análise do contrato e dos extratos, cálculo dos encargos, contestação administrativa, renegociação e, quando cabível, ação revisional ou de reparação, com explicação dos riscos.",
     "faq": [
       {
         "q": "Juros acima da média do mercado são sempre abusivos?",
@@ -140,7 +135,6 @@
     "commercial": "Aposentadorias e benefícios do INSS",
     "promise": "Orientação para requerer, revisar e planejar benefícios previdenciários.",
     "description": "Assessoria para obtenção, revisão e planejamento de benefícios previdenciários e assistenciais, na via administrativa e judicial.",
-    "problem": "Pedidos indeferidos, tempo de contribuição não reconhecido e benefícios calculados de forma incorreta são situações frequentes que merecem análise técnica.",
     "solution": "Análise do CNIS e da documentação, simulação de cenários de aposentadoria, instrução do requerimento, recursos administrativos e ações judiciais quando cabíveis.",
     "faq": [
       {
@@ -167,7 +161,6 @@
     "commercial": "Voos, bagagens e direitos do passageiro",
     "promise": "Orientação e atuação em problemas com companhias aéreas.",
     "description": "Atuação em favor de passageiros em atrasos e cancelamentos de voos, overbooking, extravio e danos a bagagens, reembolsos e remarcações, com base no Código de Defesa do Consumidor, no Código Brasileiro de Aeronáutica e nas resoluções da ANAC.",
-    "problem": "Voos atrasados ou cancelados, bagagens extraviadas e reembolsos negados geram prejuízos e desgaste, e a assistência devida nem sempre é prestada.",
     "solution": "Organização das provas (bilhetes, comprovantes de despesas, protocolos), reclamação na companhia e na plataforma oficial e, quando necessário, ação para reembolso e reparação dos danos comprovados.",
     "faq": [
       {
@@ -194,7 +187,6 @@
     "commercial": "Planos de saúde, acesso a tratamentos e assessoria a profissionais",
     "promise": "Orientação jurídica em questões de saúde, para pacientes, profissionais e instituições.",
     "description": "Atuação consultiva e contenciosa em Direito Médico e da Saúde: negativas e reajustes de planos de saúde, acesso a medicamentos e tratamentos pelo SUS, responsabilidade civil na área da saúde, defesa de profissionais em processos ético-profissionais e assessoria a clínicas e consultórios, observadas as regras de conflito de interesses.",
-    "problem": "Negativas de cobertura, reajustes sem justificativa clara, demora no fornecimento de medicamentos e conflitos entre pacientes, profissionais e instituições envolvem prazos curtos e exigem leitura técnica da documentação médica.",
     "solution": "Análise do contrato, da prescrição e dos relatórios médicos, pedido formal à operadora ou ao poder público, medidas de urgência quando cabíveis e, para profissionais e clínicas, revisão de contratos, termos de consentimento e prontuários.",
     "faq": [
       {
@@ -221,7 +213,6 @@
     "commercial": "Relações de consumo, cobranças e serviços",
     "promise": "Orientação e atuação em conflitos com fornecedores e prestadores de serviços.",
     "description": "Atuação em relações de consumo: cobranças e negativações indevidas, problemas com produtos e serviços, compras pela internet, telefonia e serviços essenciais como energia e água.",
-    "problem": "Negativações indevidas, cobranças que não se reconhecem e contratos com cláusulas abusivas afetam o crédito, a rotina e a tranquilidade.",
     "solution": "Análise dos documentos, notificação e contestação das cobranças, pedido de exclusão de restrições, revisão contratual e pleito de reparação quando houver dano comprovado.",
     "faq": [
       {
@@ -230,7 +221,7 @@
       },
       {
         "q": "Toda cobrança indevida gera indenização?",
-        "a": "Não. A reparação depende da comprovação do dano e das circunstâncias do caso, avaliadas previamente com franqueza."
+        "a": "Não. A reparação depende da comprovação do dano e das circunstâncias do caso."
       }
     ],
     "subareas": [
