@@ -59,7 +59,7 @@ export function SiteHeader() {
             aria-label={`${FIRM_NAME} — página inicial`}
             className="order-1 -m-1 inline-flex min-w-0 items-center rounded-md p-1"
           >
-            <BrandMark variant="logo-reverse" priority className="h-14 w-auto [filter:brightness(1.18)_contrast(1.12)_drop-shadow(0_0_12px_rgba(201,162,75,0.35))] sm:h-16" />
+            <BrandMark variant="logo-reverse" priority className="h-14 w-auto [filter:drop-shadow(0_0_12px_rgba(168,123,60,0.35))] sm:h-16" />
           </Link>
 
           {/* WhatsApp e Chat no topo, lado a lado e sempre visíveis (sem flutuante inferior) */}
@@ -230,7 +230,7 @@ function MobileMenu({ open, onClose }: MobileMenuProps) {
           aria-label={`${FIRM_NAME} — página inicial`}
           className="-m-1 inline-flex rounded-md p-1"
         >
-          <BrandMark variant="logo-reverse" priority className="h-14 w-auto [filter:brightness(1.18)_contrast(1.12)_drop-shadow(0_0_12px_rgba(201,162,75,0.35))] sm:h-16" />
+          <BrandMark variant="logo-reverse" priority className="h-14 w-auto [filter:drop-shadow(0_0_12px_rgba(168,123,60,0.35))] sm:h-16" />
         </Link>
         <button
           ref={closeRef}

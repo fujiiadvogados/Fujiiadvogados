@@ -47,16 +47,16 @@ export function PremiumHero() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 transition-[background] duration-150 motion-reduce:transition-none"
           style={{
-            background: `radial-gradient(34rem circle at ${light.x}% ${light.y}%, rgba(201,162,75,0.16), transparent 65%)`,
+            background: `radial-gradient(34rem circle at ${light.x}% ${light.y}%, rgba(168,123,60,0.16), transparent 65%)`,
           }}
         />
         <div className="relative">
-          <p className="text-xs tracking-[0.32em] text-[#c9a24b] uppercase">
+          <p className="text-xs tracking-[0.32em] text-[#a87b3c] uppercase">
             FUJII ADVOCACIA &amp; CONSULTORIA JURÍDICA
           </p>
 
           {/* Escritório, sem duplicidade do nome */}
-          <figure className="relative mt-8 overflow-hidden rounded-2xl border border-[#c9a24b]/30">
+          <figure className="relative mt-8 overflow-hidden rounded-2xl border border-[#a87b3c]/30">
             <img
               src={officeImage}
               srcSet={`${officeImage800} 800w, ${officeImage} 1600w`}
@@ -89,7 +89,7 @@ className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090d]/
                 "Olá! Gostaria de agendar um atendimento com a Fujii Advocacia & Consultoria Jurídica.",
               )}
               {...EXTERNAL_LINK}
-              className="wa-react inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c9a24b] px-7 text-sm font-semibold text-[#14100a] transition duration-200 hover:bg-[#dbb45e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24b] motion-safe:hover:-translate-y-0.5"
+              className="wa-react inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#a87b3c] px-7 text-sm font-semibold text-[#14100a] transition duration-200 hover:bg-[#b98a45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c] motion-safe:hover:-translate-y-0.5"
             >
               <WhatsappIcon className="h-4 w-4" />
               Agendar atendimento no WhatsApp
@@ -97,14 +97,14 @@ className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090d]/
             <Link
               to="/"
               hash="areas"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-medium text-[#f5efe3]/90 ring-1 ring-white/25 ring-inset transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24b]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-medium text-[#f5efe3]/90 ring-1 ring-white/25 ring-inset transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c]"
             >
               Conhecer as áreas
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#c9a24b]/30 pt-6 text-sm text-[#f5efe3]/85">
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#a87b3c]/30 pt-6 text-sm text-[#f5efe3]/85">
             <p className="font-semibold text-[#f5efe3]"><span className="inline-flex flex-wrap items-baseline gap-x-2"><span className="whitespace-nowrap">Dr. Domingos D. S. Fujii</span><span className="whitespace-nowrap">- Advogado -</span><span className="whitespace-nowrap">OAB/MT n.° 38237/O</span></span></p>
             <p>Escritório virtual · presencial em Cuiabá (MT) mediante agendamento</p>
           </div>
@@ -180,10 +180,10 @@ export function PainSelector() {
   return (
     <section
       aria-labelledby="situacao"
-      className="border-b border-[#c9a24b]/25 bg-[#0a0d12] py-16 text-[#f5efe3] sm:py-20"
+      className="border-b border-[#a87b3c]/25 bg-[#0a0d12] py-16 text-[#f5efe3] sm:py-20"
     >
       <div className="mx-auto w-full max-w-[80rem] px-[5vw] sm:px-8 xl:px-12">
-        <p className="text-xs tracking-[0.28em] text-[#c9a24b] uppercase">
+        <p className="text-xs tracking-[0.28em] text-[#a87b3c] uppercase">
           Comece pela sua situação
         </p>
         <h2 id="situacao" className="mt-3 text-3xl sm:text-4xl">
@@ -200,10 +200,10 @@ export function PainSelector() {
               type="button"
               onClick={() => setSelected(pain)}
               aria-pressed={selected.slug === pain.slug}
-              className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24b] ${
+              className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c] ${
                 selected.slug === pain.slug
-                  ? "border-[#c9a24b] bg-[#c9a24b] font-semibold text-[#14100a]"
-                  : "border-white/25 bg-white/5 text-[#f5efe3] hover:border-[#c9a24b]/70 hover:bg-white/10"
+                  ? "border-[#a87b3c] bg-[#a87b3c] font-semibold text-[#14100a]"
+                  : "border-white/25 bg-white/5 text-[#f5efe3] hover:border-[#a87b3c]/70 hover:bg-white/10"
               }`}
             >
               {pain.label}
@@ -211,10 +211,10 @@ export function PainSelector() {
           ))}
         </div>
         <div
-          className="mt-8 rounded-2xl border border-[#c9a24b]/40 bg-white/[0.04] p-6 sm:p-8"
+          className="mt-8 rounded-2xl border border-[#a87b3c]/40 bg-white/[0.04] p-6 sm:p-8"
           aria-live="polite"
         >
-          <p className="text-xs tracking-[0.24em] text-[#c9a24b] uppercase">Área correspondente</p>
+          <p className="text-xs tracking-[0.24em] text-[#a87b3c] uppercase">Área correspondente</p>
           <h3 className="mt-2 text-2xl">{area?.title}</h3>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#f5efe3]/80">
             {selected.guidance}
@@ -225,7 +225,7 @@ export function PainSelector() {
                 `Olá! Minha situação é: ${selected.label.toLowerCase()}. Gostaria de informações sobre atendimento em ${area?.title ?? "uma área do escritório"}.`,
               )}
               {...EXTERNAL_LINK}
-              className="wa-react inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c9a24b] px-6 text-sm font-semibold text-[#14100a] transition-colors hover:bg-[#dbb45e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24b]"
+              className="wa-react inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#a87b3c] px-6 text-sm font-semibold text-[#14100a] transition-colors hover:bg-[#b98a45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c]"
             >
               <WhatsappIcon className="h-4 w-4" />
               Conversar no WhatsApp
@@ -234,7 +234,7 @@ export function PainSelector() {
               <Link
                 to="/areas/$slug"
                 params={{ slug: area.slug }}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#c9a24b]/60 px-6 text-xs tracking-[0.14em] uppercase transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24b]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#a87b3c]/60 px-6 text-xs tracking-[0.14em] uppercase transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c]"
               >
                 Ver a área
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -242,7 +242,7 @@ export function PainSelector() {
             )}
             <Link
               to="/blog"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-xs tracking-[0.14em] uppercase transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24b]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-xs tracking-[0.14em] uppercase transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c]"
             >
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
               Biblioteca Fujii
@@ -261,7 +261,7 @@ export function OfficeScene() {
       className="bg-[#07090d] py-16 text-[#f5efe3] sm:py-20"
     >
       <div className="mx-auto grid w-full max-w-[80rem] items-center gap-10 px-[5vw] sm:px-8 lg:grid-cols-2 xl:px-12">
-        <figure className="relative overflow-hidden rounded-2xl border border-[#c9a24b]/30">
+        <figure className="relative overflow-hidden rounded-2xl border border-[#a87b3c]/30">
           <img
             src={officeImage800}
             srcSet={`${officeImage800} 800w, ${officeImage} 1600w`}
@@ -275,7 +275,7 @@ export function OfficeScene() {
           />
         </figure>
         <div>
-          <p className="text-xs tracking-[0.28em] text-[#c9a24b] uppercase">O escritório</p>
+          <p className="text-xs tracking-[0.28em] text-[#a87b3c] uppercase">O escritório</p>
           <h2 id="escritorio-virtual" className="mt-3 text-3xl sm:text-4xl">
             Escritório virtual, atendimento com hora marcada
           </h2>
@@ -316,23 +316,23 @@ export function HowItWorks() {
   return (
     <section
       aria-labelledby="como-funciona"
-      className="border-y border-[#c9a24b]/25 bg-[#07090d] py-16 text-[#f5efe3] sm:py-20"
+      className="border-y border-[#a87b3c]/25 bg-[#07090d] py-16 text-[#f5efe3] sm:py-20"
     >
       <div className="mx-auto w-full max-w-[80rem] px-[5vw] sm:px-8 xl:px-12">
-        <p className="text-xs tracking-[0.28em] text-[#c9a24b] uppercase">Como funciona</p>
+        <p className="text-xs tracking-[0.28em] text-[#a87b3c] uppercase">Como funciona</p>
         <h2 id="como-funciona" className="mt-3 text-3xl sm:text-4xl">
           Três passos, com sigilo em todos eles
         </h2>
         <ol className="mt-10 grid gap-8 md:grid-cols-3">
           {STEPS.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="border-t border-[#c9a24b]/50 pt-5">
-              <Icon className="h-5 w-5 text-[#c9a24b]" aria-hidden="true" />
+            <li key={title} className="border-t border-[#a87b3c]/50 pt-5">
+              <Icon className="h-5 w-5 text-[#a87b3c]" aria-hidden="true" />
               <h3 className="mt-3 text-xl">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#f5efe3]/80">{text}</p>
             </li>
           ))}
         </ol>
-        <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-[#c9a24b]/50 bg-white/[0.04] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-[#a87b3c]/50 bg-white/[0.04] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <h3 className="text-2xl">Precisa de orientação sobre o seu caso?</h3>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#f5efe3]/80">
@@ -345,7 +345,7 @@ export function HowItWorks() {
               "Olá! Gostaria de agendar um atendimento com a Fujii Advocacia & Consultoria Jurídica.",
             )}
             {...EXTERNAL_LINK}
-            className="wa-react inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#c9a24b] px-7 text-sm font-semibold text-[#14100a] transition-colors hover:bg-[#dbb45e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24b]"
+            className="wa-react inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#a87b3c] px-7 text-sm font-semibold text-[#14100a] transition-colors hover:bg-[#b98a45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a87b3c]"
           >
             <WhatsappIcon className="h-4 w-4" />
             Agendar no WhatsApp

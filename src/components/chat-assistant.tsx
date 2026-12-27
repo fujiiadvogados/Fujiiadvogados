@@ -622,7 +622,7 @@ export function ChatAssistant() {
   return (
     <>
       <section aria-label="Entre em contato" className="mx-auto w-full max-w-6xl px-5 py-14">
-        <div className="flex flex-col items-center gap-3 rounded-3xl border border-[#c9a24b]/35 bg-[#07090d] px-6 py-10 text-center text-[#f5efe3]">
+        <div className="flex flex-col items-center gap-3 rounded-3xl border border-[#a87b3c]/35 bg-[#07090d] px-6 py-10 text-center text-[#f5efe3]">
           <h2 className="font-display text-3xl">Entre em contato</h2>
           <p className="max-w-xl text-sm text-[#f5efe3]/75">
             Fale com o escritório pelos botões <strong className="text-gold-ink">WhatsApp</strong> e{" "}

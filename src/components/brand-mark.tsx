@@ -3,8 +3,8 @@ import logoReverse from "@/assets/brand-logo-reverse.svg";
 
 /*
  * Assinatura completa em vetor, traçada da arte "Logo 1" (src/assets/Logo1.jpeg):
- * - logo: dourado escuro, para fundos claros;
- * - logo-reverse: dourado claro, para fundos azul-marinho.
+ * - logo e logo-reverse: mesma cor padrão (dourado antigo do logo do meio:
+ *   #a87b3c/#845a22/#b98a45), padronizada em topo, meio, rodapé e blog.
  */
 const SOURCES = { logo, "logo-reverse": logoReverse } as const;
 

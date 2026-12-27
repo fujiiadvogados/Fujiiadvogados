@@ -28,11 +28,11 @@ const linkClass = "inline-flex min-h-11 items-center gap-2.5 transition-colors h
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#c9a24b]/30 bg-[#07090d] text-[#f5efe3]">
+    <footer className="border-t border-[#a87b3c]/30 bg-[#07090d] text-[#f5efe3]">
       <div className="mx-auto w-full max-w-[80rem] px-[5vw] py-14 sm:px-8 sm:py-16 xl:px-12">
         <div className="grid gap-10 sm:grid-cols-2">
           {/* Faixa da marca em largura total: a assinatura horizontal ganha espaço próprio */}
-          <div className="grid gap-6 border-b border-[#c9a24b]/25 pb-10 sm:col-span-2 lg:grid-cols-[minmax(0,26rem)_1fr] lg:items-center lg:gap-16">
+          <div className="grid gap-6 border-b border-[#a87b3c]/25 pb-10 sm:col-span-2 lg:grid-cols-[minmax(0,26rem)_1fr] lg:items-center lg:gap-16">
             <Link
               to="/"
               aria-label={`${FIRM_NAME} — página inicial`}
@@ -40,7 +40,7 @@ export function SiteFooter() {
             >
               {/* Versão em dourado claro da marca: contraste adequado sobre o azul-marinho */}
               <Tilt maxDeg={3}>
-                <BrandMark variant="logo-reverse" className="h-auto w-full [filter:brightness(1.18)_contrast(1.12)_drop-shadow(0_0_14px_rgba(201,162,75,0.35))]" />
+                <BrandMark variant="logo-reverse" className="h-auto w-full [filter:drop-shadow(0_0_14px_rgba(168,123,60,0.35))]" />
               </Tilt>
             </Link>
             <div>
@@ -112,7 +112,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 space-y-3 border-t border-[#c9a24b]/25 pt-6 text-xs leading-relaxed text-[#f5efe3]/70">
+        <div className="mt-12 space-y-3 border-t border-[#a87b3c]/25 pt-6 text-xs leading-relaxed text-[#f5efe3]/70">
           <p>
             <strong className="font-medium text-[#f5efe3]">Aviso OAB:</strong> este site
             tem caráter meramente informativo, sem captação de clientela, mercantilização da
