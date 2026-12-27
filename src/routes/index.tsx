@@ -10,7 +10,7 @@ import { ContactForm } from "@/components/contact-form";
 import { AreaCard } from "@/components/area-card";
 import { areaGridSpan } from "@/lib/area-grid";
 import { HomeLibrary } from "@/components/home-library";
-import { HeroCarousel } from "@/components/hero-carousel";
+import { HowItWorks, OfficeScene, PainSelector, PremiumHero } from "@/components/premium-home";
 import { SocialLinks } from "@/components/social-links";
 import { LocationMap } from "@/components/location-map";
 import { AREAS } from "@/lib/areas";
@@ -66,9 +66,8 @@ function Index() {
       <SiteHeader />
 
       <main id="conteudo" className="flex-1">
-        {/* O carrossel mostra só as áreas; o título da página fica para leitores de tela e buscadores */}
-        <h1 className="sr-only">{FIRM_NAME}: advogado em Cuiabá (MT)</h1>
-        <HeroCarousel />
+        <PremiumHero />
+        <PainSelector />
 
         {/* Áreas */}
         <section
@@ -185,7 +184,11 @@ function Index() {
           </div>
         </section>
 
+        <OfficeScene />
+
         <HomeLibrary latest={latest} />
+
+        <HowItWorks />
 
         <LocationMap />
 
