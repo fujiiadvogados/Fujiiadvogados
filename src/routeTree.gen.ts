@@ -29,6 +29,7 @@ import { Route as OrientacaoIndexRouteImport } from './routes/orientacao.index'
 import { Route as OrientacaoSlugRouteImport } from './routes/orientacao.$slug'
 import { Route as ApiPublicConsultaRouteImport } from './routes/api.public.consulta'
 import { Route as ApiPublicDecisoesRouteImport } from './routes/api.public.decisoes'
+import { Route as ApiPublicLeisRouteImport } from './routes/api.public.leis'
 import { Route as ApiPublicRadarRouteImport } from './routes/api.public.radar'
 import { Route as ApiPublicVerificarFontesRouteImport } from './routes/api.public.verificar-fontes'
 import { Route as BlogAuthenticatedAdminRouteImport } from './routes/blog/_authenticated/admin'
@@ -139,6 +140,11 @@ const ApiPublicDecisoesRoute = ApiPublicDecisoesRouteImport.update({
   path: '/api/public/decisoes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicLeisRoute = ApiPublicLeisRouteImport.update({
+  id: '/api/public/leis',
+  path: '/api/public/leis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicRadarRoute = ApiPublicRadarRouteImport.update({
   id: '/api/public/radar',
   path: '/api/public/radar',
@@ -208,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/orientacao/': typeof OrientacaoIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
   '/api/public/decisoes': typeof ApiPublicDecisoesRoute
+  '/api/public/leis': typeof ApiPublicLeisRoute
   '/api/public/radar': typeof ApiPublicRadarRoute
   '/api/public/verificar-fontes': typeof ApiPublicVerificarFontesRoute
   '/blog/admin': typeof BlogAuthenticatedAdminRoute
@@ -238,6 +245,7 @@ export interface FileRoutesByTo {
   '/orientacao': typeof OrientacaoIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
   '/api/public/decisoes': typeof ApiPublicDecisoesRoute
+  '/api/public/leis': typeof ApiPublicLeisRoute
   '/api/public/radar': typeof ApiPublicRadarRoute
   '/api/public/verificar-fontes': typeof ApiPublicVerificarFontesRoute
   '/blog/admin': typeof BlogAuthenticatedAdminRoute
@@ -270,6 +278,7 @@ export interface FileRoutesById {
   '/orientacao/': typeof OrientacaoIndexRoute
   '/api/public/consulta': typeof ApiPublicConsultaRoute
   '/api/public/decisoes': typeof ApiPublicDecisoesRoute
+  '/api/public/leis': typeof ApiPublicLeisRoute
   '/api/public/radar': typeof ApiPublicRadarRoute
   '/api/public/verificar-fontes': typeof ApiPublicVerificarFontesRoute
   '/blog/_authenticated/admin': typeof BlogAuthenticatedAdminRoute
@@ -303,6 +312,7 @@ export interface FileRouteTypes {
     | '/orientacao/'
     | '/api/public/consulta'
     | '/api/public/decisoes'
+    | '/api/public/leis'
     | '/api/public/radar'
     | '/api/public/verificar-fontes'
     | '/blog/admin'
@@ -333,6 +343,7 @@ export interface FileRouteTypes {
     | '/orientacao'
     | '/api/public/consulta'
     | '/api/public/decisoes'
+    | '/api/public/leis'
     | '/api/public/radar'
     | '/api/public/verificar-fontes'
     | '/blog/admin'
@@ -364,6 +375,7 @@ export interface FileRouteTypes {
     | '/orientacao/'
     | '/api/public/consulta'
     | '/api/public/decisoes'
+    | '/api/public/leis'
     | '/api/public/radar'
     | '/api/public/verificar-fontes'
     | '/blog/_authenticated/admin'
@@ -396,6 +408,7 @@ export interface RootRouteChildren {
   OrientacaoIndexRoute: typeof OrientacaoIndexRoute
   ApiPublicConsultaRoute: typeof ApiPublicConsultaRoute
   ApiPublicDecisoesRoute: typeof ApiPublicDecisoesRoute
+  ApiPublicLeisRoute: typeof ApiPublicLeisRoute
   ApiPublicRadarRoute: typeof ApiPublicRadarRoute
   ApiPublicVerificarFontesRoute: typeof ApiPublicVerificarFontesRoute
   BlogAreaSlugRoute: typeof BlogAreaSlugRoute
@@ -547,6 +560,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicDecisoesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/leis': {
+      id: '/api/public/leis'
+      path: '/api/public/leis'
+      fullPath: '/api/public/leis'
+      preLoaderRoute: typeof ApiPublicLeisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/radar': {
       id: '/api/public/radar'
       path: '/api/public/radar'
@@ -650,6 +670,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrientacaoIndexRoute: OrientacaoIndexRoute,
   ApiPublicConsultaRoute: ApiPublicConsultaRoute,
   ApiPublicDecisoesRoute: ApiPublicDecisoesRoute,
+  ApiPublicLeisRoute: ApiPublicLeisRoute,
   ApiPublicRadarRoute: ApiPublicRadarRoute,
   ApiPublicVerificarFontesRoute: ApiPublicVerificarFontesRoute,
   BlogAreaSlugRoute: BlogAreaSlugRoute,
