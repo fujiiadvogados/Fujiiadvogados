@@ -101,7 +101,7 @@ export const firmJsonLd = (): JsonLd => ({
   "@type": "LegalService",
   "@id": FIRM_ID,
   name: FIRM_NAME,
-  description: "Advocacia e Consultoria Jurídica",
+  description: "FUJII ADVOCACIA & CONSULTORIA JURÍDICA",
   url: `${SITE_URL}/`,
   image: absoluteUrl(DEFAULT_SHARE_IMAGE),
   logo: absoluteUrl("/favicon.png"),
