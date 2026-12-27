@@ -574,6 +574,83 @@ export const articles: Article[] = [
     ],
   },
   {
+    // Regras conferidas em 2026-12-27 no texto compilado da ANAC. Publicação automática autorizada em 2026-12-24.
+    status: "publicado",
+    slug: "voo-atrasado-cancelado-resolucao-anac-813-2026",
+    topics: ["atrasos-e-cancelamentos"],
+    officialSources: [
+      {
+        label: "ANAC · Resolução 400/2016 (texto compilado)",
+        url: "https://pergamum.anac.gov.br/pergamum/vinculos/RA2016-0400.pdf",
+      },
+      {
+        label: "ANAC · Resolução 813/2026",
+        url: "https://pergamum.anac.gov.br/pergamum/vinculos/RA2026-0813.pdf",
+      },
+      {
+        label: "Código Brasileiro de Aeronáutica (Lei 7.565/1986)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l7565compilado.htm",
+      },
+    ],
+    area: "aereo",
+    title: "Voo atrasado ou cancelado: o que mudou nas regras da ANAC em 2026",
+    excerpt:
+      "A Resolução 813/2026 alterou a Resolução 400 da ANAC. Veja a partir de quando a companhia deve alimentação, hospedagem, informação, reacomodação e reembolso.",
+    date: "2026-12-27",
+    readMinutes: 5,
+    type: "Análise",
+    references: [
+      "Resolução ANAC 400/2016, arts. 20, 21 e 26 a 29 (com os arts. 27-A e 27-B)",
+      "Resolução ANAC 813/2026",
+      "Resolução ANAC 819/2026 (datas de vigência)",
+    ],
+    sections: [
+      {
+        heading: "Quais regras mudaram e desde quando",
+        paragraphs: [
+          "Os direitos do passageiro em atrasos, cancelamentos e preterição de embarque estão na Resolução 400/2016 da ANAC. A Resolução 813/2026, publicada em 25/09/2026, mudou parte desse texto. A maior parte vale desde 26/10/2026. As novas regras sobre informação ao passageiro (art. 20) valem desde 25/11/2026, data definida pela Resolução 819/2026.",
+        ],
+      },
+      {
+        heading: "Assistência durante a espera",
+        paragraphs: [
+          "A assistência é devida em caso de atraso, cancelamento, interrupção do serviço ou preterição de embarque:",
+        ],
+        bullets: [
+          "Espera superior a 2 horas: alimentação adequada, por refeição, crédito ou solução equivalente.",
+          "Espera superior a 4 horas, quando for necessário pernoitar: hospedagem, com transporte de ida e volta.",
+          "Quem mora na cidade do aeroporto de origem pode não receber hospedagem, mas tem direito ao transporte de ida e volta para casa.",
+          "Passageiros com deficiência ou mobilidade reduzida e seus acompanhantes têm direito à hospedagem mesmo sem pernoite, salvo se aceitarem expressamente outra acomodação adequada.",
+          "Em casos como falta comprovada de fornecedores, a companhia pode reembolsar em até 7 dias as despesas razoáveis e comprovadas do passageiro com alimentação, transporte e hospedagem.",
+        ],
+      },
+      {
+        heading: "Informação clara e atualizada",
+        paragraphs: [
+          "Assim que souber do problema, a companhia deve avisar o passageiro, inclusive pelos canais digitais, e manter as informações atualizadas: situação e previsão do voo, alternativas disponíveis e como receber a assistência. Nos canais digitais deve aparecer a data e a hora da última atualização. O motivo do atraso ou do cancelamento deve ser informado por escrito quando o passageiro pedir.",
+        ],
+      },
+      {
+        heading: "Reacomodação ou reembolso",
+        paragraphs: [
+          "Esta parte não mudou. Em atraso superior a 4 horas, cancelamento, interrupção ou preterição, é o passageiro quem escolhe entre reacomodação, reembolso ou outro meio de transporte. A reacomodação é gratuita e pode ser em voo de outra companhia. O prazo do reembolso é de 7 dias, contados do pedido.",
+        ],
+      },
+      {
+        heading: "Assistência não é indenização",
+        paragraphs: [
+          "O texto novo separa as duas coisas: a assistência material não se confunde com a reparação civil, e prestá-la não significa que a companhia reconheceu culpa. O direito a indenização depende das provas de cada caso. Convém guardar:",
+        ],
+        bullets: [
+          "Cartão de embarque, bilhete e mensagens da companhia.",
+          "A declaração escrita do motivo do atraso ou do cancelamento.",
+          "Notas de alimentação, hospedagem e transporte pagos durante a espera.",
+          "O protocolo de atendimento da companhia e, se houver, o da reclamação à ANAC.",
+        ],
+      },
+    ],
+  },
+  {
     // Publicado por aprovação do Dr. Domingos em 2026-12-24.
     status: "publicado",
     slug: "voo-internacional-dano-moral-temas-210-1240-stf",
@@ -895,17 +972,37 @@ export const articles: Article[] = [
         label: "Lei do Agro (Lei 13.986/2020)",
         url: "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l13986.htm",
       },
+      {
+        label: "Banco Central · Resolução CMN 5.314/2026",
+        url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5314",
+      },
+      {
+        label: "Banco Central · Voto 42/2026 do CMN",
+        url: "https://normativos.bcb.gov.br/Votos/CMN/202642/Voto_do_CMN_42_2026.pdf",
+      },
     ],
     area: "agronegocio",
     title:
       "Dívida de crédito rural: alongamento é direito do produtor (Súmula 298) e os juros da cédula (Súmula 93)",
     excerpt:
-      "O banco não pode simplesmente recusar o alongamento previsto em lei. Veja o que o STJ diz sobre renegociação e capitalização de juros nas cédulas rurais.",
+      "A Súmula 298 do STJ trata o alongamento previsto em lei como direito do devedor; desde julho de 2026, o Manual de Crédito Rural fala em conveniência do banco. Entenda os dois pontos e a regra dos juros.",
     date: "2026-12-24",
-    readMinutes: 5,
+    revisions: [
+      {
+        date: "2026-12-27",
+        summary:
+          "Incluída a mudança da Resolução CMN 5.314/2026 no Manual de Crédito Rural, em vigor desde 01/07/2026, sobre a prorrogação de dívidas rurais, e a relação dela com a Súmula 298.",
+        source: {
+          label: "Banco Central · Voto 42/2026 do CMN",
+          url: "https://normativos.bcb.gov.br/Votos/CMN/202642/Voto_do_CMN_42_2026.pdf",
+        },
+      },
+    ],
+    readMinutes: 6,
     type: "Análise",
     references: [
       "Decreto-Lei 167/1967 (cédulas de crédito rural)",
+      "Resolução CMN 5.314/2026 (Manual de Crédito Rural, item 2-6-4)",
       "STJ, Súmula 298",
       "STJ, Súmula 93",
     ],
@@ -917,6 +1014,14 @@ export const articles: Article[] = [
         ],
         quote:
           "O alongamento de dívida originada de crédito rural não constitui faculdade da instituição financeira, mas, direito do devedor nos termos da lei.",
+      },
+      {
+        heading: "O que mudou em 1º de julho de 2026",
+        paragraphs: [
+          "A Resolução CMN 5.314/2026 alterou o item 2-6-4 do Manual de Crédito Rural, que trata da prorrogação pelos mesmos encargos do contrato. O texto passou a dizer que a instituição financeira está autorizada a prorrogar “por sua conveniência e decisão”, mediante solicitação do mutuário. O voto que propôs a mudança afirma que a finalidade da regra é autorizar, e não obrigar, a prorrogação.",
+          "Continuam exigidas a prova da dificuldade temporária de pagamento e a capacidade de pagar no novo prazo. As hipóteses também foram mantidas: dificuldade de comercialização, frustração de safra, ocorrências prejudiciais à exploração e dificuldade de caixa por perdas climáticas acumuladas.",
+          "A Súmula 298 não foi cancelada, mas ela reconhece o direito “nos termos da lei”. Por isso, a discussão passa a ser qual é a base do pedido: quando o alongamento está previsto em lei, a súmula se aplica; quando o pedido se apoia só no Manual, o banco tende a invocar a nova redação. Como os tribunais vão tratar a mudança ainda é uma questão em aberto.",
+        ],
       },
       {
         heading: "Capitalização de juros nas cédulas",
@@ -1383,6 +1488,229 @@ export const articles: Article[] = [
           "Conferir a convenção ou o acordo coletivo vigente da categoria e o período de validade.",
           "Verificar se a cláusula trata de tema permitido (art. 611-A) ou proibido (art. 611-B).",
           "Guardar recibos, controles de jornada e comunicações do sindicato.",
+        ],
+      },
+    ],
+  },
+  {
+    // Conteúdo conferido no site oficial do STJ em 2026-12-27.
+    status: "publicado",
+    slug: "cobranca-indevida-devolucao-em-dobro-tema-929",
+    topics: ["cobranca-e-negativacao"],
+    officialSources: [
+      {
+        label: "STJ · Tema 929 dos repetitivos",
+        url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=929&cod_tema_final=929",
+      },
+      {
+        label: "STJ · Informativo de Jurisprudência 911",
+        url: "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=022988",
+      },
+      {
+        label: "Código de Defesa do Consumidor (Lei 8.078/1990)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+      },
+    ],
+    area: "consumidor",
+    title: "Cobrança indevida: quando a devolução é em dobro, segundo o Tema 929 do STJ",
+    excerpt:
+      "A Corte Especial decidiu, em 2026, que o consumidor não precisa provar a intenção do fornecedor. Entenda a tese, quem tem de provar o quê e quando a devolução é simples.",
+    date: "2026-12-27",
+    readMinutes: 5,
+    type: "Análise",
+    references: [
+      "Código de Defesa do Consumidor, art. 42, parágrafo único",
+      "STJ, Tema 929 (REsp 1.963.770, Corte Especial, j. 15/09/2026)",
+    ],
+    sections: [
+      {
+        heading: "Fundamentação legal",
+        paragraphs: [
+          "O art. 42, parágrafo único, do Código de Defesa do Consumidor prevê a devolução em dobro do que foi pago em excesso por cobrança indevida, com correção monetária e juros legais, salvo engano justificável do fornecedor.",
+          "Por anos se discutiu se o consumidor precisava provar a má-fé de quem cobrou. Em 15/09/2026, a Corte Especial do STJ respondeu em recurso repetitivo, no Tema 929.",
+        ],
+      },
+      {
+        heading: "O que o STJ decidiu",
+        paragraphs: [
+          "A primeira parte da tese afasta a necessidade de provar a intenção do fornecedor:",
+        ],
+        quote:
+          "A restituição em dobro do indébito (art. 42, parágrafo único, do CDC) independe da natureza do elemento volitivo do fornecedor que realizou a cobrança indevida, sendo cabível quando a referida cobrança consubstanciar conduta contrária à boa-fé objetiva.",
+      },
+      {
+        heading: "Quem prova o quê",
+        paragraphs: [
+          "A tese também distribui as provas. Se o consumidor apontou a irregularidade, mesmo de modo informal, e o fornecedor se omitiu ou se recusou a corrigir, isso já é “indício suficiente para embasar a pretensão de repetição em dobro”.",
+          "Do outro lado, cabe ao fornecedor demonstrar, na contestação ou durante a produção de provas, que não agiu “de forma desleal ou descuidada”.",
+        ],
+      },
+      {
+        heading: "Quando a devolução em dobro não se aplica",
+        paragraphs: [
+          "A tese prevê duas situações de engano justificável: quando havia divergência na jurisprudência sobre o objeto da cobrança e quando a cláusula do contrato em que ela se baseava só depois foi declarada nula. Nesses casos, não há a sanção da devolução em dobro.",
+          "O caso julgado tratava de descontos no benefício de um aposentado por empréstimo consignado que ele não havia contratado e cujo valor não recebeu. O STJ aplicou a devolução em dobro.",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: [
+          "O acórdão foi publicado em 03/11/2026 e, em 27/12/2026, a página oficial do tema ainda não registrava o trânsito em julgado. Para quem identifica uma cobrança indevida, ajuda reunir:",
+        ],
+        bullets: [
+          "Faturas, extratos ou contracheques que mostrem a cobrança e o pagamento.",
+          "O contrato, se houver, e a oferta que foi aceita.",
+          "Protocolos, mensagens e e-mails em que a cobrança foi contestada, com as datas.",
+          "A resposta do fornecedor ou o registro de que ele não respondeu.",
+        ],
+      },
+    ],
+  },
+  {
+    // Conteúdo conferido no site oficial do STJ em 2026-12-27.
+    status: "publicado",
+    slug: "execucao-fiscal-devedor-falecido-espolio-tema-1393",
+    topics: ["execucao-fiscal", "defesas-na-execucao-fiscal"],
+    officialSources: [
+      {
+        label: "STJ · Tema 1393 dos repetitivos",
+        url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=1393&cod_tema_final=1393",
+      },
+      {
+        label: "STJ · Informativo de Jurisprudência 912",
+        url: "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=022729",
+      },
+      {
+        label: "Lei de Execução Fiscal (Lei 6.830/1980)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l6830.htm",
+      },
+      {
+        label: "Código Tributário Nacional (Lei 5.172/1966)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm",
+      },
+    ],
+    area: "execucoes-fiscais",
+    title:
+      "Execução fiscal contra pessoa falecida: quando a cobrança pode seguir contra o espólio ou os herdeiros",
+    excerpt:
+      "No Tema 1393, o STJ fixou que o redirecionamento só é possível se o devedor morreu depois de citado no processo. Entenda o motivo e o que conferir nas datas.",
+    date: "2026-12-27",
+    readMinutes: 5,
+    type: "Análise",
+    references: [
+      "Lei 6.830/1980, art. 2º, §§ 5º, 6º e 8º",
+      "CTN, art. 142",
+      "STJ, Tema 1393 (REsp 2.237.254 e REsp 2.227.141, j. 20/08/2026)",
+      "STJ, Súmula 392",
+    ],
+    sections: [
+      {
+        heading: "A questão",
+        paragraphs: [
+          "É comum a Fazenda ajuizar a execução fiscal e só depois descobrir que o devedor morreu. A dúvida era se o processo poderia continuar contra o espólio ou os herdeiros quando a morte ocorreu antes da citação.",
+        ],
+      },
+      {
+        heading: "O que o STJ decidiu",
+        paragraphs: [
+          "Em 20/08/2026, a Primeira Seção do STJ julgou o tema em recurso repetitivo e fixou a tese:",
+        ],
+        quote:
+          "O redirecionamento da execução fiscal contra o espólio ou os sucessores só é admitido quando o falecimento do contribuinte ocorrer depois de ele ter sido devidamente citado nos respectivos autos.",
+      },
+      {
+        heading: "Por que a citação é o marco",
+        paragraphs: [
+          "A execução fiscal se apoia em um título que a própria Fazenda constitui, a certidão de dívida ativa (CDA). Por isso, segundo o STJ, a identificação correta do devedor é requisito da inscrição e do título, e não pode ser corrigida no meio do processo.",
+          "Essa lógica acompanha a Súmula 392, que permite substituir a certidão para corrigir erro material ou formal, “vedada a modificação do sujeito passivo da execução”. Se a pessoa morreu antes da citação, o STJ entende que a execução deve ser extinta.",
+        ],
+      },
+      {
+        heading: "O que a decisão não diz",
+        paragraphs: [
+          "A tese trata do processo de execução, e não do perdão da dívida. A extinção da execução não impede, por si só, que a Fazenda faça nova cobrança contra quem responde pelo débito, respeitados os prazos legais e os limites da herança.",
+          "A tese é de observância obrigatória pelos juízes e tribunais, e a decisão transitou em julgado em 23/10/2026.",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: ["A análise depende da comparação entre as datas. Vale reunir:"],
+        bullets: [
+          "Certidão de óbito.",
+          "Cópia da execução fiscal, com a data do ajuizamento e a da citação, se houve.",
+          "A certidão de dívida ativa, para ver em nome de quem a dívida foi inscrita e quando.",
+          "Documentos do inventário ou da partilha.",
+        ],
+      },
+    ],
+  },
+  {
+    // Conteúdo conferido no site oficial do STJ em 2026-12-27.
+    status: "publicado",
+    slug: "revisao-beneficio-inss-prazo-dez-anos-tema-1370",
+    topics: ["aposentadorias-e-revisoes"],
+    officialSources: [
+      {
+        label: "STJ · Tema 1370 dos repetitivos",
+        url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=1370&cod_tema_final=1370",
+      },
+      {
+        label: "STJ · Informativo de Jurisprudência 914",
+        url: "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=023247",
+      },
+      {
+        label: "Lei de Benefícios (Lei 8.213/1991)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
+      },
+    ],
+    area: "previdenciario",
+    title:
+      "Revisão de benefício do INSS: o prazo é de 10 anos e o pedido administrativo não o renova",
+    excerpt:
+      "O STJ decidiu, no Tema 1370, que o prazo para revisar a concessão do benefício é único. Veja de quando ele conta e o que fica fora dele.",
+    date: "2026-12-27",
+    readMinutes: 5,
+    type: "Análise",
+    references: [
+      "Lei 8.213/1991, art. 103",
+      "Código Civil, art. 207",
+      "STJ, Tema 1370 (REsp 2.205.049, REsp 2.178.138 e REsp 2.225.369, j. 03/12/2026)",
+      "STF, Tema 313 (RE 626.489)",
+      "STF, ADI 6.096",
+    ],
+    sections: [
+      {
+        heading: "A questão",
+        paragraphs: [
+          "Quem recebe benefício do INSS e percebe erro no cálculo ou na concessão pode pedir a revisão. O art. 103 da Lei 8.213/1991 dá prazo de 10 anos para isso. A dúvida era se o pedido de revisão feito no próprio INSS abria um novo prazo de 10 anos.",
+        ],
+      },
+      {
+        heading: "O que o STJ decidiu",
+        paragraphs: [
+          "Em 03/12/2026, a Primeira Seção respondeu que não, por maioria, em recurso repetitivo. A segunda parte da tese diz:",
+        ],
+        quote:
+          "O prazo decadencial para revisão do ato de concessão de benefício previdenciário é único, de 10 anos, contado do dia primeiro do mês seguinte ao do recebimento da primeira prestação, e não se suspende, não se interrompe, nem se renova pela formulação de pedido de revisão na via administrativa.",
+      },
+      {
+        heading: "O que fica fora desse prazo",
+        paragraphs: [
+          "Segundo o STJ, a decadência atinge só o direito de revisar o ato de concessão. Ela não alcança o direito de pedir um benefício que nunca foi concedido.",
+          "O tribunal chegou a essa conclusão porque o STF, na ADI 6.096, declarou inconstitucional a mudança feita pela Lei 13.846/2019, que estendia o prazo aos casos de indeferimento, cancelamento ou cessação. Com isso, voltou a valer a redação de 2004.",
+          "Já a cobrança de parcelas vencidas segue outra regra, a prescrição de cinco anos.",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: [
+          "Esperar a resposta do INSS não interrompe o prazo para ir à Justiça. O acórdão foi publicado em 18/12/2026 e, em 27/12/2026, a página oficial do tema ainda não registrava o trânsito em julgado. Para saber se ainda há prazo, vale conferir:",
+        ],
+        bullets: [
+          "A carta de concessão, com a data de início do benefício.",
+          "O extrato que mostra a data do primeiro pagamento, porque é dela que se conta o prazo.",
+          "O cadastro de contribuições (CNIS) e os documentos de períodos que ficaram de fora.",
+          "Cópia do pedido de revisão já feito ao INSS, se houver, e da resposta.",
         ],
       },
     ],

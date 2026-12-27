@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Gavel, Scale, Search, X } from "lucide-react";
 
 import { areas, blogAreas, retiredAreas, type Article } from "@/lib/blog-meta";
@@ -10,6 +11,12 @@ import {
   textMatchesTopic,
   topics,
 } from "@/lib/library-search";
+import {
+  decisionMatchesKind,
+  searchDecisions,
+  type Decision,
+  type DecisionsResult,
+} from "@/lib/decisions";
 import { searchPrecedents, type Precedent } from "@/lib/precedents";
 import { radarForArea, radarMatchesKind, searchRadar, type RadarItem } from "@/lib/radar";
 import { indexText, searchWords } from "@/lib/text";
@@ -18,6 +25,22 @@ import { legalItems, RadarCard, useRadar } from "./official-radar";
 import { Button } from "./ui/button";
 
 const KINDS = ["Análise", "Jurisprudência", "Súmula", "Tese"] as const;
+
+const DECISIONS_PAGE = 6;
+
+/** Decisões recentes do STJ por área (Informativo de Jurisprudência, lido pelo servidor). */
+function useDecisions() {
+  return useQuery({
+    queryKey: ["stj-decisions"],
+    queryFn: async (): Promise<DecisionsResult> => {
+      const res = await fetch("/api/public/decisoes");
+      if (!res.ok) throw new Error("decisões indisponíveis");
+      return res.json();
+    },
+    staleTime: 30 * 60 * 1000,
+    retry: 1,
+  });
+}
 
 const selectClass =
   "mt-2 w-full min-w-0 rounded-lg border border-input bg-card p-3 text-base pointer-fine:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -90,6 +113,23 @@ export function LibraryBrowser({
       }),
     [words, selectedArea, selectedTopic, kind],
   );
+  const decisions = useDecisions();
+  const decisionHits = useMemo(() => {
+    const t = selectedTopic ? getTopic(selectedTopic) : undefined;
+    return searchDecisions(
+      (decisions.data?.items ?? []).filter((d) => decisionMatchesKind(d, kind)),
+      {
+        words,
+        ...(selectedArea ? { area: selectedArea } : {}),
+        ...(t ? { matches: (text: string) => textMatchesTopic(text, t) } : {}),
+      },
+    );
+  }, [decisions.data, words, selectedArea, selectedTopic, kind]);
+  // "Ver mais" vale para a pesquisa atual; ao mudar os filtros, a lista volta ao começo.
+  const filterKey = `${query}|${selectedArea}|${selectedTopic}|${kind}`;
+  const [more, setMore] = useState({ key: "", count: DECISIONS_PAGE });
+  const decisionLimit = more.key === filterKey ? more.count : DECISIONS_PAGE;
+  const showDecisions = !kind || kind === "Jurisprudência" || kind === "Tese";
   const areaTopics = topics.filter((t) => t.area === selectedArea);
   const filtered = Boolean(query || kind || selectedArea !== area || selectedTopic !== topic);
 
@@ -284,8 +324,53 @@ export function LibraryBrowser({
         </section>
       )}
 
+      {showDecisions && (
+        <section aria-labelledby="lib-decisoes">
+          <SectionTitle id="lib-decisoes" step={3} count={decisionHits.length}>
+            Decisões recentes do STJ
+          </SectionTitle>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Lidas automaticamente do Informativo de Jurisprudência, publicação oficial do tribunal
+            {decisions.data?.editions[0]
+              ? ` (última edição: nº ${decisions.data.editions[0]})`
+              : ""}
+            . O texto é do STJ, não do escritório.
+          </p>
+          {decisions.isPending ? (
+            <p role="status" className="mt-4 text-sm text-muted-foreground">
+              Carregando decisões do STJ…
+            </p>
+          ) : decisionHits.length > 0 ? (
+            <>
+              <ul className="mt-4 grid gap-4 lg:grid-cols-2">
+                {decisionHits.slice(0, decisionLimit).map((d) => (
+                  <li key={d.id}>
+                    <DecisionCard item={d} />
+                  </li>
+                ))}
+              </ul>
+              {decisionHits.length > decisionLimit && (
+                <Button
+                  variant="outline"
+                  className="mt-4"
+                  onClick={() => setMore({ key: filterKey, count: decisionLimit + DECISIONS_PAGE })}
+                >
+                  Ver mais decisões
+                </Button>
+              )}
+            </>
+          ) : (
+            <p className="mt-4 text-sm text-muted-foreground">
+              {decisions.isError || !decisions.data?.items.length
+                ? "O site do STJ não respondeu agora. Tente novamente em alguns minutos."
+                : "Nenhuma decisão dos últimos informativos com esses filtros."}
+            </p>
+          )}
+        </section>
+      )}
+
       <section aria-labelledby="lib-novidades">
-        <SectionTitle id="lib-novidades" step={3} count={radarHits.length}>
+        <SectionTitle id="lib-novidades" step={4} count={radarHits.length}>
           Novidades oficiais
         </SectionTitle>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -316,7 +401,7 @@ export function LibraryBrowser({
 
       {withLaws && laws.length > 0 && (
         <section aria-labelledby="lib-leis">
-          <SectionTitle id="lib-leis" step={4} count={laws.length}>
+          <SectionTitle id="lib-leis" step={5} count={laws.length}>
             Legislação oficial
           </SectionTitle>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -399,6 +484,36 @@ function PrecedentCard({ item }: { item: Precedent }) {
         className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-gold-deep hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         Ver no site do {item.court}
+        <ArrowUpRight aria-hidden className="size-4" />
+      </a>
+    </article>
+  );
+}
+
+function DecisionCard({ item }: { item: Decision }) {
+  const date = formatDate(item.judged);
+  return (
+    <article className="flex h-full flex-col rounded-xl border border-border bg-card p-5 shadow-sm">
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <span className="rounded-full bg-gold/15 px-2.5 py-1 font-medium text-gold-deep">
+          {item.qualified ?? "Decisão"}
+        </span>
+        <span className="font-medium text-ink">STJ{item.panel ? ` · ${item.panel}` : ""}</span>
+        {date && <span className="text-muted-foreground">· julgado em {date}</span>}
+      </div>
+      <h3 className="mt-3 font-sans text-sm font-medium text-ink">{item.case}</h3>
+      <p className="mt-1 line-clamp-3 text-sm text-muted-foreground">{item.theme}</p>
+      <blockquote className="mt-3 border-l-2 border-gold/60 pl-3 text-sm leading-relaxed text-ink">
+        <p className="line-clamp-[10]">{item.thesis}</p>
+      </blockquote>
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-gold-deep hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        Ler no Informativo {item.edition} do STJ
+        <span className="sr-only"> (abre em nova aba)</span>
         <ArrowUpRight aria-hidden className="size-4" />
       </a>
     </article>
