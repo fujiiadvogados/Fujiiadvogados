@@ -1,9 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ExternalLink, Radio } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
-import { blogAreas } from "@/lib/blog-meta";
-import { areaIcon } from "@/lib/area-icons";
 import { getTopic, textMatchesTopic } from "@/lib/library-search";
 import {
   radarForArea,
@@ -158,11 +156,7 @@ export function AreaRadar({
 
   return (
     <section aria-labelledby={`radar-${key}`} className={className}>
-      <div className="flex items-center gap-3">
-        <Radio aria-hidden className="size-5 text-gold" />
-        <p className="eyebrow">Atualização automática</p>
-      </div>
-      <h2 id={`radar-${key}`} className="mt-3 text-3xl text-ink">
+      <h2 id={`radar-${key}`} className="text-3xl text-ink">
         Novidades oficiais
       </h2>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
@@ -200,59 +194,21 @@ export function AreaRadar({
   );
 }
 
-/** Painel do início do blog: todas as atualizações, com filtro por área. */
+/** Painel do início do blog: as atualizações mais recentes. As de cada área ficam na página dela. */
 export function RadarPanel() {
   const { data, isPending, isError } = useRadar();
-  const [area, setArea] = useState("");
-  const items = useMemo(
-    () => radarForArea(legalItems(data?.items ?? []), area || undefined).slice(0, 9),
-    [data, area],
-  );
-  const counts = useMemo(() => {
-    const c: Record<string, number> = {};
-    for (const i of data?.items ?? []) for (const a of i.areas) c[a] = (c[a] ?? 0) + 1;
-    return c;
-  }, [data]);
+  const items = useMemo(() => radarForArea(legalItems(data?.items ?? [])).slice(0, 6), [data]);
 
   return (
     <section aria-labelledby="radar-oficial" className="mx-auto mt-20 max-w-6xl px-5">
-      <div className="flex items-center gap-3">
-        <Radio aria-hidden className="size-5 text-gold" />
-        <p className="eyebrow">Direto das fontes oficiais</p>
-      </div>
-      <h2 id="radar-oficial" className="mt-3 text-4xl text-ink">
+      <h2 id="radar-oficial" className="text-4xl text-ink">
         Radar jurídico
       </h2>
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
         STJ, Banco Central, Câmara dos Deputados, Senado e Agência Brasil. Atualizado
-        automaticamente a cada 30 minutos nas nove áreas; cada item abre a publicação original.
+        automaticamente a cada 30 minutos; cada item abre a publicação original.
         <RadarChecked data={data} />
       </p>
-      <div
-        role="group"
-        aria-label="Filtrar por área"
-        className="mt-6 scroll-hint flex gap-2 pb-2 md:flex-wrap"
-      >
-        {[{ slug: "", short: "Todas" }, ...blogAreas].map((a) => {
-          const Icon = a.slug ? areaIcon(a.slug) : Radio;
-          const active = area === a.slug;
-          return (
-            <button
-              key={a.slug || "todas"}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setArea(a.slug)}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:border-gold/60"}`}
-            >
-              <Icon aria-hidden className="size-4" />
-              {a.short}
-              {a.slug && counts[a.slug] ? (
-                <span className="text-xs opacity-70">{counts[a.slug]}</span>
-              ) : null}
-            </button>
-          );
-        })}
-      </div>
       <div className="mt-6">
         {isPending ? (
           <RadarSkeleton />
@@ -268,7 +224,7 @@ export function RadarPanel() {
           </div>
         ) : (
           <p className="rounded-xl border border-border bg-secondary/50 p-5 text-sm text-muted-foreground">
-            Nenhuma publicação oficial recente nesta área.
+            Nenhuma publicação oficial recente.
           </p>
         )}
       </div>
@@ -302,46 +258,4 @@ export function OfficialLinks({ area }: { area: string }) {
       </ul>
     </section>
   );
-}
-
-/** Faixa do topo do blog: mostra quando o radar foi verificado e quantas novidades há. */
-export function RadarStatus({ fallback }: { fallback: string }) {
-  const { data } = useRadar();
-  const items = data ? legalItems(data.items) : [];
-  if (!data?.checkedAt || !items.length) return <>{fallback}</>;
-  const week = Date.now() - 7 * 86400000;
-  const recent = items.filter((i) => (Date.parse(i.date) || 0) >= week).length;
-  return (
-    <>
-      Atualizado automaticamente {formatCheckedAt(data.checkedAt)} · {recent}{" "}
-      {recent === 1 ? "novidade oficial" : "novidades oficiais"} nos últimos 7 dias
-    </>
-  );
-}
-
-/** Última novidade oficial da área, para os cartões de áreas. */
-export function AreaLatest({ area }: { area: string | string[] }) {
-  const { data, isPending } = useRadar();
-  const key = Array.isArray(area) ? area.join("-") : area;
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const list = useMemo(() => itemsForAreas(data?.items ?? [], area), [data, key]);
-  if (isPending)
-    return <span className="mt-4 block h-4 w-2/3 animate-pulse rounded bg-secondary" />;
-  const latest = list[0];
-  if (!latest) return null;
-  return (
-    <span className="mt-4 block border-t border-border pt-3 text-xs text-muted-foreground">
-      <span className="font-medium text-gold-deep">
-        {list.length} {list.length === 1 ? "novidade oficial" : "novidades oficiais"}
-      </span>
-      <span className="mt-1 line-clamp-2 block text-foreground/80">
-        {formatRadarDate(latest.date)} · {latest.title}
-      </span>
-    </span>
-  );
-}
-
-/** Áreas do blog/radar de uma área do site (desde 2026-12-23 os dois usam os mesmos slugs). */
-export function radarAreasForSite(slug: string): string[] {
-  return [slug];
 }

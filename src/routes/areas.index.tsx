@@ -27,15 +27,12 @@ function AreasIndex() {
         <section className="relative overflow-hidden border-b border-border">
           <div className="pointer-events-none absolute inset-0 bg-[image:var(--gradient-halo)]" />
           <div className="relative mx-auto w-full max-w-[80rem] px-[5vw] py-14 sm:px-8 sm:py-20 xl:px-12">
-            <p className="text-xs tracking-[0.28em] text-muted-foreground uppercase">
+            <h1 className="max-w-3xl text-3xl leading-tight text-primary sm:text-4xl">
               Áreas de atuação
-            </p>
-            <h1 className="mt-3 max-w-3xl text-3xl leading-tight text-primary sm:text-4xl">
-              Nove áreas de atuação, cada uma com suas subáreas
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground hyphens-none">
-              Cada área reúne subáreas correlatas, com diagnóstico prévio e avaliação honesta das
-              chances reais de êxito. Veja abaixo onde podemos ajudar.
+              O escritório atua em nove áreas do Direito, na via consultiva, administrativa e
+              judicial.
             </p>
           </div>
         </section>

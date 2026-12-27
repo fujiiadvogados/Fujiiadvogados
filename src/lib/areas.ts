@@ -12,7 +12,6 @@ export type Area = {
   commercial: string;
   promise: string;
   text: string;
-  problem: string;
   solution: string;
   /** Foto da área (reserva), versões por largura e imagem de compartilhamento (1200x630). */
   image: string;
@@ -30,7 +29,6 @@ type RawArea = {
   commercial: string;
   promise: string;
   description: string;
-  problem: string;
   solution: string;
   subareas: string[];
   faq: Faq[];
@@ -58,7 +56,6 @@ export const AREAS: Area[] = (practiceAreas as RawArea[]).map((area) => {
     commercial: area.commercial,
     promise: area.promise,
     text: area.description,
-    problem: area.problem,
     solution: area.solution,
     image: photo.src,
     imageSrcSet: photo.srcSet,

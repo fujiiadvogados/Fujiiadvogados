@@ -20,8 +20,7 @@ export function LocationMap() {
     >
       <div className="mx-auto grid w-full max-w-[80rem] gap-10 px-[5vw] sm:px-8 lg:grid-cols-[0.8fr_1.2fr] xl:px-12">
         <div>
-          <p className="text-xs tracking-[0.28em] text-muted-foreground uppercase">Localização</p>
-          <h2 className="mt-3 text-3xl leading-tight text-primary">Onde nos encontrar</h2>
+          <h2 className="text-3xl leading-tight text-primary sm:text-4xl">Localização</h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
             Atendimento presencial mediante agendamento prévio e atendimento remoto por
             videoconferência para todo o Brasil.

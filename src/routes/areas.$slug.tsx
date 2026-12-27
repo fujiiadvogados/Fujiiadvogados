@@ -1,14 +1,11 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant";
-import { WhatsappIcon } from "@/components/brand-icons";
 import { AREAS, getArea } from "@/lib/areas";
-import { AreaRadar, radarAreasForSite } from "@/components/official-radar";
 import { breadcrumbJsonLd, faqJsonLd, pageHead, publicPageHeaders } from "@/lib/seo";
-import { areaLink } from "@/lib/site";
 
 export const Route = createFileRoute("/areas/$slug")({
   loader: ({ params }) => {
@@ -96,34 +93,18 @@ function AreaDetail() {
                   Áreas de atuação
                 </Link>
               </nav>
-              <p className="mt-4 text-[0.7rem] tracking-[0.24em] text-gold-ink uppercase">
-                {area.title}
-              </p>
-              <h1 className="mt-3 text-3xl leading-tight text-primary sm:text-4xl">
-                {area.commercial}
-              </h1>
-              <div className="mt-4 h-px w-20 rule-gold" />
+              <h1 className="mt-3 text-3xl leading-tight text-primary sm:text-4xl">{area.title}</h1>
+              <p className="mt-2 text-base text-gold-ink">{area.commercial}</p>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground hyphens-none">
                 {area.text}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={areaLink(area.title)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm tracking-wide text-primary-foreground"
-                >
-                  <WhatsappIcon className="h-4 w-4" />
-                  Falar sobre o meu caso
-                </a>
-                <Link
-                  to="/"
-                  hash="contato"
-                  className="inline-flex min-h-12 items-center rounded-full border border-border px-6 text-sm tracking-wide text-primary transition-colors hover:bg-secondary"
-                >
-                  Enviar mensagem
-                </Link>
-              </div>
+              <Link
+                to="/"
+                hash="contato"
+                className="mt-8 inline-flex min-h-12 items-center rounded-full border border-border px-6 text-sm tracking-wide text-primary transition-colors hover:bg-secondary"
+              >
+                Entre em contato
+              </Link>
             </div>
 
             <img
@@ -139,63 +120,38 @@ function AreaDetail() {
           </div>
         </section>
 
-        <section className="mx-auto w-full max-w-[80rem] px-[5vw] py-14 sm:px-8 sm:py-20 xl:px-12">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-card p-7">
-              <p className="text-xs tracking-[0.22em] text-muted-foreground uppercase">
-                O problema
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-foreground/80 hyphens-none">
-                {area.problem}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-gold/40 bg-card p-7">
-              <p className="text-xs tracking-[0.22em] text-gold-ink uppercase">Como atuamos</p>
-              <p className="mt-4 text-base leading-relaxed text-foreground/80 hyphens-none">
-                {area.solution}
-              </p>
-            </div>
-          </div>
-        </section>
-
         <section
           id="subareas"
-          className="scroll-mt-24 border-y border-border bg-[image:var(--gradient-veil)] py-14 sm:py-20"
+          className="mx-auto w-full max-w-[80rem] scroll-mt-24 px-[5vw] py-14 sm:px-8 sm:py-20 xl:px-12"
         >
-          <div className="mx-auto w-full max-w-[80rem] px-[5vw] sm:px-8 xl:px-12">
-            <h2 className="text-2xl text-primary sm:text-3xl">Subáreas de atuação</h2>
-            <div className="mt-3 h-px w-16 rule-gold" />
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {area.subareas.map((s) => (
-                <li
-                  key={s}
-                  className="flex gap-2 rounded-xl border border-border bg-card px-4 py-3 text-sm leading-relaxed text-foreground/80"
-                >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold-ink" />
-                  <span>{s}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h2 className="text-2xl text-primary sm:text-3xl">Subáreas de atuação</h2>
+              <ul className="mt-6 text-sm leading-relaxed text-foreground/80">
+                {area.subareas.map((s) => (
+                  <li key={s} className="border-t border-border py-3">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-2xl text-primary sm:text-3xl">Forma de atuação</h2>
+              <p className="mt-6 text-base leading-relaxed text-foreground/80">{area.solution}</p>
+              <Link
+                to="/blog/area/$slug"
+                params={{ slug: area.slug }}
+                className="mt-6 inline-flex min-h-11 items-center text-sm text-gold-ink underline underline-offset-4"
+              >
+                Análises e novidades oficiais desta área no blog
+              </Link>
+            </div>
           </div>
         </section>
 
-        <div className="mx-auto w-full max-w-[80rem] px-[5vw] sm:px-8 xl:px-12">
-          <AreaRadar area={radarAreasForSite(area.slug)} className="pt-14 sm:pt-20" />
-          <p className="mt-6 text-sm">
-            <Link
-              to="/blog/area/$slug"
-              params={{ slug: area.slug }}
-              className="font-medium text-gold-ink underline-offset-4 hover:underline"
-            >
-              Ver a biblioteca completa desta área no blog →
-            </Link>
-          </p>
-        </div>
-
         {area.faq.length > 0 && (
-          <section className="mx-auto w-full max-w-[80rem] px-[5vw] py-14 sm:px-8 sm:py-20 xl:px-12">
+          <section className="mx-auto w-full max-w-[80rem] px-[5vw] pb-14 sm:px-8 sm:pb-20 xl:px-12">
             <h2 className="text-2xl text-primary sm:text-3xl">Perguntas frequentes</h2>
-            <div className="mt-3 h-px w-16 rule-gold" />
             <div className="mt-8 grid gap-4 lg:grid-cols-2">
               {area.faq.map((f) => (
                 <details key={f.q} className="group rounded-2xl border border-border bg-card p-6">
@@ -215,22 +171,19 @@ function AreaDetail() {
           <section className="border-t border-border py-14 sm:py-20">
             <div className="mx-auto w-full max-w-[80rem] px-[5vw] sm:px-8 xl:px-12">
               <h2 className="text-2xl text-primary sm:text-3xl">Outras áreas de atuação</h2>
-              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-6 grid gap-x-10 text-sm sm:grid-cols-2 lg:grid-cols-4">
                 {related.map((r) => (
-                  <Link
-                    key={r.slug}
-                    to="/areas/$slug"
-                    params={{ slug: r.slug }}
-                    className="card-lift group rounded-2xl border border-border bg-card p-6"
-                  >
-                    <p className="text-xs tracking-[0.2em] text-gold-ink uppercase">{r.title}</p>
-                    <p className="mt-2 text-lg text-primary">{r.commercial}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground hyphens-none">
-                      {r.promise}
-                    </p>
-                  </Link>
+                  <li key={r.slug}>
+                    <Link
+                      to="/areas/$slug"
+                      params={{ slug: r.slug }}
+                      className="inline-flex min-h-11 items-center text-primary transition-colors hover:text-gold-ink"
+                    >
+                      {r.title}
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </section>
         )}

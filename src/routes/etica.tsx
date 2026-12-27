@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ShieldCheck, Scale, MessageSquare } from "lucide-react";
 
 import { SiteHeader } from "@/components/site-header";
@@ -8,7 +8,7 @@ import { pageHead, publicPageHeaders } from "@/lib/seo";
 
 const TITLE = "Ética, Moral e Valores — Fujii Advocacia & Consultoria Jurídica";
 const DESCRIPTION =
-  "Nosso pacto de integridade: sigilo profissional, prevenção de conflito de interesses, compliance anticorrupção, comunicação clara e honorários justos conforme a OAB.";
+  "Compromissos éticos do escritório: sigilo profissional, prevenção de conflito de interesses, anticorrupção, comunicação clara e honorários conforme a OAB.";
 
 export const Route = createFileRoute("/etica")({
   headers: publicPageHeaders,
@@ -30,22 +30,22 @@ const CONDUTA = [
   {
     icon: MessageSquare,
     title: "Anticorrupção e compliance",
-    text: "Tolerância zero a práticas ilícitas, tráfico de influência ou pagamentos facilitadores. Nossa atuação é técnica, documentada e defensável em qualquer instância.",
+    text: "O escritório não admite práticas ilícitas, tráfico de influência ou pagamentos facilitadores. A atuação é técnica e documentada.",
   },
 ];
 
 const PILARES_CLIENTE = [
   {
     title: "Comunicação clara",
-    text: "Nós explicamos o processo sem juridiquês desnecessário. Você recebe atualizações objetivas e sabe, a qualquer momento, em que fase o caso está e qual é o próximo passo.",
+    text: "O andamento é explicado em linguagem acessível, com informação sobre a fase do caso e os próximos passos.",
   },
   {
-    title: "Honorários justos",
-    text: "Cobrança transparente e proporcional à complexidade do trabalho, formalizada em contrato e alinhada à Tabela de Honorários e ao Código de Ética da OAB. Sem cobranças surpresa.",
+    title: "Honorários",
+    text: "Formalizados em contrato escrito, conforme a complexidade do trabalho, a Tabela de Honorários e o Código de Ética da OAB.",
   },
   {
-    title: "Realismo jurídico",
-    text: "Somos honestos sobre as chances reais de êxito. Quando o caminho judicial não é o melhor, dizemos isso — e indicamos a alternativa administrativa ou negocial mais segura.",
+    title: "Informação sobre riscos",
+    text: "O cliente é informado dos riscos de cada medida e das alternativas administrativas ou negociais, quando existirem.",
   },
 ];
 
@@ -58,19 +58,12 @@ function Etica() {
         <section className="relative overflow-hidden border-b border-border">
           <div className="pointer-events-none absolute inset-0 bg-[image:var(--gradient-halo)]" />
           <div className="relative mx-auto w-full max-w-[80rem] px-[5vw] py-16 sm:px-8 sm:py-20 xl:px-12">
-            <p className="text-xs tracking-[0.28em] text-muted-foreground uppercase">
-              Ética, moral e valores
-            </p>
-            <h1 className="mt-3 max-w-3xl text-3xl leading-tight sm:text-4xl lg:text-5xl">
-              <span className="text-gilded">Nosso pacto de integridade</span>
-              <span className="mt-2 block text-primary">
-                o que sustenta cada orientação que damos
-              </span>
+            <h1 className="max-w-3xl text-3xl leading-tight text-primary sm:text-4xl lg:text-5xl">
+              Ética e valores
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              Ética, para nós, não é texto protocolar: é método de trabalho. Estes são os
-              compromissos que assumimos com cada cliente e que orientam a conduta interna da banca,
-              em conformidade com o Estatuto da Advocacia e o Código de Ética da OAB.
+              Compromissos que orientam a conduta do escritório e a relação com os clientes, em
+              conformidade com o Estatuto da Advocacia e o Código de Ética da OAB.
             </p>
           </div>
         </section>
@@ -90,15 +83,14 @@ function Etica() {
 
         <section className="border-y border-border bg-[image:var(--gradient-veil)] py-16 sm:py-20">
           <div className="mx-auto w-full max-w-[80rem] px-[5vw] sm:px-8 xl:px-12">
-            <h2 className="text-3xl text-primary">Pilares morais perante o cliente</h2>
+            <h2 className="text-3xl text-primary">Relação com o cliente</h2>
             <div className="mt-10 grid gap-6 md:grid-cols-3">
               {PILARES_CLIENTE.map((p) => (
                 <article
                   key={p.title}
                   className="rounded-xl border border-border bg-card p-6 sm:p-8"
                 >
-                  <div className="h-px w-10 rule-gold" />
-                  <h3 className="mt-4 text-xl text-primary">{p.title}</h3>
+                  <h3 className="text-xl text-primary">{p.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
                 </article>
               ))}
@@ -110,15 +102,9 @@ function Etica() {
                 Toda a comunicação deste site observa o Provimento nº 205/2021 do Conselho Federal
                 da OAB: conteúdo informativo, sem mercantilização da profissão, sem captação de
                 clientela, sem divulgação de valores de causas, resultados obtidos ou promessas de
-                êxito. Nossos dados pessoais e processuais são tratados conforme a LGPD (Lei nº
+                êxito. Os dados pessoais e processuais são tratados conforme a LGPD (Lei nº
                 13.709/2018).
               </p>
-              <Link
-                to="/quem-somos"
-                className="mt-6 inline-flex min-h-11 items-center rounded-full border border-gold/60 px-5 text-xs tracking-[0.14em] text-primary uppercase transition-colors hover:bg-secondary"
-              >
-                Conhecer o escritório
-              </Link>
             </div>
           </div>
         </section>

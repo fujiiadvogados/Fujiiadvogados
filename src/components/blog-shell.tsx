@@ -5,7 +5,6 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant";
 import { blogAreas, formatDate, getArea, type Article } from "@/lib/blog-meta";
-import { areaIcon } from "@/lib/area-icons";
 
 /** Navegação própria do blog, exibida logo abaixo do cabeçalho do site. */
 export function BlogNav() {
@@ -28,21 +27,17 @@ export function BlogNav() {
           Biblioteca
         </Link>
         <span aria-hidden className="h-4 w-px shrink-0 bg-border" />
-        {blogAreas.map((a) => {
-          const Icon = areaIcon(a.slug);
-          return (
-            <Link
-              key={a.slug}
-              to="/blog/area/$slug"
-              params={{ slug: a.slug }}
-              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 text-muted-foreground hover:text-gold-deep"
-              activeProps={{ className: "text-gold-deep" }}
-            >
-              <Icon aria-hidden className="size-3.5" />
-              {a.short}
-            </Link>
-          );
-        })}
+        {blogAreas.map((a) => (
+          <Link
+            key={a.slug}
+            to="/blog/area/$slug"
+            params={{ slug: a.slug }}
+            className="inline-flex min-h-9 shrink-0 items-center text-muted-foreground hover:text-gold-deep"
+            activeProps={{ className: "text-gold-deep" }}
+          >
+            {a.short}
+          </Link>
+        ))}
       </div>
     </nav>
   );
@@ -81,22 +76,15 @@ export function Page({ children }: { children: ReactNode }) {
 
 export function ArticleCard({ article, large }: { article: Article; large?: boolean }) {
   const area = getArea(article.area);
-  const Icon = areaIcon(article.area);
   return (
     <Link
       to="/blog/artigo/$slug"
       params={{ slug: article.slug }}
       className="group flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] text-gold-deep">
-          <Icon aria-hidden className="size-3.5" />
-          {area?.short ?? area?.name}
-        </span>
-        <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
-          {article.type}
-        </span>
-      </div>
+      <p className="text-xs font-medium tracking-[0.12em] text-gold-deep uppercase">
+        {area?.short ?? area?.name} · {article.type}
+      </p>
       <h3
         className={`mt-4 text-foreground group-hover:text-gold-deep transition-colors leading-tight ${large ? "text-3xl md:text-5xl" : "text-2xl"}`}
       >

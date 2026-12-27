@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Link } from "@tanstack/react-router";
 
 import { SiteHeader } from "@/components/site-header";
 import { BrandMark } from "@/components/brand-mark";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant";
-import { WhatsappIcon } from "@/components/brand-icons";
 import { pageHead, publicPageHeaders } from "@/lib/seo";
-import { WHATSAPP_LINK } from "@/lib/site";
-import { AREAS } from "@/lib/areas";
 
 const TITLE = "Quem Somos — Fujii Advocacia & Consultoria Jurídica";
 const DESCRIPTION =
-  "Missão, visão, valores e propósito da Fujii Advocacia & Consultoria Jurídica: trabalho técnico, linguagem clara, sigilo profissional e proximidade humana em Cuiabá (MT) e em todo o Brasil.";
+  "Missão, visão, valores e propósito da Fujii Advocacia & Consultoria Jurídica: trabalho técnico, linguagem clara e sigilo profissional, em Cuiabá (MT) e em todo o Brasil.";
 
 export const Route = createFileRoute("/quem-somos")({
   headers: publicPageHeaders,
@@ -23,26 +19,20 @@ export const Route = createFileRoute("/quem-somos")({
 const PILARES = [
   {
     title: "Missão",
-    text: "Transformar questões jurídicas complexas em decisões simples de tomar. Trabalho técnico, linguagem clara e cenários honestos de prazo, custo e risco — sem promessas vazias.",
+    text: "Prestar assessoria jurídica com trabalho técnico e linguagem clara, informando prazos, custos e riscos de cada alternativa.",
   },
   {
     title: "Visão",
-    text: "Ser uma referência regional em direito tributário, do agronegócio e do crédito rural, unindo profundidade técnica à proximidade humana no atendimento.",
+    text: "Atuar com profundidade técnica em direito tributário, do agronegócio e do crédito rural, com atendimento próximo ao cliente.",
   },
   {
     title: "Valores",
-    text: "Transparência em cada etapa, rigor técnico como método, sigilo profissional sobre o que nos é confiado e coerência entre o que se promete e o que se entrega.",
+    text: "Transparência em cada etapa, rigor técnico e sigilo profissional.",
   },
   {
     title: "Propósito",
-    text: "Devolver tranquilidade de decisão a quem está por trás de cada processo. Antes de um caso, existe uma família, uma lavoura, uma empresa — é por elas que trabalhamos.",
+    text: "Oferecer às pessoas, às famílias, aos produtores e às empresas a orientação necessária para decidir com conhecimento.",
   },
-];
-
-const NUMEROS = [
-  { label: "Áreas de atuação", value: String(AREAS.length) },
-  { label: "Atendimento", value: "Presencial e remoto" },
-  { label: "Abrangência", value: "Todo o Brasil" },
 ];
 
 function QuemSomos() {
@@ -54,17 +44,13 @@ function QuemSomos() {
         <section className="relative overflow-hidden border-b border-border">
           <div className="pointer-events-none absolute inset-0 bg-[image:var(--gradient-halo)]" />
           <div className="relative mx-auto w-full max-w-[80rem] px-[5vw] py-16 sm:px-8 sm:py-20 xl:px-12">
-            <p className="text-xs tracking-[0.28em] text-muted-foreground uppercase">Quem somos</p>
-            <h1 className="mt-3 max-w-3xl text-3xl leading-tight sm:text-4xl lg:text-5xl">
-              <span className="text-gilded">Fujii Advocacia & Consultoria Jurídica</span>
-              <span className="mt-2 block text-primary">
-                uma banca construída sobre técnica, discrição e confiança
-              </span>
+            <h1 className="max-w-3xl text-3xl leading-tight text-primary sm:text-4xl lg:text-5xl">
+              Quem somos
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              Nós acreditamos que a boa advocacia começa por ouvir. Antes de qualquer petição,
-              entendemos o contexto do cliente, mapeamos riscos e apresentamos as alternativas de
-              forma clara — incluindo aquelas que não nos interessam economicamente.
+              A Fujii Advocacia & Consultoria Jurídica é um escritório de Cuiabá (MT), conduzido
+              pelo Dr. Domingos D. S. Fujii, advogado inscrito na OAB/MT sob o n.° 38237/O. O
+              atendimento é presencial, mediante agendamento, e remoto para todo o Brasil.
             </p>
           </div>
         </section>
@@ -73,8 +59,7 @@ function QuemSomos() {
           <div className="grid gap-6 sm:grid-cols-2 sm:gap-8 xl:grid-cols-4">
             {PILARES.map((p) => (
               <article key={p.title} className="rounded-xl border border-border bg-card p-6 sm:p-8">
-                <div className="h-px w-10 rule-gold" />
-                <h2 className="mt-4 text-2xl text-primary">{p.title}</h2>
+                <h2 className="text-2xl text-primary">{p.title}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
               </article>
             ))}
@@ -85,45 +70,21 @@ function QuemSomos() {
           <div className="mx-auto grid w-full max-w-[80rem] items-center gap-10 px-[5vw] sm:px-8 md:grid-cols-2 xl:px-12">
             <BrandMark className="mx-auto h-auto w-full" />
             <div>
-              <p className="text-xs tracking-[0.28em] text-muted-foreground uppercase">
-                Como trabalhamos
-              </p>
-              <h2 className="mt-3 text-3xl text-primary">Um advogado ao seu lado</h2>
+              <h2 className="text-3xl text-primary">Como trabalhamos</h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                Cada caso recebe leitura individual. Estudamos documentos, avaliamos precedentes e
-                só então desenhamos a estratégia — sempre com um cenário realista de prazos, custos
-                e chances de êxito.
+                Cada caso é analisado individualmente. Estudamos os documentos e os precedentes
+                aplicáveis e apresentamos as alternativas, com prazos, custos e riscos.
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                Você acompanha o andamento com relatórios objetivos e canal direto de contato.
-                Usamos ferramentas modernas de gestão e monitoramento processual para reduzir o
-                tempo de resposta e evitar perda de prazos.
+                O cliente acompanha o andamento por relatórios e tem contato direto com o advogado
+                responsável.
               </p>
-              <dl className="mt-8 grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))]">
-                {NUMEROS.map((n) => (
-                  <div key={n.label} className="rounded-lg border border-border bg-card p-4">
-                    <dt className="text-xs tracking-[0.14em] text-muted-foreground uppercase">
-                      {n.label}
-                    </dt>
-                    <dd className="mt-2 font-display text-xl text-primary">{n.value}</dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           </div>
         </section>
 
         <section className="mx-auto w-full max-w-[80rem] px-[5vw] py-16 sm:px-8 sm:py-20 xl:px-12">
-          <p className="text-xs tracking-[0.28em] text-muted-foreground uppercase">
-            Formação e qualificação
-          </p>
-          <h2 className="mt-3 max-w-2xl text-3xl text-primary">
-            Especialização que sustenta a estratégia
-          </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            A atuação do escritório é conduzida por advogado inscrito na Ordem dos Advogados do
-            Brasil, com formação continuada nas áreas em que atua:
-          </p>
+          <h2 className="text-3xl text-primary">Formação</h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
@@ -140,37 +101,11 @@ function QuemSomos() {
               },
             ].map((item) => (
               <li key={item.title} className="rounded-2xl border border-border bg-card p-6">
-                <div className="h-px w-10 rule-gold" />
-                <h3 className="mt-4 text-lg leading-snug text-primary">{item.title}</h3>
+                <h3 className="text-lg leading-snug text-primary">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
               </li>
             ))}
           </ul>
-        </section>
-
-        <section className="mx-auto w-full max-w-[80rem] px-[5vw] py-16 text-center sm:px-8 sm:py-20 xl:px-12">
-          <h2 className="text-3xl text-primary">Vamos conversar sobre o seu caso</h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-            O primeiro contato é simples e sigiloso. Conte o que está acontecendo e indicamos o
-            caminho técnico mais seguro.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 text-sm tracking-wide text-primary-foreground"
-            >
-              <WhatsappIcon className="h-4 w-4" />
-              Falar com um advogado
-            </a>
-            <Link
-              to="/etica"
-              className="inline-flex min-h-12 items-center rounded-full border border-border px-7 text-sm tracking-wide text-primary transition-colors hover:bg-secondary"
-            >
-              Ética e valores
-            </Link>
-          </div>
         </section>
       </main>
 
