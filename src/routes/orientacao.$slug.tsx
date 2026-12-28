@@ -151,7 +151,7 @@ function GuidancePage() {
               </h2>
               <p className="mt-5 text-base leading-relaxed text-foreground/85">{area.solution}</p>
               <p className="mt-4 text-base leading-relaxed text-foreground/85">
-                O trabalho é conduzido pelo Dr. Domingos D. S. Fujii, OAB/MT n.° 38237/O. Conheça{" "}
+                O trabalho é conduzido pelo Dr. Domingos D. S. Fujii, OAB/MT n.º 38237/O. Conheça{" "}
                 <Link to="/quem-somos" className={linkClass}>
                   o escritório
                 </Link>

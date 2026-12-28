@@ -7,7 +7,7 @@ import officeImage800 from "@/assets/escritorio-ilustrativo-800.webp";
 /*
  * Home escura/mascarada aprovada pelo Dr. Domingos: fundo quase preto/dourado,
  * escritório, nome só no topo e janela de luz que segue cursor/toque.
- * Logo existente, Dr. Domingos D. S. Fujii - Advogado - OAB/MT n.° 38237/O,
+ * Logo existente, Dr. Domingos D. S. Fujii - Advogado - OAB/MT n.º 38237/O,
  * WhatsApp e chat ficam só no cabeçalho; a abertura tem um único pedido de atendimento.
  * Tom institucional (pedido de 2026-12-27): sem frase de efeito, sem apelo de urgência.
  */
@@ -90,7 +90,7 @@ export function PremiumHero() {
               <span className="inline-flex flex-wrap items-baseline gap-x-2">
                 <span className="whitespace-nowrap">Dr. Domingos D. S. Fujii</span>
                 <span className="whitespace-nowrap">- Advogado -</span>
-                <span className="whitespace-nowrap">OAB/MT n.° 38237/O</span>
+                <span className="whitespace-nowrap">OAB/MT n.º 38237/O</span>
               </span>
             </p>
           </div>
