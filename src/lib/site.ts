@@ -9,7 +9,7 @@ export const EMAIL = "atendimento@fujiiadvogados.com.br";
 
 /** Endereço profissional do escritório (fonte única para página, rodapé e dados estruturados). */
 export const ADDRESS = {
-  street: "Rua Quatro, n° 53",
+  street: "Rua Quatro, nº 53",
   neighborhood: "Altos do Cerrado",
   city: "Cuiabá",
   state: "Mato Grosso",

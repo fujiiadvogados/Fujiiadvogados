@@ -45,7 +45,7 @@ export function SiteFooter() {
               </Tilt>
             </Link>
             <div>
-              <p className="text-sm font-semibold text-[#f5efe3]"><span className="inline-flex flex-wrap items-baseline gap-x-2"><span className="whitespace-nowrap">Dr. Domingos D. S. Fujii</span><span className="whitespace-nowrap">- Advogado -</span><span className="whitespace-nowrap">OAB/MT n.° 38237/O</span></span></p>
+              <p className="text-sm font-semibold text-[#f5efe3]"><span className="inline-flex flex-wrap items-baseline gap-x-2"><span className="whitespace-nowrap">Dr. Domingos D. S. Fujii</span><span className="whitespace-nowrap">- Advogado -</span><span className="whitespace-nowrap">OAB/MT n.º 38237/O</span></span></p>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-[#f5efe3]/75">
                 Atendimento presencial em Cuiabá (MT), mediante agendamento, e atendimento remoto
                 por videoconferência para todo o Brasil.

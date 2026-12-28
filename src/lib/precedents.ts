@@ -5,7 +5,8 @@ import { countMatches, indexText } from "./text";
  * Súmulas, teses e decisões do STF e do STJ por área.
  *
  * Regra editorial: o texto de cada item é o enunciado ou a tese OFICIAL, copiado
- * literalmente da fonte do tribunal (link em `url`). Não resumir, não reescrever e
+ * literalmente da fonte do tribunal (link em `url`). Única diferença aceita: acento e trema
+ * na grafia atual (Súmulas 149 e 314 do STJ). Não resumir, não reescrever e
  * não incluir precedente sem conferir a redação vigente. Súmula cancelada ou
  * alterada não entra. Inclusões passam pela revisão do Dr. Domingos.
  */
@@ -233,7 +234,7 @@ export const precedents: Precedent[] = [
     court: "STJ",
     kind: "Súmula",
     label: "Súmula 314",
-    text: "Em execução fiscal, não localizados bens penhoráveis, suspende-se o processo por um ano, findo o qual se inicia o prazo da prescrição qüinqüenal intercorrente.",
+    text: "Em execução fiscal, não localizados bens penhoráveis, suspende-se o processo por um ano, findo o qual se inicia o prazo da prescrição quinquenal intercorrente.",
     date: "2005-12-12",
     url: stjSumula(314),
     areas: ["execucoes-fiscais"],
@@ -379,7 +380,7 @@ export const precedents: Precedent[] = [
     court: "STJ",
     kind: "Súmula",
     label: "Súmula 149",
-    text: "A prova exclusivamente testemunhal não basta a comprovação da atividade rurícola, para efeito da obtenção de benefício previdenciário.",
+    text: "A prova exclusivamente testemunhal não basta à comprovação da atividade rurícola, para efeito da obtenção de benefício previdenciário.",
     date: "1995-12-07",
     url: stjSumula(149),
     areas: ["previdenciario"],

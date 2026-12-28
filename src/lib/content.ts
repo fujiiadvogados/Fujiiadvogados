@@ -45,18 +45,18 @@ export const articles: Article[] = [
           "Trata-se de precedente repetitivo, e não de súmula. A possibilidade de pedir recuperação não significa que todas as dívidas e garantias ficarão sujeitas ao plano; os requisitos de ingresso e a classificação dos créditos são questões distintas.",
         ],
         quote:
-          "Ao produtor rural que exerça sua atividade de forma empresarial há mais de dois anos é facultado requerer a recuperação judicial, desde que esteja inscrito na Junta Comercial no momento em que formalizar o pedido.",
+          "Ao produtor rural que exerça sua atividade de forma empresarial há mais de dois anos é facultado requerer a recuperação judicial, desde que esteja inscrito na Junta Comercial no momento em que formalizar o pedido recuperacional, independentemente do tempo de seu registro.",
       },
       {
         heading: "Controvérsias",
         paragraphs: [
-          "O art. 49, §6º, exige que os créditos sujeitos decorram exclusivamente da atividade rural e estejam discriminados nos documentos legais. Os §§7º e 8º regulam os recursos controlados, incluindo a sujeição daqueles não renegociados antes do pedido na forma legal. O §9º exclui dívidas contraídas nos três anos anteriores para adquirir propriedades rurais e suas garantias. O art. 11 da Lei 8.929/1994 também exclui créditos e garantias vinculados à CPR com liquidação física com antecipação de preço ou barter, ressalvado caso fortuito ou força maior que comprovadamente impeça a entrega, o que gera intenso debate entre credores e produtores.",
+          "O art. 49, §6º, exige que os créditos sujeitos decorram exclusivamente da atividade rural e estejam discriminados nos documentos legais. Os §§7º e 8º regulam os recursos controlados, incluindo a sujeição daqueles não renegociados antes do pedido na forma legal. O §9º exclui dívidas contraídas nos três anos anteriores para adquirir propriedades rurais e suas garantias. O art. 11 da Lei 8.929/1994 também exclui créditos e garantias vinculados à CPR com liquidação física, nos casos de antecipação do preço ou de barter, ressalvado caso fortuito ou força maior que comprovadamente impeça a entrega. A regra gera intenso debate entre credores e produtores.",
         ],
       },
       {
         heading: "Consequências práticas",
         paragraphs: [
-          "A recuperação do produtor exige preparo documental antes da crise se agravar.",
+          "A recuperação do produtor exige preparo documental antes de a crise se agravar.",
         ],
         bullets: [
           "Manter o LCDPR e a escrituração fiscal organizados e consistentes.",
@@ -95,7 +95,7 @@ export const articles: Article[] = [
       {
         heading: "Fundamentação legal",
         paragraphs: [
-          "O art. 186 da Constituição estabelece que a função social da propriedade rural é cumprida quando atende, simultaneamente, ao aproveitamento racional e adequado, à utilização adequada dos recursos naturais e preservação do meio ambiente, à observância das normas trabalhistas e à exploração que favoreça o bem-estar de proprietários e trabalhadores.",
+          "O art. 186 da Constituição estabelece que a função social da propriedade rural é cumprida quando atende, simultaneamente, ao aproveitamento racional e adequado, à utilização adequada dos recursos naturais e à preservação do meio ambiente, à observância das normas trabalhistas e à exploração que favoreça o bem-estar de proprietários e trabalhadores.",
           "A Lei 8.629/1993 regulamenta esses critérios, define os graus de utilização da terra (GUT) e de eficiência na exploração (GEE) e veda a desapropriação para reforma agrária da pequena e média propriedade, desde que o proprietário não possua outra (CF, art. 185).",
         ],
       },
@@ -189,7 +189,7 @@ export const articles: Article[] = [
       {
         heading: "Controvérsias",
         paragraphs: [
-          "Persistem dúvidas em situações limítrofes, como danos causados durante a execução de um contrato a terceiros ou relações de consumo, em que o CDC prevê prazo próprio de cinco anos para o fato do produto ou serviço (art. 27).",
+          "Persistem dúvidas em situações limítrofes, como danos causados a terceiros durante a execução de um contrato ou relações de consumo, em que o CDC prevê prazo próprio de cinco anos para o fato do produto ou serviço (art. 27).",
         ],
       },
       {
@@ -369,7 +369,7 @@ export const articles: Article[] = [
       {
         heading: "Controvérsias",
         paragraphs: [
-          "No Tema 1.118 (RE 1.298.647), julgado em 2025, o STF afastou responsabilização da Administração fundada exclusivamente na inversão do ônus da prova. Cabe à parte autora comprovar comportamento negligente ou nexo de causalidade entre o dano e a conduta do poder público. A inércia após notificação formal idônea sobre inadimplemento caracteriza comportamento negligente. A Súmula 331 deve ser lida conforme os Temas 246, 725 e 1.118 do STF.",
+          "No Tema 1.118 (RE 1.298.647), julgado em 2025, o STF afastou a responsabilização da Administração fundada exclusivamente na inversão do ônus da prova. Cabe à parte autora comprovar comportamento negligente ou nexo de causalidade entre o dano e a conduta do poder público. A inércia após notificação formal idônea sobre inadimplemento caracteriza comportamento negligente. A Súmula 331 deve ser lida conforme os Temas 246, 725 e 1.118 do STF.",
         ],
       },
       {
@@ -644,7 +644,7 @@ export const articles: Article[] = [
       {
         heading: "Informação clara e atualizada",
         paragraphs: [
-          "Assim que souber do problema, a companhia deve avisar o passageiro, inclusive pelos canais digitais, e manter as informações atualizadas: situação e previsão do voo, alternativas disponíveis e como receber a assistência. Nos canais digitais deve aparecer a data e a hora da última atualização. O motivo do atraso ou do cancelamento deve ser informado por escrito quando o passageiro pedir.",
+          "Assim que souber do problema, a companhia deve avisar o passageiro, inclusive pelos canais digitais, e manter as informações atualizadas: situação e previsão do voo, alternativas disponíveis e como receber a assistência. Nos canais digitais devem aparecer a data e a hora da última atualização. O motivo do atraso ou do cancelamento deve ser informado por escrito quando o passageiro pedir.",
         ],
       },
       {
@@ -656,7 +656,7 @@ export const articles: Article[] = [
       {
         heading: "Assistência não é indenização",
         paragraphs: [
-          "O texto novo separa as duas coisas: a assistência material não se confunde com a reparação civil, e prestá-la não significa que a companhia reconheceu culpa. O direito a indenização depende das provas de cada caso. Convém guardar:",
+          "O texto novo separa as duas coisas: a assistência material não se confunde com a reparação civil, e prestá-la não significa que a companhia reconheceu culpa. O direito à indenização depende das provas de cada caso. Convém guardar:",
         ],
         bullets: [
           "Cartão de embarque, bilhete e mensagens da companhia.",
@@ -1170,7 +1170,7 @@ export const articles: Article[] = [
         heading: "Testemunha sozinha não basta",
         paragraphs: ["O STJ consolidou a regra na Súmula 149:"],
         quote:
-          "A prova exclusivamente testemunhal não basta a comprovação da atividade rurícola, para efeito da obtenção de benefício previdenciário.",
+          "A prova exclusivamente testemunhal não basta à comprovação da atividade rurícola, para efeito da obtenção de benefício previdenciário.",
       },
       {
         heading: "Mas o documento não precisa cobrir todo o período",
@@ -1391,7 +1391,7 @@ export const articles: Article[] = [
       {
         heading: "Consequências práticas",
         paragraphs: [
-          "As súmulas resolvem pontos de cálculo e de legitimidade, mas o valor da indenização depende das provas de cada caso. Também é preciso observar o prazo de prescrição, explicado na análise sobre três ou dez anos.",
+          "As súmulas resolvem pontos de cálculo e de legitimidade, mas o valor da indenização depende das provas de cada caso. Também é preciso observar o prazo de prescrição, explicado na [análise sobre os prazos de três e dez anos](/blog/artigo/prescricao-responsabilidade-contratual-extracontratual).",
         ],
         bullets: [
           "Separar no pedido o que é dano material, dano moral e dano estético.",
@@ -1792,13 +1792,14 @@ export const articles: Article[] = [
       },
       {
         heading: "Quais dívidas entram",
-        paragraphs: ["Em resumo, e com as condições detalhadas no art. 1º, a lei abrange:"],
+        paragraphs: [
+          "Ficam fora as operações já encaminhadas para a dívida ativa da União. Em resumo, e com as condições detalhadas no art. 1º, a lei abrange:",
+        ],
         bullets: [
           "Custeio, comercialização e industrialização em dia na data da contratação, inclusive CPR com liquidação financeira.",
           "Custeio, comercialização e industrialização contratados até 31/12/2025, com atraso iniciado a partir de 01/01/2021 e ainda existente em 31/10/2026.",
           "Parcelas de investimento vencidas ou a vencer entre 01/01/2021 e 31/12/2026, de operações contratadas até 31/12/2025.",
           "Capital de giro rural contratado até 31/12/2025, em dia ou com atraso nas mesmas datas.",
-          "Ficam fora as operações já encaminhadas para a dívida ativa da União.",
         ],
       },
       {
@@ -1814,7 +1815,7 @@ export const articles: Article[] = [
         paragraphs: [
           "A lei autoriza as linhas, mas não garante a aprovação de todo pedido. O risco da operação é da instituição financeira, e o art. 5º diz que a contratação “observará as políticas internas da instituição financeira concedente”. O mesmo artigo assegura a possibilidade de rever as garantias, para reduzir o excesso ou para ampliá-las quando forem insuficientes.",
           "O art. 3º traz uma proteção importante: usar essas linhas não impede novas operações de crédito rural nem é motivo para registrar o produtor em cadastros restritivos.",
-          "Essa composição é diferente do alongamento previsto em lei, de que trata a Súmula 298 do STJ, explicada em outra análise desta biblioteca.",
+          "Essa composição é diferente do alongamento previsto em lei, de que trata a Súmula 298 do STJ, explicada na [análise sobre o alongamento da dívida rural](/blog/artigo/alongamento-divida-rural-capitalizacao-sumulas-298-93).",
         ],
       },
       {

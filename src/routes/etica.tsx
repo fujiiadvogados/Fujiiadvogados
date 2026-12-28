@@ -25,12 +25,12 @@ const CONDUTA = [
   {
     icon: Scale,
     title: "Conflito de interesses",
-    text: "Antes de aceitar qualquer demanda fazemos triagem de conflito. Nunca atuamos, simultânea ou sucessivamente, em favor de interesses opostos aos de um cliente atual ou anterior.",
+    text: "Antes de aceitar qualquer demanda, fazemos triagem de conflito. Nunca atuamos, simultânea ou sucessivamente, em favor de interesses opostos aos de um cliente atual ou anterior.",
   },
   {
     icon: MessageSquare,
     title: "Anticorrupção e compliance",
-    text: "O escritório não admite práticas ilícitas, tráfico de influência ou pagamentos facilitadores. A atuação é técnica e documentada.",
+    text: "O escritório não admite práticas ilícitas, tráfico de influência ou pagamentos de facilitação. A atuação é técnica e documentada.",
   },
 ];
 

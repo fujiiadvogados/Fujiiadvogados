@@ -1,4 +1,5 @@
 import { getArea, type Article } from "./blog-meta";
+import { plainText } from "./inline-links";
 import { OFFICIAL_LINKS, type OfficialLink } from "./official-sources";
 import { countMatches, indexText, searchWords } from "./text";
 
@@ -279,16 +280,23 @@ export const topics: Topic[] = [
 export const getTopic = (slug: string) => topics.find((t) => t.slug === slug);
 
 function articleText(a: Article): string {
-  return [
-    a.title,
-    a.excerpt,
-    a.type,
-    getArea(a.area)?.name,
-    ...(a.topics ?? []).map((slug) => getTopic(slug)?.name ?? ""),
-    ...a.references,
-    ...a.sections.flatMap((s) => [s.heading, ...s.paragraphs, s.quote ?? "", ...(s.bullets ?? [])]),
-    ...(a.officialSources ?? []).map((s) => s.label),
-  ].join(" ");
+  return plainText(
+    [
+      a.title,
+      a.excerpt,
+      a.type,
+      getArea(a.area)?.name,
+      ...(a.topics ?? []).map((slug) => getTopic(slug)?.name ?? ""),
+      ...a.references,
+      ...a.sections.flatMap((s) => [
+        s.heading,
+        ...s.paragraphs,
+        s.quote ?? "",
+        ...(s.bullets ?? []),
+      ]),
+      ...(a.officialSources ?? []).map((s) => s.label),
+    ].join(" "),
+  );
 }
 
 const TOPIC_INDEX = new Map(

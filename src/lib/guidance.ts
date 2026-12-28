@@ -100,7 +100,7 @@ export const GUIDANCE: Guidance[] = [
     description:
       "Citação em execução fiscal, penhora e bloqueio de conta: prazos para pagar, garantir, embargar e pedir a liberação de valores impenhoráveis.",
     intro:
-      "A execução fiscal é a cobrança judicial da dívida ativa da União, dos estados e dos municípios. Cada etapa tem um prazo e uma forma de defesa diferente.",
+      "A execução fiscal é a cobrança judicial da dívida ativa da União, dos estados e dos municípios. Cada etapa tem prazo e forma de defesa próprios.",
     signs: [
       "Chegou uma citação para pagar dívida ativa.",
       "Valores em conta foram bloqueados por ordem judicial.",
@@ -265,7 +265,7 @@ export const GUIDANCE: Guidance[] = [
       },
       {
         title: "Responsabilidade do banco",
-        text: "Pela Súmula 479 do STJ, os bancos respondem pelos danos de fraudes de terceiros ligadas ao risco da própria atividade, o chamado fortuito interno.",
+        text: "Pela Súmula 479 do STJ, os bancos respondem pelos danos causados por fraudes de terceiros ligadas ao risco da própria atividade, o chamado fortuito interno.",
       },
       {
         title: "Limites",
@@ -386,8 +386,8 @@ export const GUIDANCE: Guidance[] = [
       "Relatório de irregularidade de bagagem",
     ],
     article: {
-      slug: "voo-internacional-dano-moral-temas-210-1240-stf",
-      label: "Voo internacional: bagagem e dano moral no STF",
+      slug: "voo-atrasado-cancelado-resolucao-anac-813-2026",
+      label: "Voo atrasado ou cancelado: o que mudou nas regras da ANAC",
     },
     sources: [
       {

@@ -3,7 +3,9 @@ import { Page } from "@/components/blog-shell";
 import { ArticleComments } from "@/components/article-comments";
 import { ArticleNotice, ArticleSources } from "@/components/article-footer";
 import { BlogGuidance } from "@/components/guidance";
+import { LinkedText } from "@/components/linked-text";
 import { formatDate, getArea, lastRevisionDate, visibleRevisions } from "@/lib/blog-meta";
+import { getTopic } from "@/lib/library-search";
 
 import { areaShareImage } from "@/lib/areas";
 import { blogPostingJsonLd, breadcrumbJsonLd, pageHead, publicPageHeaders } from "@/lib/seo";
@@ -62,6 +64,7 @@ function ArticlePage() {
   const { article, area } = Route.useLoaderData();
   const updated = lastRevisionDate(article);
   const revisions = visibleRevisions(article);
+  const topics = (article.topics ?? []).flatMap((slug) => getTopic(slug) ?? []);
   return (
     <Page>
       <article className="mx-auto max-w-3xl px-5 pt-14">
@@ -89,6 +92,23 @@ function ArticlePage() {
             de usar.
           </p>
         )}
+        {topics.length > 0 && (
+          <nav aria-label="Assuntos desta análise" className="mt-6">
+            <ul className="flex flex-wrap gap-x-5 text-sm">
+              {topics.map((t) => (
+                <li key={t.slug}>
+                  <Link
+                    to="/blog/subarea/$slug"
+                    params={{ slug: t.slug }}
+                    className="inline-flex min-h-11 items-center text-gold-deep underline underline-offset-4"
+                  >
+                    {t.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <div className="gold-rule mt-8" />
 
         <div className="prose-legal mt-4 text-foreground">
@@ -96,7 +116,9 @@ function ArticlePage() {
             <section key={s.heading}>
               <h2>{s.heading}</h2>
               {s.paragraphs.map((p, i) => (
-                <p key={i}>{p}</p>
+                <p key={i}>
+                  <LinkedText text={p} />
+                </p>
               ))}
               {s.quote && <blockquote>“{s.quote}”</blockquote>}
               {s.bullets && (

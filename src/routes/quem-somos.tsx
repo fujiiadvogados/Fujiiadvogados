@@ -49,7 +49,7 @@ function QuemSomos() {
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
               A Fujii Advocacia & Consultoria Jurídica é um escritório de Cuiabá (MT), conduzido
-              pelo Dr. Domingos D. S. Fujii, advogado inscrito na OAB/MT sob o n.° 38237/O. O
+              pelo Dr. Domingos D. S. Fujii, advogado inscrito na OAB/MT sob o n.º 38237/O. O
               atendimento é presencial, mediante agendamento, e remoto para todo o Brasil.
             </p>
           </div>
