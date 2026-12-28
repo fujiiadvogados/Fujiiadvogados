@@ -139,17 +139,33 @@ export const articles: Article[] = [
         label: "STJ · Prazo na responsabilidade contratual",
         url: "https://scon.stj.jus.br/SCON/GetInteiroTeorDoAcordao?dt_publicacao=27%2F01%2F2023&num_registro=202200342084",
       },
+      {
+        label: "Planalto · Lei 15.579/2026",
+        url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15579.htm",
+      },
     ],
     area: "civil",
     title: "Prescrição na responsabilidade civil: três ou dez anos? O entendimento do STJ",
     excerpt:
       "A distinção entre dano contratual e extracontratual que muda o prazo para cobrar uma indenização.",
     date: "2026-10-07",
+    revisions: [
+      {
+        date: "2026-12-28",
+        summary:
+          "Incluído o prazo de 20 anos criado pela Lei 15.579/2026 (Código Civil, art. 206, §6º) para vítimas de crimes contra a dignidade sexual de crianças e adolescentes.",
+        source: {
+          label: "Planalto · Lei 15.579/2026",
+          url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15579.htm",
+        },
+      },
+    ],
     readMinutes: 7,
     type: "Jurisprudência",
     references: [
       "Código Civil, art. 205",
       "Código Civil, art. 206, §3º, V",
+      "Código Civil, art. 206, §6º (Lei 15.579/2026)",
       "STJ, EREsp 1.280.825 (2018)",
       "STJ, EREsp 1.281.594 (2019)",
     ],
@@ -158,6 +174,7 @@ export const articles: Article[] = [
         heading: "Fundamentação legal",
         paragraphs: [
           "O art. 206, §3º, V, do Código Civil fixa em três anos a prescrição da pretensão de reparação civil. Já o art. 205 prevê o prazo geral de dez anos quando a lei não estabelecer prazo menor.",
+          "A Lei 15.579, de 9 de dezembro de 2026, criou uma exceção no art. 206, §6º: é de vinte anos o prazo para a reparação civil de crianças e adolescentes vítimas de crimes contra a dignidade sexual, contado da data em que a vítima completar 18 anos. A lei vale desde a publicação e não traz regra de transição, de modo que a aplicação a fatos anteriores exige exame de cada caso.",
         ],
       },
       {
@@ -795,6 +812,15 @@ export const articles: Article[] = [
           url: "https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202403730220&dt_publicacao=17/12/2026",
         },
       },
+      {
+        date: "2026-12-28",
+        summary:
+          "Incluído o prazo para habilitar o crédito reconhecido na Justiça, previsto nos §§ 2º e 3º do art. 168 do CTN pela Lei Complementar 236/2026.",
+        source: {
+          label: "Planalto · Lei Complementar 236/2026",
+          url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm",
+        },
+      },
     ],
     readMinutes: 8,
     type: "Análise",
@@ -806,6 +832,7 @@ export const articles: Article[] = [
       "STJ, Súmula 213",
       "STJ, Súmula 461",
       "PGFN, Parecer SEI nº 71/2025/MF",
+      "CTN, art. 168, §§ 2º e 3º (LC 236/2026)",
       "ADCT, art. 126 (EC 132/2023)",
     ],
     sections: [
@@ -856,6 +883,7 @@ export const articles: Article[] = [
         heading: "Como recuperar o que foi pago a mais",
         paragraphs: [
           "A Súmula 213 do STJ diz que “O mandado de segurança constitui ação adequada para a declaração do direito à compensação tributária.” E a Súmula 461 permite escolher a forma de receber: “O contribuinte pode optar por receber, por meio de precatório ou por compensação, o indébito tributário certificado por sentença declaratória transitada em julgado.”",
+          "Quem vence na Justiça e escolhe a compensação também precisa olhar o calendário. A Lei Complementar 236, de 4 de setembro de 2026, incluiu no art. 168 do CTN a regra de que o prazo de cinco anos vale para a habilitação do crédito perante a administração tributária, contado da certificação do trânsito em julgado.",
         ],
       },
       {
@@ -1711,6 +1739,250 @@ export const articles: Article[] = [
           "O extrato que mostra a data do primeiro pagamento, porque é dela que se conta o prazo.",
           "O cadastro de contribuições (CNIS) e os documentos de períodos que ficaram de fora.",
           "Cópia do pedido de revisão já feito ao INSS, se houver, e da resposta.",
+        ],
+      },
+    ],
+  },
+  {
+    // Conteúdo conferido no Planalto e no Ministério da Fazenda em 2026-12-28.
+    status: "publicado",
+    slug: "composicao-dividas-rurais-lei-15577-2026",
+    topics: ["renegociacao-dividas-rurais", "credito-e-cpr"],
+    officialSources: [
+      {
+        label: "Planalto · Lei 15.577/2026",
+        url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15577.htm",
+      },
+      {
+        label: "Ministério da Fazenda · Nota do CMN de 17/12/2026 (Resolução CMN 5.360)",
+        url: "https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-do-cmn/2026/dezembro/cmn-autoriza-instituicoes-financeiras-a-contratar-linha-de-credito-para-compor-dividas-para-liquidacao-amortizacao-de-operacoes-de-credito-rural",
+      },
+      {
+        label: "Banco Central · Resolução CMN 5.360/2026",
+        url: "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5360",
+      },
+    ],
+    area: "agronegocio",
+    title: "Dívidas rurais: quem pode usar as linhas da Lei 15.577/2026 e até quando",
+    excerpt:
+      "A lei autoriza linhas de crédito para quitar ou reduzir dívidas de produtores que perderam renda em duas ou mais safras. Veja requisitos, limites, juros e o prazo de 16/04/2027.",
+    date: "2026-12-28",
+    readMinutes: 6,
+    type: "Análise",
+    references: [
+      "Lei 15.577/2026, arts. 1º a 6º e 9º",
+      "Resolução CMN 5.360/2026",
+      "Lei 8.929/1994 (Cédula de Produto Rural)",
+    ],
+    sections: [
+      {
+        heading: "O que a lei criou",
+        paragraphs: [
+          "A Lei 15.577, de 7 de dezembro de 2026, resultou da conversão da Medida Provisória 1.376/2026. Ela autoriza linhas de crédito rural para compor dívidas: o produtor contrata uma operação nova e usa o valor para liquidar ou amortizar as antigas.",
+          "Em 17/12/2026, o Conselho Monetário Nacional aprovou a Resolução CMN 5.360, que adaptou as regras à lei. Segundo a nota do Ministério da Fazenda, o prazo para contratar vai até 16/04/2027.",
+        ],
+      },
+      {
+        heading: "Quem pode pedir",
+        paragraphs: [
+          "O art. 1º, §1º, alcança produtores rurais e cooperativas de produção agropecuária que tenham registrado, entre 2019 e 2025, perdas em duas ou mais safras, com redução de pelo menos 30% da renda bruta agropecuária esperada. A causa pode ser evento climático extremo ou queda dos preços de comercialização.",
+          "Nas áreas de atuação da Sudam, da Sudene e da Sudeco, que incluem o Centro-Oeste, o percentual mínimo cai para 25% (art. 1º, §13).",
+          "A perda precisa ser comprovada por laudo de profissional habilitado. Para micro, mini, pequenos e médios produtores e para operações do Pronaf ou do Pronamp, a lei aceita laudo técnico coletivo, desde que ele identifique a área, a safra, a atividade, o evento e o grau de perda.",
+        ],
+      },
+      {
+        heading: "Quais dívidas entram",
+        paragraphs: ["Em resumo, e com as condições detalhadas no art. 1º, a lei abrange:"],
+        bullets: [
+          "Custeio, comercialização e industrialização em dia na data da contratação, inclusive CPR com liquidação financeira.",
+          "Custeio, comercialização e industrialização contratados até 31/12/2025, com atraso iniciado a partir de 01/01/2021 e ainda existente em 31/10/2026.",
+          "Parcelas de investimento vencidas ou a vencer entre 01/01/2021 e 31/12/2026, de operações contratadas até 31/12/2025.",
+          "Capital de giro rural contratado até 31/12/2025, em dia ou com atraso nas mesmas datas.",
+          "Ficam fora as operações já encaminhadas para a dívida ativa da União.",
+        ],
+      },
+      {
+        heading: "Limites, juros e prazo",
+        paragraphs: [
+          "Na regra geral, os limites por mutuário são de R$ 400 mil no Pronaf, R$ 2 milhões no Pronamp e R$ 4 milhões para os demais produtores. Os juros são de 6%, 9% e 12% ao ano, nessa ordem. O pagamento pode ser feito em até 8 anos, com a primeira parcela do principal 2 anos após a contratação e juros pagos durante a carência.",
+          "Há condições específicas para quem teve perdas em três ou mais safras, causadas por eventos climáticos extremos, com redução de pelo menos 40% da renda (35% nas áreas de Sudam, Sudene e Sudeco). Nesse caso, os juros são de 5%, 8% e 11% ao ano, e o prazo chega a 10 anos.",
+          "Para valores acima dos limites, o art. 2º autoriza outra linha, com juros livremente negociados entre as partes.",
+        ],
+      },
+      {
+        heading: "O banco é obrigado a contratar?",
+        paragraphs: [
+          "A lei autoriza as linhas, mas não garante a aprovação de todo pedido. O risco da operação é da instituição financeira, e o art. 5º diz que a contratação “observará as políticas internas da instituição financeira concedente”. O mesmo artigo assegura a possibilidade de rever as garantias, para reduzir o excesso ou para ampliá-las quando forem insuficientes.",
+          "O art. 3º traz uma proteção importante: usar essas linhas não impede novas operações de crédito rural nem é motivo para registrar o produtor em cadastros restritivos.",
+          "Essa composição é diferente do alongamento previsto em lei, de que trata a Súmula 298 do STJ, explicada em outra análise desta biblioteca.",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: [
+          "O prazo é curto e o laudo é a peça central. O art. 9º prevê perda do benefício, devolução dos valores e impedimento de contratar crédito rural subvencionado por até 5 anos para quem usar documento falso de propósito. Antes de ir ao banco, vale reunir:",
+        ],
+        bullets: [
+          "Contratos, cédulas e aditivos, com a data de contratação e a data de início do atraso.",
+          "O laudo de perdas, individual ou coletivo, com as safras e os percentuais.",
+          "Notas fiscais e registros de produção que confirmem a renda esperada e a obtida.",
+          "O pedido feito ao banco por escrito e a resposta, inclusive se houver recusa.",
+        ],
+      },
+    ],
+  },
+  {
+    // Conteúdo conferido no Planalto em 2026-12-28.
+    status: "publicado",
+    slug: "licenca-paternidade-10-dias-2027-lei-15371",
+    officialSources: [
+      {
+        label: "Planalto · Lei 15.371/2026",
+        url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15371.htm",
+      },
+      {
+        label: "Planalto · Decreto 13.213/2026",
+        url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13213.htm",
+      },
+      {
+        label: "Planalto · CLT",
+        url: "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
+      },
+    ],
+    area: "trabalhista",
+    title: "Licença-paternidade passa a 10 dias em janeiro de 2027: o que muda",
+    excerpt:
+      "A Lei 15.371/2026 aumenta a licença aos poucos, até 20 dias, cria o salário-paternidade e protege o emprego do pai. Veja prazos, avisos e quem paga.",
+    date: "2026-12-28",
+    readMinutes: 6,
+    type: "Análise",
+    references: [
+      "Constituição Federal, art. 7º, XIX",
+      "Lei 15.371/2026",
+      "Decreto 13.213/2026",
+      "CLT, arts. 134, 392, 392-D e 473",
+      "Lei 11.770/2008 (Programa Empresa Cidadã)",
+    ],
+    sections: [
+      {
+        heading: "Fundamentação legal",
+        paragraphs: [
+          "A Constituição garante a licença-paternidade “nos termos fixados em lei” (art. 7º, XIX). Até essa lei chegar, valia o prazo provisório de 5 dias do Ato das Disposições Constitucionais Transitórias.",
+          "A Lei 15.371, de 31 de março de 2026, regulou o direito e entra em vigor em 1º de janeiro de 2027. O Decreto 13.213, de 23 de dezembro de 2026, detalhou o pagamento e as situações especiais, com vigência na mesma data.",
+        ],
+      },
+      {
+        heading: "Quantos dias",
+        paragraphs: ["O aumento é gradual (art. 11 da lei):"],
+        bullets: [
+          "10 dias, a partir de 1º de janeiro de 2027.",
+          "15 dias, a partir de 1º de janeiro de 2028.",
+          "20 dias, a partir de 1º de janeiro de 2029, se for cumprida a meta fiscal indicada na lei. Sem isso, essa etapa é adiada.",
+          "Acréscimo de um terço no nascimento ou na adoção de criança ou adolescente com deficiência.",
+        ],
+      },
+      {
+        heading: "Situações que mudam o prazo",
+        paragraphs: [
+          "Se a mãe ou o recém-nascido ficar internado por motivo ligado ao parto, a licença é prorrogada pelo tempo da internação e o prazo volta a correr depois da alta do último dos dois.",
+          "Quando não há mãe no registro de nascimento, ou quando a adoção é feita só pelo pai, a licença-paternidade equivale à licença-maternidade, inclusive na duração (CLT, art. 392-D).",
+          "Nas empresas que participam do Programa Empresa Cidadã, a licença pode ser prorrogada por mais 15 dias, além do período obrigatório.",
+        ],
+      },
+      {
+        heading: "Aviso ao empregador e proteção do emprego",
+        paragraphs: [
+          "O empregado deve comunicar o período previsto com pelo menos 30 dias de antecedência, com atestado médico da data provável do parto ou certidão da Vara da Infância e da Juventude. No parto antecipado, o afastamento é imediato e o aviso é feito assim que possível.",
+          "Durante a licença, o pai não pode exercer atividade remunerada. A lei também permite emendar as férias com a licença, se o pedido for feito com 30 dias de antecedência.",
+          "Sobre a dispensa, o art. 4º diz:",
+        ],
+        quote:
+          "É vedada a dispensa arbitrária ou sem justa causa do empregado no período entre o início do gozo da licença-paternidade até o prazo de 1 (um) mês após o término da licença.",
+      },
+      {
+        heading: "Quem paga",
+        paragraphs: [
+          "O empregado recebe a remuneração integral. A empresa paga e depois é reembolsada, na forma do regulamento.",
+          "O INSS paga diretamente aos demais segurados, como o empregado doméstico, o trabalhador avulso, o empregado de MEI, o contribuinte individual e o segurado especial. O desempregado que mantém a qualidade de segurado também pode ter direito.",
+          "O pagamento depende do afastamento do trabalho e da apresentação da certidão de nascimento, do termo de adoção ou do termo de guarda. A licença e o benefício podem ser negados, suspensos ou encerrados em casos de violência doméstica ou familiar ou de abandono material praticados pelo pai.",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: [
+          "A lei não traz regra específica para a licença que começou em 2026 e continua em 2027, e esse ponto pode gerar dúvida. Para organizar a mudança, vale:",
+        ],
+        bullets: [
+          "Empregado: avisar por escrito, guardar o protocolo e entregar a certidão de nascimento depois do parto.",
+          "Empresa: ajustar a folha, os modelos de comunicação e o controle do período de proteção contra a dispensa.",
+          "Ambos: conferir se a convenção coletiva da categoria prevê prazo maior.",
+        ],
+      },
+    ],
+  },
+  {
+    // Conteúdo conferido no Planalto em 2026-12-28.
+    status: "publicado",
+    slug: "itr-calamidade-publica-grau-de-utilizacao-lei-15574",
+    topics: ["regularizacao-fundiaria"],
+    officialSources: [
+      {
+        label: "Planalto · Lei 15.574/2026",
+        url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15574.htm",
+      },
+      {
+        label: "Planalto · Lei do ITR (Lei 9.393/1996)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l9393.htm",
+      },
+    ],
+    area: "agrario",
+    title: "ITR e calamidade pública: quando a terra sem produção conta como utilizada",
+    excerpt:
+      "A Lei 15.574/2026 deu nova redação à regra que protege, no cálculo do ITR, o imóvel rural atingido por calamidade com perda de safra ou de pastagem. Entenda o efeito na alíquota.",
+    date: "2026-12-28",
+    readMinutes: 5,
+    type: "Análise",
+    references: ["Lei 9.393/1996, arts. 1º, 10 e 11 e tabela de alíquotas", "Lei 15.574/2026"],
+    sections: [
+      {
+        heading: "Por que o uso da terra muda o imposto",
+        paragraphs: [
+          "O Imposto sobre a Propriedade Territorial Rural (ITR) é calculado sobre o valor da terra nua tributável. A alíquota depende de dois fatores: a área total do imóvel e o grau de utilização, que é a relação entre a área efetivamente utilizada e a área aproveitável (Lei 9.393/1996, arts. 10 e 11).",
+          "Quanto menor o uso, maior a alíquota. Em um imóvel com mais de 1.000 e até 5.000 hectares, por exemplo, ela é de 0,30% quando o grau de utilização passa de 80% e de 8,60% quando ele é de até 30%.",
+        ],
+      },
+      {
+        heading: "O que diz a nova redação",
+        paragraphs: [
+          "Uma seca ou enchente pode derrubar a produção sem culpa do produtor. Por isso, a lei já considerava como efetivamente utilizada a área atingida por calamidade pública. A Lei 15.574, de 7 de dezembro de 2026, reescreveu essa regra (art. 10, §6º, I) e ligou o decreto de calamidade ao ano anterior ao do imposto. Passam a contar como utilizados os imóveis:",
+        ],
+        quote:
+          "comprovadamente situados em área de ocorrência de calamidade pública, da qual resulte frustração de safras ou destruição de pastagens, decretada pelo Poder Público no ano anterior ao de ocorrência do fato gerador do ITR",
+      },
+      {
+        heading: "Como contar o ano",
+        paragraphs: [
+          "O fato gerador do ITR ocorre em 1º de janeiro de cada ano (art. 1º). Assim, para o ITR de 2027, importa a calamidade decretada em 2026.",
+        ],
+      },
+      {
+        heading: "Pontos de atenção",
+        paragraphs: [
+          "A lei exige três elementos: o imóvel dentro da área atingida, o decreto de calamidade pública e a perda de safra ou de pastagem. O decreto, sozinho, pode não bastar se não houver prova do prejuízo na região.",
+          "O texto fala em calamidade pública. Municípios também decretam situação de emergência, que é figura diferente, e a lei não a menciona. Se o decreto for só de emergência, a aplicação da regra pode ser questionada pela fiscalização.",
+          "A regra trata do grau de utilização. Ela não isenta o imóvel do ITR nem dispensa a entrega da declaração.",
+        ],
+      },
+      {
+        heading: "Consequências práticas",
+        paragraphs: [
+          "Como o contribuinte apura e declara o imposto, sujeito a conferência posterior, os documentos precisam estar prontos antes de uma eventual fiscalização:",
+        ],
+        bullets: [
+          "Cópia do decreto de calamidade, com a data e a área abrangida.",
+          "Matrícula, CCIR e mapa que mostrem a localização do imóvel na área atingida.",
+          "Laudo agronômico, fotografias datadas e notas fiscais que demonstrem a perda.",
+          "Cópia da declaração do ITR e do cálculo do grau de utilização.",
         ],
       },
     ],
