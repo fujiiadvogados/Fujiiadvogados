@@ -19,7 +19,8 @@ import { createHash, randomBytes } from "node:crypto";
 import net from "node:net";
 import tls from "node:tls";
 import { AREAS } from "@/lib/areas";
-import { URGENCIES, validateContact, type ContactValues } from "@/lib/contact";
+import { CLIENT_PROFILES, URGENCIES, validateContact, type ContactValues } from "@/lib/contact";
+import { getGuidance } from "@/lib/guidance";
 
 const MAX_BODY_BYTES = 16384;
 const MIN_FILL_MS = 3000;
@@ -152,6 +153,8 @@ const mimeHeader = (v: string) => `=?UTF-8?B?${Buffer.from(v, "utf8").toString("
 export function buildMessage(data: ContactValues, cfg: ContactConfig, now = new Date()): string {
   const area = AREAS.find((a) => a.slug === data.area)?.title ?? data.area;
   const urgency = URGENCIES.find((u) => u.value === data.urgency)?.label ?? URGENCIES[0].label;
+  const profile = CLIENT_PROFILES.find((p) => p.value === data.profile)?.label;
+  const situation = getGuidance(data.page?.match(/^\/orientacao\/([^/]+)$/)?.[1] ?? "")?.situation;
   const when = new Intl.DateTimeFormat("pt-BR", {
     timeZone: "America/Cuiaba",
     dateStyle: "short",
@@ -164,7 +167,10 @@ export function buildMessage(data: ContactValues, cfg: ContactConfig, now = new 
     `E-mail: ${data.email}`,
     `Telefone/WhatsApp: ${data.phone}`,
     `Área de interesse: ${area}`,
+    `Perfil: ${profile ?? "Não informado"}`,
     `Urgência: ${urgency}`,
+    ...(situation ? [`Situação da página: ${situation}`] : []),
+    ...(data.page ? [`Página de origem: ${data.page}`] : []),
     "",
     "Mensagem:",
     data.message,
@@ -176,7 +182,7 @@ export function buildMessage(data: ContactValues, cfg: ContactConfig, now = new 
   return buildMime(
     cfg,
     {
-      subject: `Contato pelo site — ${area}`,
+      subject: `Contato pelo site — ${area}${profile ? ` (${profile})` : ""}`,
       replyTo: { name: data.name, email: data.email },
       text: body,
     },
@@ -409,12 +415,17 @@ export async function handleContact(request: Request, deps: HandlerDeps = {}): P
   }
 
   const urgencyRaw = cleanLine(input["urgency"] ?? "normal");
+  const profileRaw = cleanLine(input["profile"]);
+  const pageRaw = cleanLine(input["page"]);
   const data: ContactValues = {
     name: cleanLine(input["name"]),
     email: cleanLine(input["email"]),
     phone: cleanLine(input["phone"]),
     area: cleanLine(input["area"]),
     urgency: URGENCIES.some((u) => u.value === urgencyRaw) ? urgencyRaw : "normal",
+    profile: CLIENT_PROFILES.some((p) => p.value === profileRaw) ? profileRaw : "",
+    // Só caminho do próprio site: qualquer outra coisa é descartada.
+    page: /^\/[a-z0-9/-]{0,120}$/.test(pageRaw) ? pageRaw : "",
     message: cleanText(input["message"]),
   };
   const fields = validateContact(data);

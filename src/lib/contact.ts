@@ -14,6 +14,13 @@ export const URGENCIES = [
   { value: "urgente", label: "Urgente: prazo em até 48 h" },
 ] as const;
 
+/** Quem busca o atendimento (opcional): ajuda o escritório a encaminhar o pedido. */
+export const CLIENT_PROFILES = [
+  { value: "pessoa-fisica", label: "Pessoa física" },
+  { value: "empresa", label: "Empresa ou sócio" },
+  { value: "produtor-rural", label: "Produtor rural" },
+] as const;
+
 export type ContactField = "name" | "email" | "phone" | "area" | "message";
 
 export type ContactValues = {
@@ -22,6 +29,10 @@ export type ContactValues = {
   phone: string;
   area: string;
   urgency: string;
+  /** Valor de CLIENT_PROFILES ou vazio. */
+  profile?: string;
+  /** Endereço da página em que o formulário foi preenchido, por exemplo /orientacao/voo-atrasado. */
+  page?: string;
   message: string;
 };
 
@@ -173,8 +184,10 @@ export async function submitContact(
 /** Texto para o WhatsApp com o que o visitante já preencheu. */
 export function whatsappTextFrom(v: ContactValues): string {
   const area = AREAS.find((a) => a.slug === v.area)?.title;
+  const profile = CLIENT_PROFILES.find((p) => p.value === v.profile)?.label;
   const parts = ["Olá! Gostaria de atendimento da Fujii Advocacia & Consultoria Jurídica."];
   if (v.name.trim()) parts.push(`Nome: ${v.name.trim()}`);
+  if (profile) parts.push(`Perfil: ${profile}`);
   if (area) parts.push(`Área: ${area}`);
   if (v.message.trim()) parts.push(`Mensagem: ${v.message.trim()}`);
   return parts.join("\n");

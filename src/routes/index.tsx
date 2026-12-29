@@ -7,7 +7,7 @@ import { ChatAssistant } from "@/components/chat-assistant";
 import { ContactForm } from "@/components/contact-form";
 import { HomeLibrary } from "@/components/home-library";
 import { PremiumHero } from "@/components/premium-home";
-import { GuidanceList } from "@/components/guidance";
+import { GuidanceByProfile } from "@/components/guidance";
 import { LocationMap } from "@/components/location-map";
 import { AREAS } from "@/lib/areas";
 import { EMAIL, EXTERNAL_LINK, PHONE_HREF, PHONE_LABEL, WHATSAPP_LINK } from "@/lib/site";
@@ -48,10 +48,10 @@ function Index() {
             Orientação por assunto
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            O que a lei prevê, quais são os prazos e que documentos reunir em situações comuns de
-            cada área.
+            Encontre a situação mais próxima da sua e veja o que a lei prevê, quais são os prazos e
+            que documentos reunir.
           </p>
-          <GuidanceList className="mt-10" />
+          <GuidanceByProfile className="mt-10" />
         </section>
 
         {/* Áreas */}

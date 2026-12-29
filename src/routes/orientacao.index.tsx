@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant";
-import { GuidanceList } from "@/components/guidance";
+import { GuidanceByProfile } from "@/components/guidance";
 import { breadcrumbJsonLd, pageHead, publicPageHeaders } from "@/lib/seo";
 
 const TITLE = "Orientação jurídica por assunto — Fujii Advocacia & Consultoria Jurídica";
@@ -39,16 +39,14 @@ function GuidanceIndex() {
               Orientação jurídica por assunto
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground hyphens-none">
-              Escolha a situação mais próxima da sua. Cada página explica o que a lei prevê, os
-              prazos, os documentos a reunir e a atuação do escritório.
+              Encontre o seu perfil e escolha a situação mais próxima. Cada página explica o que a
+              lei prevê, os prazos, os documentos a reunir e a atuação do escritório.
             </p>
           </div>
         </section>
-        <section
-          aria-label="Situações"
-          className="mx-auto w-full max-w-[80rem] px-[5vw] py-14 sm:px-8 sm:py-20 xl:px-12"
-        >
-          <GuidanceList />
+        <section className="mx-auto w-full max-w-[80rem] px-[5vw] py-14 sm:px-8 sm:py-20 xl:px-12">
+          <h2 className="sr-only">Situações por perfil</h2>
+          <GuidanceByProfile />
         </section>
       </main>
       <SiteFooter />

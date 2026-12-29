@@ -210,13 +210,14 @@ function GuidancePage() {
             </section>
 
             <p className="border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
-              Conteúdo informativo, conferido em {formatDate(GUIDANCE_CHECKED_AT)}. Não substitui a
-              análise do caso. Leis e prazos podem mudar.
+              Conteúdo informativo, conferido em{" "}
+              {formatDate(guidance.checkedAt ?? GUIDANCE_CHECKED_AT)}. Não substitui a análise do
+              caso. Leis e prazos podem mudar.
             </p>
           </aside>
         </div>
 
-        <AttendanceSection area={area.slug} />
+        <AttendanceSection key={guidance.slug} area={area.slug} guidance={guidance.slug} />
       </main>
       <SiteFooter />
       <ChatAssistant />
