@@ -62,6 +62,31 @@ describe("formulário de contato (servidor)", () => {
     expect(send).toHaveBeenCalledOnce();
   });
 
+  it("leva perfil e página de origem ao e-mail e descarta valores desconhecidos", async () => {
+    const send = vi.fn().mockResolvedValue(undefined);
+    const text = (call: number) =>
+      Buffer.from(String(send.mock.calls[call]![1]).split("\r\n\r\n")[1]!, "base64").toString(
+        "utf8",
+      );
+    const page = "/orientacao/socio-cobrado-por-divida-da-empresa";
+    await handleContact(req({ ...valid, profile: "empresa", page }), { config: cfg, send });
+    expect(text(0)).toContain("Perfil: Empresa ou sócio");
+    expect(text(0)).toContain("Situação da página: Sou sócio e fui cobrado");
+    expect(text(0)).toContain(`Página de origem: ${page}`);
+
+    const other = {
+      ...valid,
+      request_id: "fedcba9876543210fedc",
+      message: "Outra mensagem de teste.",
+    };
+    await handleContact(req({ ...other, profile: "x", page: "https://mau.test/" }), {
+      config: cfg,
+      send,
+    });
+    expect(text(1)).toContain("Perfil: Não informado");
+    expect(text(1)).not.toContain("mau.test");
+  });
+
   it("falha do SMTP vira 502 send_failed sem dados do visitante no log", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     const send = vi.fn().mockRejectedValue(new Error("boom"));

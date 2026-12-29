@@ -9,8 +9,10 @@ import {
 import { AlertCircle, CheckCircle2, Loader2, Mail, Phone, Send, ShieldCheck } from "lucide-react";
 
 import { AREAS } from "@/lib/areas";
+import { getGuidance } from "@/lib/guidance";
 import { EMAIL, EXTERNAL_LINK, PHONE_HREF, PHONE_LABEL, whatsappLink } from "@/lib/site";
 import {
+  CLIENT_PROFILES,
   LIMITS,
   URGENCIES,
   newRequestId,
@@ -31,6 +33,7 @@ const EMPTY: ContactValues = {
   phone: "",
   area: "",
   urgency: "normal",
+  profile: "",
   message: "",
 };
 
@@ -57,9 +60,24 @@ function mailtoFrom(v: ContactValues): string {
   return `mailto:${EMAIL}?subject=${subject}&body=${body}`;
 }
 
-/** `area` já deixa a área escolhida quando o formulário está na página dela (o visitante pode trocar). */
-export function ContactForm({ area = "" }: { area?: string }) {
-  const [values, setValues] = useState<ContactValues>({ ...EMPTY, area });
+const DEFAULT_ASK =
+  "Conte o que aconteceu, as datas importantes, se já existe processo e quais documentos você tem.";
+
+const PROFILE_FROM_GUIDANCE = { produtor: "produtor-rural", pessoa: "pessoa-fisica" } as const;
+
+/**
+ * `area` já deixa a área escolhida quando o formulário está na página dela (o visitante pode trocar).
+ * `guidance` (slug da página de orientação) orienta o que informar e sugere o perfil.
+ */
+export function ContactForm({ area = "", guidance = "" }: { area?: string; guidance?: string }) {
+  const origin = getGuidance(guidance);
+  const initial: ContactValues = {
+    ...EMPTY,
+    area,
+    // Páginas de tributos servem a empresas e pessoas físicas: nelas o visitante escolhe.
+    profile: origin && origin.profile !== "empresa" ? PROFILE_FROM_GUIDANCE[origin.profile] : "",
+  };
+  const [values, setValues] = useState<ContactValues>(initial);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState("");
@@ -111,16 +129,20 @@ export function ContactForm({ area = "" }: { area?: string }) {
     setStatus("sending");
     setFeedback("");
 
-    const result = await submitContact(values, {
-      requestId: requestIdRef.current,
-      elapsedMs: Date.now() - startedAtRef.current,
-      website,
-    });
+    const page = window.location.pathname.replace(/\/$/, "") || "/";
+    const result = await submitContact(
+      { ...values, page },
+      {
+        requestId: requestIdRef.current,
+        elapsedMs: Date.now() - startedAtRef.current,
+        website,
+      },
+    );
     sendingRef.current = false;
 
     if (result.kind === "sent") {
       setStatus("sent");
-      setValues({ ...EMPTY, area });
+      setValues(initial);
       requestIdRef.current = newRequestId();
       startedAtRef.current = Date.now();
     } else if (result.kind === "invalid") {
@@ -141,6 +163,7 @@ export function ContactForm({ area = "" }: { area?: string }) {
 
   const errorCount = Object.keys(errors).length;
   const sending = status === "sending";
+  const ask = origin && origin.area === values.area ? origin.ask : DEFAULT_ASK;
 
   if (status === "sent") {
     return (
@@ -255,21 +278,45 @@ export function ContactForm({ area = "" }: { area?: string }) {
         </Field>
       </div>
 
-      <Field name="urgency" label="Sua demanda é urgente?">
-        <select
-          id="urgency"
-          name="urgency"
-          value={values.urgency}
-          onChange={onChange}
-          {...fieldA11y("urgency", undefined, "appearance-none pr-10")}
-        >
-          {URGENCIES.map((item) => (
-            <option key={item.value} value={item.value}>
-              {item.label}
-            </option>
-          ))}
-        </select>
-      </Field>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field name="profile" label="Quem busca o atendimento">
+          <select
+            id="profile"
+            name="profile"
+            value={values.profile}
+            onChange={onChange}
+            {...fieldA11y("profile", undefined, "appearance-none pr-10")}
+          >
+            <option value="">Selecione (opcional)</option>
+            {CLIENT_PROFILES.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+
+        <Field name="urgency" label="Sua demanda é urgente?">
+          <select
+            id="urgency"
+            name="urgency"
+            value={values.urgency}
+            onChange={onChange}
+            {...fieldA11y("urgency", undefined, "appearance-none pr-10")}
+          >
+            {URGENCIES.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+      </div>
+
+      <p id="message-orientacao" className="text-sm leading-relaxed text-muted-foreground">
+        <strong className="font-medium text-foreground">O que informar na mensagem: </strong>
+        {ask}
+      </p>
 
       <Field
         name="message"
@@ -287,6 +334,9 @@ export function ContactForm({ area = "" }: { area?: string }) {
           rows={5}
           placeholder="Descreva sua demanda"
           {...fieldA11y("message", errors.message, "resize-y")}
+          aria-describedby={
+            errors.message ? "message-erro message-orientacao" : "message-orientacao"
+          }
         />
       </Field>
 

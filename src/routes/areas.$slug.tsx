@@ -171,7 +171,7 @@ function AreaDetail() {
           </section>
         )}
 
-        <AttendanceSection area={area.slug} />
+        <AttendanceSection key={area.slug} area={area.slug} />
 
         {related.length > 0 && (
           <section className="border-t border-border py-14 sm:py-20">

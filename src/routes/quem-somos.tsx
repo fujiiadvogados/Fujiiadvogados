@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { SiteHeader } from "@/components/site-header";
 import { BrandMark } from "@/components/brand-mark";
@@ -106,6 +106,13 @@ function QuemSomos() {
               </li>
             ))}
           </ul>
+          <Link
+            to="/"
+            hash="contato"
+            className="mt-10 inline-flex min-h-12 items-center justify-center rounded-full bg-gold px-7 text-sm font-medium text-[#07090d] transition-colors hover:bg-[#b98a45]"
+          >
+            Solicitar atendimento
+          </Link>
         </section>
       </main>
 

@@ -36,7 +36,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             path: `/orientacao/${g.slug}`,
             changefreq: "monthly" as const,
             priority: "0.8",
-            lastmod: GUIDANCE_CHECKED_AT,
+            lastmod: g.checkedAt ?? GUIDANCE_CHECKED_AT,
           })),
           { path: "/blog/biblioteca", changefreq: "weekly", priority: "0.6" },
           ...blogAreas.map((area) => ({

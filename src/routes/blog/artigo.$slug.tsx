@@ -3,6 +3,7 @@ import { Page } from "@/components/blog-shell";
 import { ArticleComments } from "@/components/article-comments";
 import { ArticleNotice, ArticleSources } from "@/components/article-footer";
 import { BlogGuidance } from "@/components/guidance";
+import { guidanceForArticle } from "@/lib/guidance";
 import { LinkedText } from "@/components/linked-text";
 import { formatDate, getArea, lastRevisionDate, visibleRevisions } from "@/lib/blog-meta";
 import { getTopic } from "@/lib/library-search";
@@ -64,6 +65,7 @@ function ArticlePage() {
   const { article, area } = Route.useLoaderData();
   const updated = lastRevisionDate(article);
   const revisions = visibleRevisions(article);
+  const guidance = guidanceForArticle(article.slug);
   const topics = (article.topics ?? []).flatMap((slug) => getTopic(slug) ?? []);
   return (
     <Page>
@@ -108,6 +110,19 @@ function ArticlePage() {
               ))}
             </ul>
           </nav>
+        )}
+        {guidance && (
+          <p className="mt-6 rounded-xl border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground">
+            Está nessa situação? Veja prazos e documentos em{" "}
+            <Link
+              to="/orientacao/$slug"
+              params={{ slug: guidance.slug }}
+              className="text-gold-deep underline underline-offset-4"
+            >
+              {guidance.title}
+            </Link>
+            .
+          </p>
         )}
         <div className="gold-rule mt-8" />
 

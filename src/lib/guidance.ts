@@ -8,8 +8,30 @@ import type { OfficialLink } from "@/lib/official-sources";
  * informar, sem prometer resultado, sem falar de honorários ou gratuidade, sem apelo de urgência.
  * Todo prazo ou regra precisa de fonte oficial em `sources` e da data em GUIDANCE_CHECKED_AT.
  */
+export type Profile = "empresa" | "produtor" | "pessoa";
+
+/** Perfis em que as situações são agrupadas (início, /orientacao e /blog), nesta ordem. */
+export const PROFILES: { value: Profile; title: string; text: string }[] = [
+  {
+    value: "empresa",
+    title: "Empresas e sócios",
+    text: "Tributos, autuações e cobrança de dívida ativa.",
+  },
+  {
+    value: "produtor",
+    title: "Produtores rurais",
+    text: "Crédito rural, dívidas e contratos agrários.",
+  },
+  {
+    value: "pessoa",
+    title: "Pessoas e famílias",
+    text: "INSS, plano de saúde, banco, viagem e consumo.",
+  },
+];
+
 export type Guidance = {
   slug: string;
+  profile: Profile;
   /** Área de atuação (mesmo slug de practice-areas.json). */
   area: string;
   /** Situação nas palavras do visitante, usada nas listas. */
@@ -25,6 +47,12 @@ export type Guidance = {
   /** O que a lei e os tribunais preveem. */
   rules: { title: string; text: string }[];
   documents: string[];
+  /** O que informar na mensagem do formulário para o escritório avaliar o pedido. */
+  ask: string;
+  /** Análises do blog que mostram, no topo, o link para esta página. */
+  linkedFrom?: string[];
+  /** Data de conferência própria, quando difere de GUIDANCE_CHECKED_AT. */
+  checkedAt?: string;
   /** Análise da Biblioteca Jurídica que aprofunda o assunto. */
   article?: { slug: string; label: string };
   sources: OfficialLink[];
@@ -42,6 +70,7 @@ const sumula = (n: number): OfficialLink => ({
 export const GUIDANCE: Guidance[] = [
   {
     slug: "auto-de-infracao-tributario",
+    profile: "empresa",
     area: "tributario",
     situation: "Recebi uma autuação fiscal",
     title: "Auto de infração tributário: prazos e formas de defesa",
@@ -79,6 +108,7 @@ export const GUIDANCE: Guidance[] = [
       "Declarações, livros e guias do período autuado",
       "Contratos e notas fiscais ligados à cobrança",
     ],
+    ask: "Informe o tributo, o valor aproximado e a data em que recebeu a autuação.",
     article: {
       slug: "icms-st-difal-base-pis-cofins-temas-1125-1372",
       label: "ICMS-ST e ICMS-DIFAL fora da base do PIS/Cofins",
@@ -92,7 +122,66 @@ export const GUIDANCE: Guidance[] = [
     ],
   },
   {
+    slug: "restituicao-de-tributos-pagos-a-mais",
+    profile: "empresa",
+    area: "tributario",
+    situation: "Minha empresa pode ter pago tributo a mais",
+    title: "Tributo pago a mais: restituição e compensação",
+    seoTitle: "Tributo pago a mais: restituição e prazo | Fujii",
+    description:
+      "Pagamento indevido de tributos: quem pode pedir restituição ou compensação, prazo de cinco anos, créditos reconhecidos na Justiça e documentos.",
+    intro:
+      "O Código Tributário Nacional permite recuperar o que foi pago indevidamente ou acima do devido. A existência do crédito depende do regime da empresa, do período e do que os documentos fiscais demonstram.",
+    signs: [
+      "A empresa nunca revisou a base de cálculo do PIS e da Cofins.",
+      "Houve erro de cálculo, de alíquota ou de enquadramento.",
+      "Uma decisão judicial reconheceu o crédito, mas ele ainda não foi aproveitado.",
+    ],
+    rules: [
+      {
+        title: "Direito à restituição",
+        text: "O contribuinte pode pedir a devolução total ou parcial do tributo pago indevidamente ou em valor maior que o devido (CTN, art. 165).",
+      },
+      {
+        title: "Prazo de cinco anos",
+        text: "Em regra, o direito de pedir a restituição se extingue em cinco anos, contados do pagamento (CTN, art. 168). Os períodos mais antigos deixam de ser recuperáveis com o passar do tempo.",
+      },
+      {
+        title: "Crédito discutido na Justiça",
+        text: "A compensação de tributo contestado judicialmente só é possível depois do trânsito em julgado (CTN, art. 170-A). A Lei Complementar 236/2026 fixou também em cinco anos o prazo para habilitar esse crédito na administração tributária.",
+      },
+      {
+        title: "Cada tese tem o seu alcance",
+        text: "No Tema 69, o STF excluiu o ICMS da base do PIS e da Cofins e limitou os efeitos no tempo. A conclusão não se estende automaticamente a outros tributos.",
+      },
+    ],
+    documents: [
+      "Declarações fiscais e guias pagas nos últimos cinco anos",
+      "Notas fiscais e escrituração do período",
+      "Contrato social e regime de tributação de cada ano",
+      "Decisão judicial e certidão de trânsito em julgado, se houver",
+    ],
+    ask: "Informe a atividade da empresa, o regime de tributação (Simples, lucro presumido ou lucro real) e o tributo em dúvida.",
+    linkedFrom: [
+      "exclusao-icms-base-pis-cofins-tema-69",
+      "icms-st-difal-base-pis-cofins-temas-1125-1372",
+    ],
+    checkedAt: "2026-12-29",
+    article: {
+      slug: "exclusao-icms-base-pis-cofins-tema-69",
+      label: "A exclusão do ICMS da base do PIS/Cofins: Tema 69",
+    },
+    sources: [
+      { label: "Código Tributário Nacional (Lei 5.172/1966)", url: `${P}/leis/l5172compilado.htm` },
+      {
+        label: "STF · Modulação do Tema 69",
+        url: "https://redir.stf.jus.br/paginadorpub/paginador.jsp?docID=769302023&docTP=TP",
+      },
+    ],
+  },
+  {
     slug: "execucao-fiscal-e-bloqueio-de-valores",
+    profile: "empresa",
     area: "execucoes-fiscais",
     situation: "Fui citado em execução fiscal ou tive valores bloqueados",
     title: "Execução fiscal e bloqueio de valores: prazos e defesas",
@@ -131,6 +220,8 @@ export const GUIDANCE: Guidance[] = [
       "Comprovantes de pagamento ou parcelamento",
       "Contrato social e alterações, quando a cobrança envolver sócio",
     ],
+    ask: "Informe quem cobra (União, estado ou município), a data da citação ou do bloqueio e, se tiver, o número do processo.",
+    linkedFrom: ["execucao-fiscal-devedor-falecido-espolio-tema-1393"],
     article: {
       slug: "redirecionamento-execucao-fiscal-socio-tema-981",
       label: "Execução fiscal contra o sócio: quando o redirecionamento é possível",
@@ -145,7 +236,70 @@ export const GUIDANCE: Guidance[] = [
     ],
   },
   {
+    slug: "socio-cobrado-por-divida-da-empresa",
+    profile: "empresa",
+    area: "execucoes-fiscais",
+    situation: "Sou sócio e fui cobrado por dívida da empresa",
+    title: "Sócio cobrado por dívida tributária da empresa",
+    seoTitle: "Sócio cobrado por dívida da empresa: defesa | Fujii",
+    description:
+      "Quando a execução fiscal pode alcançar o sócio ou administrador, o que muda para quem saiu da empresa e quais defesas e documentos considerar.",
+    intro:
+      "A dívida tributária da empresa é, em regra, cobrada da própria empresa. O sócio ou administrador só responde nas hipóteses previstas em lei, e as datas de entrada e saída da administração são decisivas.",
+    signs: [
+      "O sócio recebeu citação em execução fiscal da empresa.",
+      "Houve bloqueio em conta pessoal por dívida da pessoa jurídica.",
+      "A empresa parou de funcionar ou mudou de endereço sem comunicar os órgãos competentes.",
+      "A cobrança é de período em que a pessoa já havia saído da sociedade.",
+    ],
+    rules: [
+      {
+        title: "Não pagar não basta",
+        text: "O simples atraso do tributo pela empresa não torna o sócio-gerente responsável (Súmula 430 do STJ). É preciso ato com excesso de poderes ou infração de lei, contrato social ou estatuto (CTN, art. 135, III).",
+      },
+      {
+        title: "Encerramento irregular",
+        text: "A empresa que deixa de funcionar no domicílio fiscal sem comunicar os órgãos competentes é presumida dissolvida irregularmente, o que permite dirigir a cobrança ao sócio-gerente (Súmula 435 do STJ).",
+      },
+      {
+        title: "Quem administrava na dissolução",
+        text: "Nesse caso, a cobrança pode alcançar quem tinha poderes de administração na data da dissolução irregular, mesmo que não administrasse a empresa quando o tributo surgiu (STJ, Tema 981).",
+      },
+      {
+        title: "Quem saiu regularmente",
+        text: "Quem se retirou de forma regular, sem praticar atos ilícitos e sem dar causa à dissolução irregular posterior, não pode ser incluído na cobrança por esse fundamento (STJ, Tema 962).",
+      },
+    ],
+    documents: [
+      "Citação ou intimação e número do processo",
+      "Contrato social e todas as alterações, com as datas de entrada e saída",
+      "Comprovantes de baixa ou de mudança de endereço da empresa",
+      "Certidão de dívida ativa e certidão do oficial de justiça",
+    ],
+    ask: "Informe a data da citação, se ainda é sócio ou administrador, a data de saída, se for o caso, e o número do processo.",
+    linkedFrom: ["redirecionamento-execucao-fiscal-socio-tema-981"],
+    checkedAt: "2026-12-29",
+    article: {
+      slug: "redirecionamento-execucao-fiscal-socio-tema-981",
+      label: "Execução fiscal contra o sócio: quando o redirecionamento é possível",
+    },
+    sources: [
+      { label: "Código Tributário Nacional (Lei 5.172/1966)", url: `${P}/leis/l5172compilado.htm` },
+      sumula(430),
+      sumula(435),
+      {
+        label: "STJ · Tema 981",
+        url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=981&cod_tema_final=981",
+      },
+      {
+        label: "STJ · Tema 962",
+        url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=962&cod_tema_final=962",
+      },
+    ],
+  },
+  {
     slug: "arrendamento-rural-renovacao-e-retomada",
+    profile: "produtor",
     area: "agrario",
     situation: "Tenho dúvidas sobre um contrato de arrendamento rural",
     title: "Arrendamento rural: renovação, retomada e preferência",
@@ -183,6 +337,7 @@ export const GUIDANCE: Guidance[] = [
       "Matrícula do imóvel e CCIR",
       "Comprovantes de pagamento e registro de benfeitorias",
     ],
+    ask: "Informe se é proprietário ou arrendatário, o município do imóvel e a data do fim do contrato.",
     article: {
       slug: "funcao-social-propriedade-rural-desapropriacao",
       label: "Função social da propriedade rural",
@@ -197,6 +352,7 @@ export const GUIDANCE: Guidance[] = [
   },
   {
     slug: "prorrogacao-de-divida-rural",
+    profile: "produtor",
     area: "agronegocio",
     situation: "Não consigo pagar o crédito rural no vencimento",
     title: "Dívida de crédito rural: pedido de prorrogação",
@@ -234,6 +390,11 @@ export const GUIDANCE: Guidance[] = [
       "Notas de venda, contratos de entrega e fluxo de caixa",
       "Pedido feito ao banco e resposta recebida",
     ],
+    ask: "Informe a cultura ou atividade, o banco, a data de vencimento e se já houve pedido de prorrogação.",
+    linkedFrom: [
+      "alongamento-divida-rural-capitalizacao-sumulas-298-93",
+      "composicao-dividas-rurais-lei-15577-2026",
+    ],
     article: {
       slug: "alongamento-divida-rural-capitalizacao-sumulas-298-93",
       label: "Dívida de crédito rural: Súmulas 298 e 93 do STJ",
@@ -244,7 +405,67 @@ export const GUIDANCE: Guidance[] = [
     ],
   },
   {
+    slug: "recuperacao-judicial-do-produtor-rural",
+    profile: "produtor",
+    area: "agronegocio",
+    situation: "As dívidas da atividade rural ficaram maiores que a receita",
+    title: "Recuperação judicial do produtor rural: requisitos e limites",
+    seoTitle: "Recuperação judicial do produtor rural | Fujii",
+    description:
+      "Quem pode pedir recuperação judicial no campo, como comprovar dois anos de atividade, quais dívidas entram e quais ficam fora do processo.",
+    intro:
+      "A recuperação judicial permite negociar as dívidas em conjunto, com supervisão da Justiça. É uma medida complexa, que não serve a todos os casos e deve ser comparada com a renegociação direta.",
+    signs: [
+      "Há várias dívidas vencidas ou a vencer com bancos, fornecedores e tradings.",
+      "A renegociação individual não resolve o conjunto das dívidas.",
+      "Existem execuções ou pedidos de busca e apreensão de bens da atividade.",
+    ],
+    rules: [
+      {
+        title: "Dois anos de atividade",
+        text: "O produtor deve comprovar mais de dois anos de atividade rural. A pessoa física pode usar os documentos fiscais e contábeis previstos na lei, como o livro caixa do produtor e a declaração de Imposto de Renda (Lei 11.101/2005, art. 48).",
+      },
+      {
+        title: "Registro na Junta Comercial",
+        text: "O produtor precisa estar inscrito na Junta Comercial quando fizer o pedido, mas não importa há quanto tempo (STJ, Tema 1145).",
+      },
+      {
+        title: "Suspensão das cobranças",
+        text: "O deferimento do processamento suspende as execuções das dívidas sujeitas ao processo por 180 dias, prorrogáveis uma única vez, em caráter excepcional (art. 6º, § 4º).",
+      },
+      {
+        title: "Dívidas que ficam fora",
+        text: "Só entram dívidas ligadas à atividade rural e registradas nos documentos exigidos. Ficam fora, entre outras, as garantidas por alienação fiduciária e as contraídas nos três anos anteriores para comprar terras. O crédito rural oficial tem regra própria (art. 49).",
+      },
+    ],
+    documents: [
+      "Relação de credores, contratos, cédulas e garantias",
+      "Livro caixa do produtor e declarações de Imposto de Renda",
+      "Inscrição na Junta Comercial, se houver",
+      "Matrículas dos imóveis e relação de máquinas e rebanho",
+      "Citações e notificações de cobrança",
+    ],
+    ask: "Informe a atividade, o município, o valor aproximado das dívidas, os principais credores e se já existem execuções.",
+    linkedFrom: ["recuperacao-judicial-produtor-rural-tema-1145"],
+    checkedAt: "2026-12-29",
+    article: {
+      slug: "recuperacao-judicial-produtor-rural-tema-1145",
+      label: "Recuperação judicial do produtor rural: o Tema 1.145 do STJ",
+    },
+    sources: [
+      {
+        label: "Lei de Recuperação e Falência (Lei 11.101/2005)",
+        url: `${P}/_ato2004-2006/2005/lei/l11101.htm`,
+      },
+      {
+        label: "STJ · Tema 1145",
+        url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&cod_tema_inicial=1145&cod_tema_final=1145",
+      },
+    ],
+  },
+  {
     slug: "golpe-do-pix-e-fraude-bancaria",
+    profile: "pessoa",
     area: "bancario",
     situation: "Fui vítima de golpe ou fraude em conta bancária",
     title: "Golpe do Pix e fraude bancária: contestação e responsabilidade",
@@ -278,6 +499,8 @@ export const GUIDANCE: Guidance[] = [
       "Boletim de ocorrência",
       "Mensagens, números e telas do contato com o golpista",
     ],
+    ask: "Informe a data, o valor, o banco e se a contestação já foi feita. Não envie senhas nem dados do cartão.",
+    linkedFrom: ["golpes-fraudes-bancarias-sumula-479"],
     article: {
       slug: "golpes-fraudes-bancarias-sumula-479",
       label: "Golpes e fraudes bancárias: quando o banco responde",
@@ -296,6 +519,7 @@ export const GUIDANCE: Guidance[] = [
   },
   {
     slug: "beneficio-do-inss-negado",
+    profile: "pessoa",
     area: "previdenciario",
     situation: "O INSS negou o meu benefício",
     title: "Benefício do INSS negado: recurso, novo pedido ou ação",
@@ -329,6 +553,11 @@ export const GUIDANCE: Guidance[] = [
       "Laudos, exames e receitas, em caso de incapacidade",
       "Provas de atividade rural ou especial, se for o caso",
     ],
+    ask: "Informe o benefício pedido, a data da decisão e o motivo indicado pelo INSS.",
+    linkedFrom: [
+      "aposentadoria-rural-prova-sumulas-149-577",
+      "revisao-beneficio-inss-prazo-dez-anos-tema-1370",
+    ],
     article: {
       slug: "aposentadoria-rural-prova-sumulas-149-577",
       label: "Aposentadoria do trabalhador rural: como provar o tempo de campo",
@@ -347,6 +576,7 @@ export const GUIDANCE: Guidance[] = [
   },
   {
     slug: "voo-atrasado-ou-cancelado",
+    profile: "pessoa",
     area: "aereo",
     situation: "Meu voo atrasou, foi cancelado ou a bagagem não chegou",
     title: "Voo atrasado ou cancelado: assistência e reparação",
@@ -385,6 +615,11 @@ export const GUIDANCE: Guidance[] = [
       "Recibos de hotel, alimentação e transporte",
       "Relatório de irregularidade de bagagem",
     ],
+    ask: "Informe a companhia, a data do voo, o trecho e o que aconteceu.",
+    linkedFrom: [
+      "voo-atrasado-cancelado-resolucao-anac-813-2026",
+      "voo-internacional-dano-moral-temas-210-1240-stf",
+    ],
     article: {
       slug: "voo-atrasado-cancelado-resolucao-anac-813-2026",
       label: "Voo atrasado ou cancelado: o que mudou nas regras da ANAC",
@@ -402,6 +637,7 @@ export const GUIDANCE: Guidance[] = [
   },
   {
     slug: "plano-de-saude-negou-cobertura",
+    profile: "pessoa",
     area: "saude",
     situation: "O plano de saúde negou um tratamento",
     title: "Plano de saúde negou cobertura: negativa, reanálise e critérios",
@@ -435,6 +671,11 @@ export const GUIDANCE: Guidance[] = [
       "Exames e histórico do tratamento",
       "Contrato do plano, carteirinha e comprovantes de pagamento",
     ],
+    ask: "Informe a operadora, o tipo de procedimento negado e a data da negativa. Laudos e exames podem ser enviados depois.",
+    linkedFrom: [
+      "rol-ans-cobertura-fora-do-rol-adi-7265",
+      "plano-saude-carencia-urgencia-internacao-sumulas-597-302",
+    ],
     article: {
       slug: "rol-ans-cobertura-fora-do-rol-adi-7265",
       label: "Rol da ANS e cobertura fora da lista: os critérios do STF",
@@ -449,6 +690,7 @@ export const GUIDANCE: Guidance[] = [
   },
   {
     slug: "nome-negativado-indevidamente",
+    profile: "pessoa",
     area: "consumidor",
     situation: "Meu nome foi negativado sem motivo",
     title: "Negativação indevida: correção do cadastro e reparação",
@@ -486,6 +728,8 @@ export const GUIDANCE: Guidance[] = [
       "Contrato ou cobrança recebida",
       "Protocolos de reclamação à empresa",
     ],
+    ask: "Informe a empresa que fez a anotação, a data e se a dívida foi paga ou não é reconhecida.",
+    linkedFrom: ["negativacao-indevida-dano-moral-sumulas-359-385"],
     article: {
       slug: "negativacao-indevida-dano-moral-sumulas-359-385",
       label: "Negativação indevida e dano moral: Súmulas 359 e 385",
@@ -502,5 +746,9 @@ export const GUIDANCE: Guidance[] = [
   },
 ];
 
+export const guidanceForProfile = (profile: Profile) =>
+  GUIDANCE.filter((g) => g.profile === profile);
+export const guidanceForArticle = (articleSlug: string) =>
+  GUIDANCE.find((g) => g.linkedFrom?.includes(articleSlug));
 export const getGuidance = (slug: string) => GUIDANCE.find((g) => g.slug === slug);
 export const guidanceForArea = (area: string) => GUIDANCE.filter((g) => g.area === area);

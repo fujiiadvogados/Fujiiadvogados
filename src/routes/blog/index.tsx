@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArticleCard, Page } from "@/components/blog-shell";
 import { LegalConsultation } from "@/components/legal-consultation";
+import { GuidanceByProfile } from "@/components/guidance";
 import { RadarPanel } from "@/components/official-radar";
 import { ArrowRight, LibraryBig, Search } from "lucide-react";
 import { areaIcon } from "@/lib/area-icons";
@@ -63,6 +64,14 @@ function Index() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 md:max-lg:[&>:nth-child(3)]:col-span-2">
           {side.map((a) => <ArticleCard key={a.slug} article={a} />)}
         </div>
+      </section>
+
+      <section aria-labelledby="blog-perfis" className="mx-auto mt-16 max-w-6xl px-5">
+        <h2 id="blog-perfis" className="text-4xl text-ink">Orientação por assunto</h2>
+        <p className="mt-4 max-w-2xl text-muted-foreground">
+          Para quem tem uma situação concreta: prazos, documentos e pedido de atendimento.
+        </p>
+        <GuidanceByProfile className="mt-8" />
       </section>
 
       <LegalConsultation articles={articles} />
