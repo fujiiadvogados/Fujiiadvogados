@@ -92,7 +92,7 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   className={`${linkClass} text-white hover:text-white`}
                 >
-                  WhatsApp {PHONE_LABEL}
+                  WhatsApp
                 </a>
               </li>
               <li>

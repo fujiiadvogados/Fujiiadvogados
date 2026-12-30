@@ -41,7 +41,7 @@ export const articles: Article[] = [
       {
         heading: "Jurisprudência",
         paragraphs: [
-          "No Tema 1.145, julgado sob o rito dos repetitivos, o STJ firmou que o produtor rural pode requerer recuperação judicial ao comprovar mais de dois anos de atividade, ainda que o registro na Junta Comercial seja recente, independentemente do tempo de registro. A sujeição de cada crédito é examinada separadamente pelo art. 49 da Lei 11.101/2005.",
+          "No Tema 1.145, julgado sob o rito dos repetitivos, o STJ firmou que o produtor rural pode requerer recuperação judicial ao comprovar mais de dois anos de atividade, ainda que o registro na Junta Comercial seja recente. A sujeição de cada crédito é examinada separadamente pelo art. 49 da Lei 11.101/2005.",
           "Trata-se de precedente repetitivo, e não de súmula. A possibilidade de pedir recuperação não significa que todas as dívidas e garantias ficarão sujeitas ao plano; os requisitos de ingresso e a classificação dos créditos são questões distintas.",
         ],
         quote:
@@ -274,6 +274,25 @@ export const articles: Article[] = [
         label: "STF · Tema 1.279 — alcance temporal da modulação",
         url: "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=1279",
       },
+      {
+        label: "STF · Tema 118 — ISS na base do PIS/Cofins",
+        url: "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=118",
+      },
+      {
+        label: "STF · Notícia do julgamento do Tema 118",
+        url: "https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins/",
+      },
+    ],
+    revisions: [
+      {
+        date: "2026-12-30",
+        summary:
+          "Incluídos o julgamento do Tema 118 (ISS na base do PIS e da Cofins), de 21/10/2026, o resultado do Tema 1.279 sobre o alcance da modulação e o fim do PIS e da Cofins a partir de 2027.",
+        source: {
+          label: "STF · Notícia: ISS não integra a base do PIS/Cofins",
+          url: "https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins/",
+        },
+      },
     ],
     area: "tributario",
     title: "A exclusão do ICMS da base do PIS/Cofins: o Tema 69 e seus efeitos práticos",
@@ -287,6 +306,8 @@ export const articles: Article[] = [
       "Lei 9.718/1998",
       "STF, RE 574.706 (Tema 69)",
       "STF, ED no RE 574.706 (2021)",
+      "STF, RE 1.452.421 (Tema 1.279, 2023)",
+      "STF, RE 592.616 (Tema 118, 2026)",
     ],
     sections: [
       {
@@ -305,17 +326,18 @@ export const articles: Article[] = [
       {
         heading: "Controvérsias",
         paragraphs: [
-          "A modulação fixou como marco temporal 15/03/2017, ressalvadas as ações judiciais e administrativas protocolizadas até essa data. Daí surgiram as chamadas “teses filhotes”, como a exclusão do ISS e do próprio PIS/Cofins de sua base, com desfechos distintos nos tribunais superiores.",
-          "O Tema 1.279 do STF (RE 1.452.421) examina o alcance temporal dessa modulação e deve ser consultado ao delimitar períodos anteriores ao marco, inclusive em pedidos formulados depois dele. O Tema 69 não decidiu a exclusão do ISS nem das próprias contribuições de suas bases; não é correto transportar automaticamente sua conclusão para tributos distintos.",
+          "A modulação fixou como marco temporal 15/03/2017, ressalvadas as ações judiciais e administrativas protocolizadas até essa data. Em 2023, no Tema 1.279 (RE 1.452.421), o STF confirmou o alcance dessa regra: fora das ressalvas, não cabe restituição nem compensação quando o fato gerador ocorreu antes de 15/03/2017, ainda que o pedido seja posterior.",
+          "Do Tema 69 surgiram as chamadas “teses filhotes”. A do ISS foi decidida em 21/10/2026: no Tema 118 (RE 592.616), o STF concluiu, por maioria, que o ISS não integra a base de cálculo do PIS e da Cofins. É preciso acompanhar a publicação do acórdão e eventual modulação antes de definir os períodos recuperáveis.",
+          "A exclusão do PIS e da Cofins de sua própria base é outra discussão (Tema 1.067, RE 1.233.096). A conclusão do Tema 69 não se transporta automaticamente para tributos distintos.",
         ],
       },
       {
         heading: "Consequências práticas",
         paragraphs: [
-          "Para o empresário, a tese não é apenas histórica: ela orienta a apuração corrente e pode gerar créditos a recuperar.",
+          "Para o empresário, a tese orienta a conferência dos períodos já apurados e pode gerar créditos a recuperar. A Emenda Constitucional 132/2023 prevê a extinção do PIS e da Cofins a partir de 2027, com a cobrança da CBS, mas os valores pagos a mais antes disso continuam sujeitos ao prazo legal.",
         ],
         bullets: [
-          "Revisar a apuração atual para garantir a exclusão do ICMS destacado.",
+          "Revisar as apurações até dezembro de 2026 para confirmar a exclusão do ICMS destacado.",
           "Verificar a existência de créditos dentro do prazo prescricional de cinco anos.",
           "Avaliar a via adequada: compensação administrativa ou ação judicial.",
         ],
@@ -335,6 +357,20 @@ export const articles: Article[] = [
         label: "STF · Tema 1.118",
         url: "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=1118",
       },
+      {
+        label: "TST · Resolução 225/2025",
+        url: "https://juslaboris.tst.jus.br/handle/20.500.12178/251919",
+      },
+    ],
+    revisions: [
+      {
+        date: "2026-12-30",
+        summary: "Incluído o cancelamento do item I da Súmula 331 pela Resolução 225/2025 do TST.",
+        source: {
+          label: "TST · Resolução 225/2025",
+          url: "https://juslaboris.tst.jus.br/handle/20.500.12178/251919",
+        },
+      },
     ],
     area: "trabalhista",
     title: "Terceirização e responsabilidade subsidiária: a Súmula 331 do TST após a Reforma",
@@ -346,7 +382,7 @@ export const articles: Article[] = [
     references: [
       "Lei 6.019/1974, art. 5º-A, §5º",
       "Lei 13.429/2017",
-      "TST, Súmula 331",
+      "TST, Súmula 331 (item I cancelado pela Resolução 225/2025)",
       "STF, ADPF 324 e RE 958.252 (Tema 725)",
       "STF, RE 1.298.647 (Tema 1.118, 2025)",
     ],
@@ -360,16 +396,16 @@ export const articles: Article[] = [
       {
         heading: "Jurisprudência",
         paragraphs: [
-          "O STF, no Tema 725, declarou lícita a terceirização de toda e qualquer atividade, mantida a responsabilidade subsidiária da contratante. A Súmula 331 do TST permanece como referência para a responsabilização do tomador que se beneficiou da mão de obra.",
+          "O STF, no Tema 725, declarou lícita a terceirização de toda e qualquer atividade, mantida a responsabilidade subsidiária da contratante. Em 30/06/2025, o Pleno do TST cancelou o item I da Súmula 331, pela Resolução 225/2025. Os demais itens da súmula permanecem como referência para a responsabilização do tomador que se beneficiou da mão de obra.",
           "É necessário separar os regimes: a contratante privada responde subsidiariamente nos termos do art. 5º-A, §5º, da Lei 6.019/1974; para a Administração Pública, o mero inadimplemento da prestadora não transfere automaticamente a dívida, conforme os Temas 246 e 1.118 do STF. A Súmula 331 deve ser interpretada em conformidade com esses precedentes, e não como proibição geral de terceirizar atividade-fim.",
         ],
         quote:
-          "É lícita a terceirização ou qualquer outra forma de divisão do trabalho entre pessoas jurídicas distintas.",
+          "É lícita a terceirização ou qualquer outra forma de divisão do trabalho entre pessoas jurídicas distintas, independentemente do objeto social das empresas envolvidas, mantida a responsabilidade subsidiária da empresa contratante.",
       },
       {
         heading: "Controvérsias",
         paragraphs: [
-          "No Tema 1.118 (RE 1.298.647), julgado em 2025, o STF afastou a responsabilização da Administração fundada exclusivamente na inversão do ônus da prova. Cabe à parte autora comprovar comportamento negligente ou nexo de causalidade entre o dano e a conduta do poder público. A inércia após notificação formal idônea sobre inadimplemento caracteriza comportamento negligente. A Súmula 331 deve ser lida conforme os Temas 246, 725 e 1.118 do STF.",
+          "No Tema 1.118 (RE 1.298.647), julgado em 2025, o STF afastou a responsabilização da Administração fundada exclusivamente na inversão do ônus da prova. Cabe à parte autora comprovar comportamento negligente ou nexo de causalidade entre o dano e a conduta do poder público. A inércia após notificação formal idônea sobre inadimplemento caracteriza comportamento negligente.",
         ],
       },
       {

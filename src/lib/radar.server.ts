@@ -7,6 +7,7 @@ import {
   type RadarResult,
   type RadarSourceStatus,
 } from "./radar";
+import { normalizeSearch } from "./text";
 import { isOfficialHost, RADAR_SOURCES, type RadarSource } from "./radar-sources";
 
 const PER_SOURCE = 20;
@@ -193,12 +194,40 @@ async function readAll(sources: RadarSource[]) {
   return out;
 }
 
+/** Mesmo título em até 7 dias é a mesma notícia; depois disso pode ser só um título que se repete. */
+const SAME_NEWS_MS = 7 * 24 * 60 * 60 * 1000;
+
+/**
+ * Câmara e Senado publicam a mesma notícia com o mesmo título: fica a mais recente, com as áreas
+ * das duas. Espera a lista já ordenada da mais nova para a mais antiga.
+ */
+export function mergeSameNews(items: RadarItem[]): RadarItem[] {
+  const kept = new Map<string, RadarItem>();
+  const out: RadarItem[] = [];
+  for (const item of items) {
+    const key = normalizeSearch(item.title)
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+    const newer = kept.get(key);
+    const gap = newer ? Date.parse(newer.date) - Date.parse(item.date) : NaN;
+    if (newer && newer.source !== item.source && gap <= SAME_NEWS_MS) {
+      newer.areas = [...new Set([...newer.areas, ...item.areas])];
+      continue;
+    }
+    // Cópia: os itens originais ficam guardados na última leitura boa de cada fonte.
+    const copy = { ...item };
+    kept.set(key, copy);
+    out.push(copy);
+  }
+  return out;
+}
+
 /** Lê todas as fontes (com cache curto por instância) e remove duplicados. */
 export async function readRadar(force = false): Promise<RadarResult> {
   if (!force && cache && Date.now() - cache.at < CACHE_MS) return cache.value;
   const results = await readAll(RADAR_SOURCES);
   const seen = new Set<string>();
-  const items = results
+  const unique = results
     .flatMap((r) => r.items)
     .filter((i) => {
       // Só o fragmento sai: no STJ cada informativo difere apenas pela query string.
@@ -208,6 +237,7 @@ export async function readRadar(force = false): Promise<RadarResult> {
       return true;
     })
     .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
+  const items = mergeSameNews(unique);
   const value: RadarResult = {
     items,
     sources: results.map((r) => r.status),
