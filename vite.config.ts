@@ -65,6 +65,8 @@ const CRM_ORIGIN = (process.env["CRM_ORIGIN"] ?? "https://fujii-legal-intelligen
 export const CRM_ROUTES = [
   { src: "^/crm/?$", status: 308, headers: { Location: "/crm/painel/" } },
   { src: "^/crm/(.*)$", dest: `${CRM_ORIGIN}/crm/$1` },
+  // Endereço do painel sem o /crm (atalho ou link antigo): sem isto, o visitante cai no 404 do site.
+  { src: "^/painel(?:/.*)?$", status: 307, headers: { Location: "/crm/painel/", "Cache-Control": "no-store" } },
 ];
 
 /*
