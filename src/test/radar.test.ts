@@ -8,7 +8,7 @@ import {
   silentSources,
   type RadarItem,
 } from "@/lib/radar";
-import { normalizeDate, parseFeed, readRadar } from "@/lib/radar.server";
+import { mergeSameNews, normalizeDate, parseFeed, readRadar } from "@/lib/radar.server";
 import { isOfficialHost } from "@/lib/radar-sources";
 import { searchWords } from "@/lib/text";
 
@@ -91,6 +91,29 @@ describe("Radar oficial", () => {
     expect(radarForArea(items, "saude")).toHaveLength(1);
     expect(radarForArea(items)[0]?.title).toBe("ICMS");
     expect(searchRadar(items, searchWords("plano de saude"))).toHaveLength(1);
+  });
+  it("mostra uma vez a notícia publicada por duas fontes, com as áreas das duas", () => {
+    const item = (title: string, source: string, date: string, area: "saude" | "consumidor") => ({
+      title,
+      source,
+      date,
+      areas: [area],
+      url: `https://www.camara.leg.br/${source}/${date}`,
+    });
+    const merged = mergeSameNews([
+      item("SUS deverá distribuir cordão", "Câmara", "2026-12-30", "saude"),
+      item("SUS deverá distribuir  Cordão.", "Senado", "2026-12-29", "consumidor"),
+      item("Informativo n. 914", "STJ", "2026-12-20", "saude"),
+      item("Informativo n. 913", "STJ", "2026-12-13", "saude"),
+      item("SUS deverá distribuir cordão", "Senado", "2026-11-01", "saude"),
+    ]);
+    expect(merged.map((i) => i.date)).toEqual([
+      "2026-12-30",
+      "2026-12-20",
+      "2026-12-13",
+      "2026-11-01",
+    ]);
+    expect(merged[0]?.areas).toEqual(["saude", "consumidor"]);
   });
   it("ignores loose mentions in the summary and ambiguous words", () => {
     expect(classifyAreas("Governo confirma atrações para a posse de Lula")).toEqual([]);

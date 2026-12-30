@@ -72,8 +72,8 @@ function QuemSomos() {
             <div>
               <h2 className="text-3xl text-primary">Como trabalhamos</h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                Cada caso é analisado individualmente. Estudamos os documentos e os precedentes
-                aplicáveis e apresentamos as alternativas, com prazos, custos e riscos.
+                Estudamos os documentos e os precedentes aplicáveis e apresentamos as alternativas,
+                com prazos, custos e riscos.
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 O cliente acompanha o andamento por relatórios e tem contato direto com o advogado

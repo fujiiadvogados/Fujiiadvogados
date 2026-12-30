@@ -205,7 +205,7 @@ export function autoReply(question: string, areas: AreaRef[]): AutoReply {
   if (words.length <= 4 && GREETINGS.some((g) => q === g || q.startsWith(`${g} `))) {
     return {
       kind: "answer",
-      text: `Olá! Bem-vindo(a) à ${FIRM_NAME}. Pode digitar sua dúvida ou escolher uma das opções abaixo.`,
+      text: `Olá! Bem-vindo(a) à ${FIRM_NAME}. Pode digitar sua dúvida.`,
     };
   }
   if (words.length <= 5 && THANKS.some((t) => q.includes(t))) {

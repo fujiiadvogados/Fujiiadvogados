@@ -152,7 +152,7 @@ export const GUIDANCE: Guidance[] = [
       },
       {
         title: "Cada tese tem o seu alcance",
-        text: "No Tema 69, o STF excluiu o ICMS da base do PIS e da Cofins e limitou os efeitos no tempo. A conclusão não se estende automaticamente a outros tributos.",
+        text: "No Tema 69, o STF excluiu o ICMS da base do PIS e da Cofins e limitou os efeitos no tempo. Em 21/10/2026, no Tema 118, decidiu que o ISS também não integra essa base. A conclusão de um tema não se estende automaticamente a outros tributos.",
       },
     ],
     documents: [
@@ -166,7 +166,7 @@ export const GUIDANCE: Guidance[] = [
       "exclusao-icms-base-pis-cofins-tema-69",
       "icms-st-difal-base-pis-cofins-temas-1125-1372",
     ],
-    checkedAt: "2026-12-29",
+    checkedAt: "2026-12-30",
     article: {
       slug: "exclusao-icms-base-pis-cofins-tema-69",
       label: "A exclusão do ICMS da base do PIS/Cofins: Tema 69",
@@ -176,6 +176,10 @@ export const GUIDANCE: Guidance[] = [
       {
         label: "STF · Modulação do Tema 69",
         url: "https://redir.stf.jus.br/paginadorpub/paginador.jsp?docID=769302023&docTP=TP",
+      },
+      {
+        label: "STF · Notícia: ISS não integra a base do PIS/Cofins",
+        url: "https://noticias.stf.jus.br/postsnoticias/stf-decide-que-iss-nao-integra-base-de-calculo-do-pis-e-da-cofins/",
       },
     ],
   },
