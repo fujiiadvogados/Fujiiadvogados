@@ -34,6 +34,14 @@ describe("legacyRedirect", () => {
   it.each([
     ["/contato", "/#contato"],
     ["/index.html", "/"],
+    ["/quem-somos/index.html", "/quem-somos"],
+    ["/areas/index.html", "/areas"],
+    ["/areas/tributario/index.html", "/areas/tributario"],
+    ["/areas/credito-rural/index.html", "/areas/agronegocio"],
+    ["/blog.html", "/blog"],
+    ["/blog/area", "/blog/biblioteca"],
+    ["/blog/artigo/", "/blog/biblioteca"],
+    ["/favicon.ico", "/favicon.png"],
     [
       "/artigo/golpes-fraudes-bancarias-sumula-479",
       "/blog/artigo/golpes-fraudes-bancarias-sumula-479",
