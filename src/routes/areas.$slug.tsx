@@ -12,7 +12,10 @@ import { breadcrumbJsonLd, faqJsonLd, pageHead, publicPageHeaders } from "@/lib/
 export const Route = createFileRoute("/areas/$slug")({
   loader: ({ params }) => {
     // Áreas que saíram da lista (2026-12-23): links antigos vão para a lista de áreas.
-    if (params.slug === "civil" || params.slug === "trabalhista") throw redirect({ to: "/areas" });
+    // Permanente (308): o Google troca o endereço antigo pelo novo em vez de guardar os dois.
+    if (params.slug === "civil" || params.slug === "trabalhista") {
+      throw redirect({ to: "/areas", statusCode: 308 });
+    }
     const area = getArea(params.slug);
     if (!area) throw notFound();
     return { slug: area.slug };

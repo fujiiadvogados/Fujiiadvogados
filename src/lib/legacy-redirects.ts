@@ -33,11 +33,19 @@ const PAGES: Record<string, string> = {
   "/sobre": "/quem-somos",
   "/biblioteca": "/blog/biblioteca",
   "/rss.xml": "/blog/rss.xml",
+  "/favicon.ico": "/favicon.png",
+  // Endereço cortado, sem o nome da área, do tema ou da análise.
+  "/blog/area": "/blog/biblioteca",
+  "/blog/subarea": "/blog/biblioteca",
+  "/blog/artigo": "/blog/biblioteca",
 };
 
 const NEVER = /^\/(api|assets|_serverFn|crm|og)(\/|$)/;
 
-/** Minúsculas, sem barras repetidas nem pontuação colada no fim (link copiado de uma mensagem). */
+/**
+ * Minúsculas, sem barras repetidas, sem pontuação colada no fim (link copiado de uma mensagem) e
+ * sem "/index.html" ou ".html" (o site já foi publicado como arquivos, um por página).
+ */
 function tidy(pathname: string): string {
   let path = pathname;
   try {
@@ -49,7 +57,8 @@ function tidy(pathname: string): string {
   const clean = path
     .toLowerCase()
     .replace(/\/{2,}/g, "/")
-    .replace(/[\s.,;:!?)\]}>"'”’*_/]+$/, "");
+    .replace(/[\s.,;:!?)\]}>"'”’*_/]+$/, "")
+    .replace(/(\/index)?\.html$/, "");
   return clean || "/";
 }
 
