@@ -230,6 +230,8 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
+    /* A Cormorant usa algarismos antigos por padrão, e o "10" parece "1o". Vale para todo o site. */
+    font-variant-numeric: lining-nums;
     -webkit-font-smoothing: antialiased;
   }
 
